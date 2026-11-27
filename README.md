@@ -1,43 +1,89 @@
-# Astro Starter Kit: Minimal
+# Mahbub — portfolio
+
+The personal portfolio of Md. Mahbubur Rahman, a full-stack software engineer in Dhaka. It has a
+one-page home (hero, selected work, about, experience, skills, contact) and a case-study page for
+each project.
+
+Built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com). It's a
+fully static site: no framework runtime, and a few small scripts for the navbar, skill filter,
+scroll reveal and background animation.
+
+## Running it
+
+Requires Node.js 22.23.4 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # dev server at http://localhost:4321
+npm run build     # static site in ./dist
+npm run preview   # serve ./dist locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Editing content
 
-## 🚀 Project Structure
+All text comes from JSON files in `data/`, so most updates don't touch any components.
 
-Inside of your Astro project, you'll see the following folders and files:
+| File | What it drives |
+|---|---|
+| `profile.json` | Name, headline, location, tagline, stats, asset paths (avatar, résumé) |
+| `contact.json` | Email and phone in the Contact section |
+| `social-links.json` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
+| `projects.json` | Project cards and case studies: stack, features, architecture, links, screenshot path |
+| `experience.json`, `education.json`, `achievements.json` | The Experience timeline and awards |
+| `skills.json` | The Skills grid and the technology count in About |
+| `competitive-programming.json` | Codeforces numbers in the hero, code card and About |
+
+Each case study's one-line result, problem, role and outcome live in `src/lib/projects.ts`. A
+project only gets a card if it has an entry there. Keep the numbers real.
+
+`gallery.json` isn't used by any page yet.
+
+## Images and files
+
+Put these in `public/`. Each one appears automatically once its file exists:
+
+- `Mahbub.pdf`: the résumé behind the navbar's Résumé button. The button hides if the file is missing.
+- `avatar.png`: the portrait in About. Until it exists, an "MR" monogram is shown.
+- Project screenshots at the `image` path in `projects.json` (for example
+  `public/projects/Wanderlust.png`). Until one exists, the card shows the project's tech logos.
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+data/                 Site content (JSON)
+public/               Static files served as-is
+src/
+  components/         One component per section, plus Nav, Footer and helpers
+  layouts/Base.astro  <head>, SEO and structured data, skip link, scroll reveal
+  lib/                Case-study copy (projects.ts) and tech logos (tech.ts)
+  pages/              index, work/[slug] (case studies), 404
+  styles/global.css   Design tokens (Tailwind @theme) and shared classes
+DESIGN.md             The design system
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Design system
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+`DESIGN.md` describes the look: a white page, near-black type, gray panels holding white cards,
+pill buttons, and no accent color. The tokens live in `src/styles/global.css`. Tailwind's default
+colors, type scale and shadows are switched off, so only the named tokens (`ink`, `muted`,
+`surface`, `text-h2`, `shadow-card` and so on) can be used. Add a new value to the tokens and to
+`DESIGN.md` rather than using a one-off.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Deploying
 
-## 🧞 Commands
+`npm run build` outputs a static site to `dist/` that any static host can serve (Vercel, Netlify,
+Cloudflare Pages, GitHub Pages). Before deploying, set your domain as `site` in `astro.config.mjs`:
 
-All commands are run from the root of the project, from a terminal:
+```js
+export default defineConfig({
+  site: 'https://your-domain.com',
+  // ...
+});
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+That enables the canonical URL and `og:url` tags, which are skipped while `site` is unset.
 
-## 👀 Want to learn more?
+## Credits
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Fonts: [Geist and Geist Mono](https://vercel.com/font), self-hosted via Fontsource
+- Icons: [Lucide](https://lucide.dev); tech logos from [Simple Icons](https://simpleicons.org) (CC0)
