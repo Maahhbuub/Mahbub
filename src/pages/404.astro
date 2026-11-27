@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import profile from '../../data/profile.json';
+---
+
+<Base title={`Page not found · ${profile.displayName}`} description="This page doesn’t exist.">
+	<Nav />
+	<main id="main">
+		<section id="top" class="container-page pt-10 md:pt-16">
+			<div class="panel px-5 py-14 text-center md:px-10 md:py-24">
+				<div class="mx-auto max-w-measure">
+					<p class="eyebrow">404</p>
+					<h1 class="mt-4 text-h1">This page doesn’t exist.</h1>
+					<p class="mt-5 text-lead text-muted">The link may be old or mistyped. My projects and contact details are on the home page.</p>
+					<div class="mt-9 flex flex-wrap justify-center gap-3">
+						<a href="/" class="btn btn-primary">Go to the home page</a>
+						<a href="/#work" class="btn group bg-canvas text-ink shadow-card transition-shadow hover:shadow-card-hover">
+							See my work
+							<ArrowRight size={16} stroke-width={1.75} aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5" />
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Base>

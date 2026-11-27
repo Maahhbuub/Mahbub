@@ -1,0 +1,12 @@
+---
+import profile from '../../data/profile.json';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-section-sm border-t border-line md:mt-section">
+	<div class="container-page flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+		<p>© {year} {profile.fullName}. Designed and built by me.</p>
+		<a href="#top" class="-my-3 inline-flex min-h-11 items-center self-start hover:text-ink sm:self-auto">Back to top ↑</a>
+	</div>
+</footer>

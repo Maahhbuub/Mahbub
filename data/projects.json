@@ -1,0 +1,99 @@
+[
+  {
+    "title": "Zippify",
+    "subtitle": "A URL Shortener",
+    "type": "Web",
+    "year": "2025",
+    "status": "Completed",
+    "description": "A scalable URL shortener built with React, Node.js, Express.js, PostgreSQL, Prisma, and Redis.",
+    "longDescription": "Zippify is a scalable, production-grade URL shortener that uses Base62 encoding with collision-safe ID generation, custom aliases, per-user deduplication, expiration support, and a full CRUD dashboard. A Redis cache-aside strategy reduces redirect latency by 39% (286ms to 176ms), sustains about 290 requests per second at 187ms with zero errors under 20 concurrent connections in production load tests, and supports JWT authentication with independently revocable multi-device sessions.",
+    "features": [
+      "Base62-encoded URL shortening with collision-safe ID generation, custom aliases, deduplication, expiration, and CRUD management",
+      "Redis cache-aside strategy that reduced redirect latency by 39% (286ms to 176ms) and sustained about 290 req/s at p99 187ms under load tests (autocannon)",
+      "JWT authentication with access and refresh tokens, bcrypt passwords, Resend email verification, password reset, and independently revocable multi-device sessions",
+      "Distributed Redis rate limiting keyed by IP and email for link creation, login, signup, email resend, and password reset",
+      "Independent Vercel and Render deployments with edge rewrites that unify routing and resolve production CORS and route/short-code conflicts"
+    ],
+    "architecture": [
+      { "layer": "Frontend", "detail": "React SPA deployed on Vercel with edge rewrites for cross-service routing" },
+      { "layer": "Backend", "detail": "Node.js and Express.js REST API deployed on Render with JWT authentication and independently revocable sessions" },
+      { "layer": "Cache", "detail": "Redis for cache-aside redirect acceleration and distributed, per-route rate limiting" },
+      { "layer": "Database", "detail": "PostgreSQL via Prisma ORM with collision-safe Base62 short-code generation and per-user deduplication" }
+    ],
+    "techStack": ["React", "Node.js", "Express.js", "JavaScript", "PostgreSQL", "Prisma", "Redis"],
+    "liveUrl": "https://zippify.vercel.app",
+    "repos": {
+      "frontend": "https://github.com/Maahhbuub/zippify-web",
+      "backend": "https://github.com/Maahhbuub/zippify-server"
+    }
+  },
+  {
+    "title": "Wanderlust",
+    "subtitle": "Full-Stack Property Rental Platform",
+    "type": "Web",
+    "year": "2025",
+    "status": "Completed",
+    "description": "Developed a full-stack rental platform for discovering and managing accommodation listings.",
+    "longDescription": "Wanderlust provides travelers with top-tier, curated accommodation listings. Designed from the ground up for seamless discovery, users can browse various properties, manage their trips, and leave reviews for their stays in an interactive environment.",
+    "features": [
+      "Interactive map integration (Mapbox geocoding, listings stored as GeoJSON)",
+      "Secure user authentication (Passport session auth, connect-mongo session store)",
+      "Review and rating engine with cascading review deletion",
+      "Media optimization with Cloudinary (image uploads and resized previews)",
+      "REST APIs with server-side validation, error handling and route ownership checks",
+      "DB seed script for demos"
+    ],
+    "architecture": [
+      { "layer": "Frontend", "detail": "Server-side rendered EJS templates with dynamic listing pages" },
+      { "layer": "Backend", "detail": "Express.js MVC server handling routes, middleware, and session auth" },
+      { "layer": "Database", "detail": "MongoDB with Mongoose ODM for flexible listing and review schemas" },
+      { "layer": "Media", "detail": "Cloudinary integration for image upload, transformation, and CDN delivery" }
+    ],
+    "techStack": ["EJS", "Node.js", "Express.js", "MongoDB", "Cloudinary", "Bootstrap"],
+    "liveUrl": "https://wanderlust-3r2u.onrender.com/",
+    "repo": "https://github.com/Maahhbuub/Wanderlust",
+    "image": "/projects/Wanderlust.png"
+  },
+  {
+    "title": "DirectEdge",
+    "subtitle": "Agricultural Supply Chain Management System",
+    "type": "Web",
+    "year": "2025",
+    "status": "Completed",
+    "achievement": "1st Runner-Up, UIU CSE Project Show (Summer 2025)",
+    "description": "Built a 3-sided platform connecting farmers, distributors, and retailers to reduce supply chain inefficiencies.",
+    "longDescription": "DirectEdge breaks the traditional barriers of agriculture supply chains by introducing a decentralized 3-sided marketplace. It empowers local farmers to sell directly to distributors and retailers, maximizing profit while cutting down logistics overheads.",
+    "features": [
+      "Multi-role dashboard (agent / shop-owner / warehouse workflows)",
+      "Inventory and batch tracking",
+      "Order management lifecycle",
+      "Automated invoicing",
+      "Hosted payment and IPN checkout flow (SslCommerz)",
+      "Python demand-forecasting prototype feeding the shop-owner dashboard",
+      "Secure farmer onboarding, profile management and file uploads with server-side validation"
+    ],
+    "architecture": [
+      { "layer": "Frontend", "detail": "PHP-rendered views & vanilla JavaScript for interactive UI components" },
+      { "layer": "Backend", "detail": "Python REST API handling business logic and role-based access control" },
+      { "layer": "Database", "detail": "MySQL with normalized schema for farmers, distributors, and retailers" },
+      { "layer": "Auth", "detail": "Session-based authentication with role segregation per user type" }
+    ],
+    "techStack": ["Python", "PHP", "JavaScript", "MySQL", "Tailwind CSS"],
+    "liveUrl": null,
+    "repo": "https://github.com/TashinParvez/direct-edge",
+    "image": "/projects/DirectEdge.jpg"
+  },
+  {
+    "title": "Mahbub Doodle Portfolio",
+    "subtitle": "Personal developer portfolio (this repository)",
+    "type": "Web",
+    "description": "A creative, hand-drawn and doodle-themed personal developer portfolio.",
+    "features": [
+      "Animated typewriter hero with floating doodles",
+      "Notebook-style bio and sticky-note facts",
+      "Sticker-style skill badges, polaroid project showcase, sketchbook timeline",
+      "Paper-style contact form powered by EmailJS"
+    ],
+    "techStack": ["React", "Vite", "CSS Modules", "GSAP", "React Router", "Lucide React", "EmailJS"]
+  }
+]

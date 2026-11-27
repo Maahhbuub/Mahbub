@@ -1,0 +1,187 @@
+---
+import Glyph from './Glyph.astro';
+import { glyph } from '../lib/tech';
+import skills from '../../data/skills.json';
+
+const categories = [
+	{ id: 'frontend', label: 'Frontend', items: skills.frontend },
+	{ id: 'backend', label: 'Backend', items: [...skills.backend, ...skills.databases, ...skills.ormOdm, ...skills.backendAsAService] },
+	{ id: 'tools', label: 'Tools', items: skills.tools },
+	{ id: 'languages', label: 'Languages', items: skills.languages },
+];
+const tabs = [{ id: 'all', label: 'All' }, ...categories.map(({ id, label }) => ({ id, label }))];
+
+// Every skill that has a Simple Icons logo, tagged with its category.
+const tiles = categories.flatMap((c) =>
+	c.items.map((name) => ({ name, cat: c.id, icon: glyph(name) })).filter((t) => t.icon),
+);
+---
+
+<section id="skills" class="section container-page" aria-labelledby="skills-title">
+	<div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+		<div class="max-w-measure">
+			<p class="eyebrow">Skills</p>
+			<h2 id="skills-title" class="mt-3 text-h2">What I work with</h2>
+		</div>
+
+		<div class="skill-tabs -mx-5 -my-1 flex gap-2 overflow-x-auto px-5 py-1 max-sm:w-[calc(100%+2.5rem)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="tablist" aria-label="Filter skills" data-skill-tabs>
+			{tabs.map((t, i) => (
+				<button
+					type="button"
+					role="tab"
+					id={`skill-tab-${t.id}`}
+					aria-controls="skill-grid"
+					aria-selected={i === 0 ? 'true' : 'false'}
+					tabindex={i === 0 ? 0 : -1}
+					data-filter={t.id}
+					class="skill-tab h-10 shrink-0 rounded-full px-4 text-sm font-medium transition-colors duration-150"
+				>
+					{t.label}
+				</button>
+			))}
+		</div>
+	</div>
+
+	<div class="panel mt-10" data-reveal style="--reveal-delay: 80ms">
+		<ul id="skill-grid" role="tabpanel" aria-labelledby="skill-tab-all" class="skill-grid flex flex-wrap justify-center">
+			{tiles.map((t) => (
+				<li class="skill-tile" data-cat={t.cat}>
+					<div class="skill-card card flex aspect-square flex-col items-center justify-center gap-1.5 rounded-tile p-1.5 text-center">
+						<Glyph icon={t.icon!} size={40} brand class="skill-logo size-5 sm:size-6" />
+						<span class="text-[11px] leading-tight font-medium text-ink sm:text-xs">{t.name}</span>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	/* Phones: one row that scrolls sideways instead of wrapping. py-1 keeps the focus ring unclipped. */
+	.skill-tabs { scrollbar-width: none; }
+	.skill-tabs::-webkit-scrollbar { display: none; }
+
+	.skill-tab[aria-selected='false'] {
+		background: var(--color-surface);
+		color: var(--color-ink);
+	}
+	.skill-tab[aria-selected='false']:hover {
+		background: var(--color-surface-hover);
+	}
+	.skill-tab[aria-selected='true'] {
+		background: var(--color-ink);
+		color: var(--color-on-ink);
+	}
+
+	.skill-card {
+		transition:
+			translate 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+			box-shadow 200ms ease;
+	}
+	.skill-card :global(.skill-logo) {
+		filter: grayscale(1);
+		opacity: 0.6;
+		transition:
+			filter 200ms ease,
+			opacity 200ms ease;
+	}
+	.skill-card:hover {
+		translate: 0 -3px;
+		box-shadow: var(--shadow-card-hover);
+	}
+	.skill-card:hover :global(.skill-logo) {
+		filter: none;
+		opacity: 1;
+	}
+
+	/* Same column counts as before, but rows are centered (the last partial row sits in the middle). */
+	.skill-grid {
+		--cols: 4;
+		--gap: 0.375rem;
+		gap: var(--gap);
+	}
+	.skill-grid > .skill-tile {
+		width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+	}
+	@media (min-width: 40rem) {
+		.skill-grid { --cols: 6; --gap: 0.5rem; }
+	}
+	@media (min-width: 48rem) {
+		.skill-grid { --cols: 8; }
+	}
+	@media (min-width: 64rem) {
+		.skill-grid { --cols: 10; }
+	}
+
+	/* Filter fade */
+	.skill-tile {
+		transition:
+			opacity 200ms ease,
+			scale 200ms ease;
+	}
+	.skill-tile.is-leaving {
+		opacity: 0;
+		scale: 0.96;
+	}
+	.skill-tile.is-entering {
+		opacity: 0;
+		scale: 0.96;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.skill-card,
+		.skill-card :global(.skill-logo),
+		.skill-tile {
+			transition: none;
+		}
+		.skill-card:hover {
+			translate: none;
+		}
+	}
+</style>
+
+<script>
+	const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-skill-tabs] [role="tab"]')];
+	const grid = document.getElementById('skill-grid')!;
+	const tiles = [...grid.querySelectorAll<HTMLElement>('.skill-tile')];
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const FADE = reduce ? 0 : 200;
+	let timer: number | undefined;
+
+	const select = (tab: HTMLButtonElement) => {
+		tabs.forEach((t) => {
+			const on = t === tab;
+			t.setAttribute('aria-selected', String(on));
+			t.tabIndex = on ? 0 : -1;
+		});
+		grid.setAttribute('aria-labelledby', tab.id);
+
+		const filter = tab.dataset.filter!;
+		const match = (el: HTMLElement) => filter === 'all' || el.dataset.cat === filter;
+
+		// 1. fade out everything currently visible
+		window.clearTimeout(timer);
+		tiles.forEach((el) => !el.hidden && el.classList.add('is-leaving'));
+
+		// 2. swap which tiles are in the grid, then fade the new set in
+		timer = window.setTimeout(() => {
+			tiles.forEach((el) => {
+				el.classList.remove('is-leaving');
+				el.hidden = !match(el);
+				if (!el.hidden) el.classList.add('is-entering');
+			});
+			requestAnimationFrame(() => requestAnimationFrame(() => tiles.forEach((el) => el.classList.remove('is-entering'))));
+		}, FADE);
+	};
+
+	tabs.forEach((tab, i) => {
+		tab.addEventListener('click', () => select(tab));
+		tab.addEventListener('keydown', (e) => {
+			const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+			if (!dir && e.key !== 'Home' && e.key !== 'End') return;
+			e.preventDefault();
+			const next = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : tabs[(i + dir + tabs.length) % tabs.length];
+			next.focus();
+			select(next);
+		});
+	});
+</script>

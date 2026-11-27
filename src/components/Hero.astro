@@ -1,0 +1,118 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import profile from '../../data/profile.json';
+import experience from '../../data/experience.json';
+import cp from '../../data/competitive-programming.json';
+
+const current = experience.find((e) => e.current && e.company);
+
+// Code card: every value comes from data/.
+const lines: [string, string | string[]][] = [
+	['name', profile.displayName],
+	['role', profile.headline],
+	['based', profile.location],
+	...(current ? [['now', `${current.role} @ ${current.company}`] as [string, string]] : []),
+	['stack', ['React', 'Node.js', 'PostgreSQL']],
+	['codeforces', `${cp.summary.problemsSolvedCodeforces} solved`],
+	['fuel', 'coffee'],
+];
+---
+
+<section id="top" class="container-page grid grid-cols-1 items-center gap-14 pt-14 md:pt-24 lg:grid-cols-12 lg:gap-10">
+	<div class="min-w-0 lg:col-span-6">
+		<p class="inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-3 text-sm font-medium text-ink" data-reveal>
+			<span class="relative flex size-2" aria-hidden="true">
+				<span class="absolute inset-0 animate-ping rounded-full bg-live opacity-60 motion-reduce:hidden"></span>
+				<span class="relative size-2 rounded-full bg-live"></span>
+			</span>
+			Available for work
+		</p>
+
+		<h1 class="mt-6 text-h1" data-reveal style="--reveal-delay: 60ms">
+			Hi, I’m {profile.nickname}. I build fast interfaces and solid backends.
+		</h1>
+
+		<p class="mt-6 text-lead text-muted" data-reveal style="--reveal-delay: 120ms">
+			Full-stack software engineer in {profile.location.split(',')[0]}{current && <> and <span class="whitespace-nowrap">{current.role.toLowerCase()}</span> of {current.company}</>}.
+		</p>
+
+		<div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay: 180ms">
+			<a href="#work" class="btn btn-primary">View my work</a>
+			<a href="#contact" class="btn btn-secondary group">
+				Get in touch
+				<ArrowRight size={16} stroke-width={1.75} aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5" />
+			</a>
+		</div>
+	</div>
+
+	<figure class="min-w-0 lg:col-span-6" data-reveal style="--reveal-delay: 240ms">
+		<div class="panel p-2 md:p-3 lg:ml-auto lg:w-fit lg:max-w-full">
+			<div class="vsc overflow-hidden rounded-card shadow-card">
+				<div class="vsc-tabs flex items-stretch font-mono text-xs">
+					<span class="vsc-tab flex items-center gap-2 px-4 py-2.5">
+						<span class="vsc-ts rounded-[3px] px-1 text-[10px] leading-4 font-semibold">TS</span>
+						mahbub.ts
+					</span>
+					<span class="flex-1"></span>
+				</div>
+				<ol class="vsc-code py-4 font-mono text-[12px] leading-[1.75] sm:text-[13px] xl:text-sm" aria-label="mahbub.ts">
+					<li><span class="t-comment">// about me, in one object</span></li>
+					<li><span class="t-keyword">const</span> <span class="t-const">mahbub</span> <span class="t-punct">=</span> <span class="t-brace">{"{"}</span></li>
+					{lines.map(([k, v]) => (
+						<li class="indent-1">
+							<span class="t-prop">{k}</span><span class="t-punct">:</span>{' '}
+							{Array.isArray(v)
+								? <><span class="t-bracket">[</span>{v.map((x, i) => <><span class="t-string">"{x}"</span>{i < v.length - 1 && <span class="t-punct">, </span>}</>)}<span class="t-bracket">]</span></>
+								: <span class="t-string">"{v}"</span>}<span class="t-punct">,</span>
+						</li>
+					))}
+					<li><span class="t-brace">{"}"}</span><span class="t-punct">;</span></li>
+				</ol>
+			</div>
+		</div>
+		<figcaption class="sr-only">A short code snippet summarising who I am.</figcaption>
+	</figure>
+</section>
+
+<style>
+	/* VS Code "Light+" palette. Scoped to the code card only: it's content, like a screenshot. */
+	.vsc { background: #ffffff; color: #000000; box-shadow: 0 0 0 1px var(--color-line), var(--shadow-card); }
+	.vsc-tabs { background: #f3f3f3; border-bottom: 1px solid #e5e5e5; }
+	.vsc-tab { background: #ffffff; color: #333333; border-top: 1px solid #005fb8; margin-bottom: -1px; }
+	.vsc-ts { background: #3178c6; color: #ffffff; }
+	/* One row per line: number gutter + code that wraps (no horizontal scroll). */
+	.vsc-code { counter-reset: line; }
+	.vsc-code > li {
+		position: relative;
+		padding-left: calc(3.5ch + 1.25rem);
+		padding-right: 1.25rem;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	@media (min-width: 64rem) {
+		.vsc-code > li { white-space: nowrap; }
+	}
+	.vsc-code > li::before {
+		counter-increment: line;
+		content: counter(line);
+		position: absolute;
+		left: 0;
+		width: 3.5ch;
+		text-align: right;
+		color: #237893;
+		user-select: none;
+	}
+	/* Indented lines: first line starts 2ch in, wrapped lines hang a further 2ch under the value. */
+	.vsc-code > li.indent-1 {
+		padding-left: calc(3.5ch + 1.25rem + 4ch);
+		text-indent: -2ch;
+	}
+	.t-comment { color: #008000; font-style: italic; }
+	.t-keyword { color: #0000ff; }
+	.t-const { color: #0070c1; }
+	.t-prop { color: #001080; }
+	.t-string { color: #a31515; }
+	.t-punct { color: #000000; }
+	.t-brace { color: #0431fa; }
+	.t-bracket { color: #319331; }
+</style>

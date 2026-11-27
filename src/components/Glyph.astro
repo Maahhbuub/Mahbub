@@ -1,0 +1,25 @@
+---
+import type { Glyph } from '../lib/tech';
+
+interface Props {
+	icon: Glyph;
+	size?: number;
+	brand?: boolean;
+	class?: string;
+	label?: boolean;
+}
+
+const { icon, size = 20, brand = false, class: className, label = false } = Astro.props;
+---
+
+<svg
+	viewBox="0 0 24 24"
+	width={size}
+	height={size}
+	fill={brand ? `#${icon.hex}` : 'currentColor'}
+	class={className}
+	role={label ? 'img' : undefined}
+	aria-label={label ? icon.title : undefined}
+	aria-hidden={label ? undefined : 'true'}
+	focusable="false"
+><path d={icon.path} /></svg>

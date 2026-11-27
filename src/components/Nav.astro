@@ -1,0 +1,141 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { Download, Menu, X } from '@lucide/astro';
+import profile from '../../data/profile.json';
+
+// Only show the Résumé button when the PDF is actually in /public (no dead download).
+const hasResume = existsSync(join(process.cwd(), 'public', profile.assets.resume));
+
+const links = [
+	{ href: '/#work', label: 'Work' },
+	{ href: '/#about', label: 'About' },
+	{ href: '/#experience', label: 'Experience' },
+	{ href: '/#contact', label: 'Contact' },
+];
+---
+
+<header id="site-nav" class="fixed inset-x-0 top-4 z-50 px-3 md:px-5">
+	<div class="relative mx-auto max-w-[calc(var(--container-content)-1.5rem)]">
+		<nav
+			class="nav-bar grid h-14 grid-cols-[1fr_auto] items-center rounded-full border border-transparent pr-2 pl-6 md:grid-cols-[1fr_auto_1fr]"
+			aria-label="Primary"
+		>
+			<a href="/" class="justify-self-start text-[15px] font-semibold tracking-tight text-ink">{profile.displayName}</a>
+
+			<ul class="hidden items-center gap-2 md:flex">
+				{links.map((l) => (
+					<li>
+						<a href={l.href} class="nav-link rounded-full px-3 py-1.5 text-[15px] font-medium text-ink transition-colors duration-150 hover:text-muted" data-nav-link>
+							{l.label}
+						</a>
+					</li>
+				))}
+			</ul>
+
+			<div class="flex items-center gap-1 justify-self-end">
+				{hasResume && (
+					<a href={profile.assets.resume} class="hidden items-center gap-2 rounded-full bg-ink px-[18px] py-2.5 text-[15px] leading-5 font-medium text-on-ink transition-colors duration-150 hover:bg-ink-hover md:inline-flex" download>
+						<Download size={15} stroke-width={1.75} aria-hidden="true" /> Résumé
+					</a>
+				)}
+				<button type="button" class="btn-icon md:hidden" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+					<span class="sr-only">Open menu</span>
+					<Menu size={20} stroke-width={1.75} aria-hidden="true" data-icon-open />
+					<X size={20} stroke-width={1.75} aria-hidden="true" class="hidden" data-icon-close />
+				</button>
+			</div>
+		</nav>
+
+		<div id="mobile-menu" class="absolute inset-x-0 top-full mt-2 hidden rounded-card border border-line bg-canvas p-2 shadow-nav md:hidden">
+			{links.map((l) => (
+				<a href={l.href} class="flex h-12 items-center rounded-full px-4 text-[15px] font-medium text-ink hover:bg-surface" data-mobile-link>{l.label}</a>
+			))}
+			{hasResume && (
+				<a href={profile.assets.resume} class="mt-1 flex h-12 items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-on-ink hover:bg-ink-hover" download>
+					<Download size={15} stroke-width={1.75} aria-hidden="true" /> Résumé
+				</a>
+			)}
+		</div>
+	</div>
+</header>
+<!-- Keeps page content clear of the fixed navbar. -->
+<div class="h-24" aria-hidden="true"></div>
+
+<style>
+	.nav-bar {
+		transition:
+			background-color 200ms ease,
+			border-color 200ms ease,
+			box-shadow 200ms ease,
+			backdrop-filter 200ms ease;
+	}
+	#site-nav[data-scrolled] .nav-bar,
+	#site-nav[data-open] .nav-bar {
+		background-color: color-mix(in srgb, var(--color-canvas) 70%, transparent);
+		border-color: color-mix(in srgb, var(--color-line) 60%, transparent);
+		box-shadow: var(--shadow-nav);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+	}
+	.nav-link[aria-current='location'] {
+		background-color: var(--color-surface);
+		color: var(--color-ink);
+	}
+</style>
+
+<script>
+	const header = document.getElementById('site-nav')!;
+	const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+	const menu = document.getElementById('mobile-menu')!;
+	const label = toggle.querySelector('.sr-only')!;
+
+	const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 20);
+	onScroll();
+	window.addEventListener('scroll', onScroll, { passive: true });
+	// Pages opened at an anchor jump after this script runs, so check again once loaded.
+	window.addEventListener('load', () => requestAnimationFrame(onScroll));
+	window.addEventListener('hashchange', onScroll);
+
+	const setOpen = (open: boolean) => {
+		toggle.setAttribute('aria-expanded', String(open));
+		header.toggleAttribute('data-open', open);
+		menu.classList.toggle('hidden', !open);
+		toggle.querySelector('[data-icon-open]')!.classList.toggle('hidden', open);
+		toggle.querySelector('[data-icon-close]')!.classList.toggle('hidden', !open);
+		label.textContent = open ? 'Close menu' : 'Open menu';
+	};
+	toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+	menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+			setOpen(false);
+			toggle.focus();
+		}
+	});
+	document.addEventListener('click', (e) => {
+		if (toggle.getAttribute('aria-expanded') === 'true' && !header.contains(e.target as Node)) setOpen(false);
+	});
+	window.matchMedia('(min-width: 48rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+
+	// Highlight the section in view (home page only).
+	const navLinks = header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+	const setActive = (id: string | null) =>
+		navLinks.forEach((a) => {
+			if (id && a.hash === `#${id}`) a.setAttribute('aria-current', 'location');
+			else a.removeAttribute('aria-current');
+		});
+	const spy = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+		},
+		{ rootMargin: '-45% 0px -50% 0px' },
+	);
+	navLinks.forEach((a) => {
+		const s = a.pathname === location.pathname ? document.querySelector(a.hash) : null;
+		if (s) spy.observe(s);
+	});
+	// Clear the highlight when back in the hero.
+	const hero = document.getElementById('top');
+	if (hero) new IntersectionObserver(([e]) => e.isIntersecting && setActive(null), { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+</script>
