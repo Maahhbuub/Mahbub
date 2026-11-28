@@ -5,6 +5,7 @@ import experience from '../../data/experience.json';
 import cp from '../../data/competitive-programming.json';
 
 const current = experience.find((e) => e.current && e.company);
+const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 
 // Code card: every value comes from data/.
 const lines: [string, string | string[]][] = [
@@ -28,15 +29,23 @@ const lines: [string, string | string[]][] = [
 			Available for work
 		</p>
 
-		<h1 class="mt-6 text-h1" data-reveal style="--reveal-delay: 60ms">
-			Hi, I’m {profile.nickname}. I build fast interfaces and solid backends.
+		<h1 class="mt-6 text-display whitespace-nowrap lg:text-[clamp(3.5rem,5.4vw,4.25rem)]" data-reveal style="--reveal-delay: 60ms">
+			Hey, <br/> I’m {profile.nickname}.
 		</h1>
 
-		<p class="mt-6 text-lead text-muted" data-reveal style="--reveal-delay: 120ms">
-			Full-stack software engineer in {profile.location.split(',')[0]}{current && <> and <span class="whitespace-nowrap">{current.role.toLowerCase()}</span> of {current.company}</>}.
+		<p class="mt-5 text-[1.125rem] font-medium sm:text-[1.5rem]" data-reveal style="--reveal-delay: 120ms">
+			<span class="sr-only">{profile.roles.join(', ')}</span>
+			<span aria-hidden="true">
+				<span data-article>{article(profile.roles[0])}</span>{' '}
+				<span id="hero-role" class="text-muted" data-roles={JSON.stringify(profile.roles)}>{profile.roles[0]}</span><span class="hero-caret" aria-hidden="true"></span>
+			</span>
 		</p>
 
-		<div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay: 180ms">
+		<p class="mt-6 max-w-lg text-base text-muted" data-reveal style="--reveal-delay: 180ms">
+			{profile.shortBio}
+		</p>
+
+		<div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay: 240ms">
 			<a href="#work" class="btn btn-primary">View my work</a>
 			<a href="#contact" class="btn btn-secondary group">
 				Get in touch
@@ -45,8 +54,8 @@ const lines: [string, string | string[]][] = [
 		</div>
 	</div>
 
-	<figure class="min-w-0 lg:col-span-6" data-reveal style="--reveal-delay: 240ms">
-		<div class="panel p-2 md:p-3 lg:ml-auto lg:w-fit lg:max-w-full">
+	<figure class="min-w-0 lg:col-span-6" data-reveal style="--reveal-delay: 300ms">
+		<div class="lg:ml-auto lg:w-fit lg:max-w-full">
 			<div class="vsc overflow-hidden rounded-card shadow-card">
 				<div class="vsc-tabs flex items-stretch font-mono text-xs">
 					<span class="vsc-tab flex items-center gap-2 px-4 py-2.5">
@@ -74,7 +83,56 @@ const lines: [string, string | string[]][] = [
 	</figure>
 </section>
 
+<script>
+	// Typewriter: type a role, hold, erase, move to the next one.
+	const el = document.getElementById('hero-role');
+	const articleEl = el?.parentElement?.querySelector('[data-article]');
+	const roles: string[] = el ? JSON.parse(el.dataset.roles || '[]') : [];
+	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const articleFor = (w: string) => (/^[aeiou]/i.test(w) ? 'An' : 'A');
+	const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+	async function run() {
+		if (!el || roles.length < 2) return;
+		let i = 0;
+		while (true) {
+			await wait(reduced ? 3000 : 1800);
+			const from = roles[i];
+			i = (i + 1) % roles.length;
+			const to = roles[i];
+			if (reduced) {
+				el.textContent = to;
+				if (articleEl) articleEl.textContent = articleFor(to);
+				continue;
+			}
+			for (let n = from.length; n >= 0; n--) {
+				el.textContent = from.slice(0, n);
+				await wait(35);
+			}
+			if (articleEl) articleEl.textContent = articleFor(to);
+			await wait(250);
+			for (let n = 1; n <= to.length; n++) {
+				el.textContent = to.slice(0, n);
+				await wait(70);
+			}
+		}
+	}
+	run();
+</script>
+
 <style>
+	.hero-caret {
+		display: inline-block;
+		width: 2px;
+		height: 1.1em;
+		margin-left: 3px;
+		vertical-align: -0.15em;
+		background: currentColor;
+		animation: caret-blink 1s steps(1) infinite;
+	}
+	@keyframes caret-blink { 50% { opacity: 0; } }
+	@media (prefers-reduced-motion: reduce) { .hero-caret { animation: none; } }
+
 	/* VS Code "Light+" palette. Scoped to the code card only: it's content, like a screenshot. */
 	.vsc { background: #ffffff; color: #000000; box-shadow: 0 0 0 1px var(--color-line), var(--shadow-card); }
 	.vsc-tabs { background: #f3f3f3; border-bottom: 1px solid #e5e5e5; }

@@ -10,10 +10,30 @@ const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));
 	<h2 id="stack-title" class="eyebrow text-center">My everyday stack</h2>
 	<ul class="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-7 md:gap-x-12">
 		{logos.map((l) => (
-			<li class="text-muted transition-colors duration-150 hover:text-ink" title={l.name}>
-				<Glyph icon={l.icon} size={28} />
+			<li class="stack-item" title={l.name}>
+				<Glyph icon={l.icon} size={28} brand class="stack-logo" />
 				<span class="sr-only">{l.name}</span>
 			</li>
 		))}
 	</ul>
 </section>
+
+<style>
+	/* Same treatment as the Skills tiles: grey until hovered, then the brand color. */
+	.stack-item :global(.stack-logo) {
+		filter: grayscale(1);
+		opacity: 0.6;
+		transition:
+			filter 200ms ease,
+			opacity 200ms ease;
+	}
+	.stack-item:hover :global(.stack-logo) {
+		filter: none;
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.stack-item :global(.stack-logo) {
+			transition: none;
+		}
+	}
+</style>

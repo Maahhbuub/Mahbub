@@ -25,7 +25,8 @@
     "repos": {
       "frontend": "https://github.com/Maahhbuub/zippify-web",
       "backend": "https://github.com/Maahhbuub/zippify-server"
-    }
+    },
+    "image": "/projects/Zippify.png"
   },
   {
     "title": "Wanderlust",

@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/geist-mono";
 
 /* Design tokens: see DESIGN.md. Default palette, type scale and shadows are
@@ -20,7 +20,7 @@
   --color-line-strong: #d4d4d4;
   --color-live: #16a34a; /* status dot only */
 
-  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
 
   --text-*: initial;
@@ -41,6 +41,11 @@
   --text-h2: clamp(2rem, 1.4rem + 2.2vw, 2.75rem);
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.4px;
+  /* Hero greeting only. Scales with the viewport so it always fits on one line;
+     lg+ uses a column-based size in Hero.astro. */
+  --text-display: min(10.5vw, 4.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -1.5px;
   --text-h1: clamp(2.5rem, 1.6rem + 3.4vw, 3.75rem);
   --text-h1--line-height: 1.05;
   --text-h1--letter-spacing: -0.6px;
