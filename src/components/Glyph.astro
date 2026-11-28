@@ -10,6 +10,16 @@ interface Props {
 }
 
 const { icon, size = 20, brand = false, class: className, label = false } = Astro.props;
+
+// Relative luminance of the brand color; very dark ones get recolored in dark mode (see global.css).
+const lum = (hex: string) => {
+	const [r, g, b] = [0, 2, 4].map((i) => {
+		const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+		return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+	});
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const darkBrand = brand && lum(icon.hex) < 0.05;
 ---
 
 <svg
@@ -17,6 +27,7 @@ const { icon, size = 20, brand = false, class: className, label = false } = Astr
 	width={size}
 	height={size}
 	fill={brand ? `#${icon.hex}` : 'currentColor'}
+	data-dark-brand={darkBrand ? '' : undefined}
 	class={className}
 	role={label ? 'img' : undefined}
 	aria-label={label ? icon.title : undefined}

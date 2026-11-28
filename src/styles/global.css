@@ -2,6 +2,9 @@
 @import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/geist-mono";
 
+/* Dark mode is driven by <html data-theme="dark">, set before first paint in Base.astro. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Design tokens: see DESIGN.md. Default palette, type scale and shadows are
    disabled so pages can only use these names. */
 @theme {
@@ -10,6 +13,7 @@
   --color-current: currentColor;
 
   --color-canvas: #ffffff;
+  --color-card: #ffffff; /* cards; a step lighter than canvas in dark mode */
   --color-surface: #f5f5f5;
   --color-surface-hover: #ebebeb;
   --color-line: #ebebeb;
@@ -72,9 +76,34 @@
   --spacing-section-sm: 5rem; /* 80px */
 }
 
+/* Dark palette: same token names, so every component switches with no extra classes. */
+[data-theme="dark"] {
+  --color-canvas: #0a0a0a;
+  --color-card: #121212;
+  --color-surface: #1c1c1c;
+  --color-surface-hover: #262626;
+  --color-line: #262626;
+  --color-ink: #ededed;
+  --color-ink-hover: #d4d4d4;
+  --color-muted: #a1a1a1;
+  --color-on-ink: #0a0a0a;
+  --color-line-strong: #3a3a3a;
+  --color-live: #22c55e;
+
+  /* Shadows barely show on black, so cards also get a faint hairline. */
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06), 0 4px 16px -4px rgb(0 0 0 / 0.6);
+  --shadow-nav: 0 0 0 1px rgb(255 255 255 / 0.04), 0 8px 30px rgb(0 0 0 / 0.5);
+  --shadow-card-hover: 0 0 0 1px rgb(255 255 255 / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+}
+
 @layer base {
   html {
     color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  html {
     -webkit-font-smoothing: antialiased;
   }
   body {
@@ -143,7 +172,15 @@
     @apply rounded-panel bg-surface p-3 md:p-6;
   }
   .card {
-    @apply rounded-card bg-canvas shadow-card;
+    @apply rounded-card bg-card shadow-card;
+  }
+  /* Translucent card (Work, About, Experience): the background 3D shape stays visible as it passes beneath. */
+  .card-glass {
+    background-color: color-mix(in srgb, var(--color-card) 72%, transparent);
+  }
+  /* Same idea for the grey Contact panel. */
+  .panel-glass {
+    background-color: color-mix(in srgb, var(--color-surface) 72%, transparent);
   }
   .card-interactive {
     @apply transition-[box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:shadow-card-hover;
@@ -155,6 +192,10 @@
 
   .eyebrow {
     @apply text-sm font-medium text-muted;
+  }
+  /* Brand logos that are near-black (Express, Prisma, GitHub…) would vanish on the dark page. */
+  [data-theme="dark"] svg[data-dark-brand] {
+    fill: var(--color-ink);
   }
   .heading-block {
     @apply mx-auto max-w-measure text-center;

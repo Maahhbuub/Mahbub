@@ -31,6 +31,11 @@ const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));
 		filter: none;
 		opacity: 1;
 	}
+	/* Dark mode: grayscale of a dark brand color is too dim on black, so rest as flat light gray instead. */
+	:global([data-theme='dark']) .stack-item:not(:hover) :global(.stack-logo) {
+		filter: grayscale(1) brightness(0) invert(1);
+		opacity: 0.55;
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.stack-item :global(.stack-logo) {
 			transition: none;

@@ -56,15 +56,16 @@ const lines: [string, string | string[]][] = [
 
 	<figure class="min-w-0 lg:col-span-6" data-reveal style="--reveal-delay: 300ms">
 		<div class="lg:ml-auto lg:w-fit lg:max-w-full">
-			<div class="vsc overflow-hidden rounded-card shadow-card">
-				<div class="vsc-tabs flex items-stretch font-mono text-xs">
-					<span class="vsc-tab flex items-center gap-2 px-4 py-2.5">
-						<span class="vsc-ts rounded-[3px] px-1 text-[10px] leading-4 font-semibold">TS</span>
-						mahbub.ts
+			<div class="mac-window overflow-hidden rounded-well">
+				<div class="mac-titlebar relative flex h-11 items-center px-4">
+					<span class="relative z-10 flex gap-2" aria-hidden="true">
+						<span class="mac-light mac-close"></span>
+						<span class="mac-light mac-min"></span>
+						<span class="mac-light mac-max"></span>
 					</span>
-					<span class="flex-1"></span>
+					<span class="mac-title absolute inset-x-0 text-center text-[13px] font-semibold">mahbub.ts</span>
 				</div>
-				<ol class="vsc-code py-4 font-mono text-[12px] leading-[1.75] sm:text-[13px] xl:text-sm" aria-label="mahbub.ts">
+				<ol class="mac-code pt-4 pb-6 font-mono text-[12px] leading-[1.8] sm:text-[13px] xl:text-sm" aria-label="mahbub.ts">
 					<li><span class="t-comment">// about me, in one object</span></li>
 					<li><span class="t-keyword">const</span> <span class="t-const">mahbub</span> <span class="t-punct">=</span> <span class="t-brace">{"{"}</span></li>
 					{lines.map(([k, v]) => (
@@ -133,44 +134,93 @@ const lines: [string, string | string[]][] = [
 	@keyframes caret-blink { 50% { opacity: 0; } }
 	@media (prefers-reduced-motion: reduce) { .hero-caret { animation: none; } }
 
-	/* VS Code "Light+" palette. Scoped to the code card only: it's content, like a screenshot. */
-	.vsc { background: #ffffff; color: #000000; box-shadow: 0 0 0 1px var(--color-line), var(--shadow-card); }
-	.vsc-tabs { background: #f3f3f3; border-bottom: 1px solid #e5e5e5; }
-	.vsc-tab { background: #ffffff; color: #333333; border-top: 1px solid #005fb8; margin-bottom: -1px; }
-	.vsc-ts { background: #3178c6; color: #ffffff; }
+	/* macOS window, Xcode colors. Scoped to the code card only: it's content, like a screenshot. */
+	.mac-window {
+		--mac-bg: rgb(255 255 255 / 0.72);
+		--mac-bar: rgb(246 246 246 / 0.6);
+		--mac-edge: rgb(0 0 0 / 0.1);
+		--mac-gutter: rgb(0 0 0 / 0.22);
+		--mac-title: rgb(0 0 0 / 0.7);
+		background: var(--mac-bg);
+		-webkit-backdrop-filter: blur(24px) saturate(180%);
+		backdrop-filter: blur(24px) saturate(180%);
+		box-shadow:
+			0 0 0 0.5px var(--mac-edge),
+			inset 0 0.5px 0 rgb(255 255 255 / 0.6),
+			0 2px 6px -2px rgb(0 0 0 / 0.08),
+			0 24px 56px -16px rgb(0 0 0 / 0.22);
+	}
+	:global([data-theme='dark']) .mac-window {
+		--mac-bg: rgb(30 30 32 / 0.72);
+		--mac-bar: rgb(44 44 46 / 0.55);
+		--mac-edge: rgb(255 255 255 / 0.12);
+		--mac-gutter: rgb(255 255 255 / 0.22);
+		--mac-title: rgb(255 255 255 / 0.72);
+		box-shadow:
+			0 0 0 0.5px var(--mac-edge),
+			inset 0 0.5px 0 rgb(255 255 255 / 0.08),
+			0 2px 6px -2px rgb(0 0 0 / 0.4),
+			0 24px 56px -16px rgb(0 0 0 / 0.7);
+	}
+	.mac-titlebar {
+		background: var(--mac-bar);
+		border-bottom: 0.5px solid var(--mac-edge);
+	}
+	.mac-title { color: var(--mac-title); letter-spacing: -0.1px; }
+	/* Traffic lights: flat fill with a hairline rim, like the real ones. */
+	.mac-light {
+		width: 12px;
+		height: 12px;
+		border-radius: 9999px;
+		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18);
+	}
+	.mac-close { background: #ff5f57; }
+	.mac-min { background: #febc2e; }
+	.mac-max { background: #28c840; }
+
 	/* One row per line: number gutter + code that wraps (no horizontal scroll). */
-	.vsc-code { counter-reset: line; }
-	.vsc-code > li {
+	.mac-code { counter-reset: line; }
+	.mac-code > li {
 		position: relative;
 		padding-left: calc(3.5ch + 1.25rem);
-		padding-right: 1.25rem;
+		padding-right: 1.5rem;
 		white-space: normal;
 		overflow-wrap: anywhere;
 	}
 	@media (min-width: 64rem) {
-		.vsc-code > li { white-space: nowrap; }
+		.mac-code > li { white-space: nowrap; }
 	}
-	.vsc-code > li::before {
+	.mac-code > li::before {
 		counter-increment: line;
 		content: counter(line);
 		position: absolute;
 		left: 0;
 		width: 3.5ch;
 		text-align: right;
-		color: #237893;
+		color: var(--mac-gutter);
 		user-select: none;
 	}
 	/* Indented lines: first line starts 2ch in, wrapped lines hang a further 2ch under the value. */
-	.vsc-code > li.indent-1 {
+	.mac-code > li.indent-1 {
 		padding-left: calc(3.5ch + 1.25rem + 4ch);
 		text-indent: -2ch;
 	}
-	.t-comment { color: #008000; font-style: italic; }
-	.t-keyword { color: #0000ff; }
-	.t-const { color: #0070c1; }
-	.t-prop { color: #001080; }
-	.t-string { color: #a31515; }
-	.t-punct { color: #000000; }
-	.t-brace { color: #0431fa; }
-	.t-bracket { color: #319331; }
+
+	/* Xcode "Default (Light)" */
+	.mac-code { color: #262626; }
+	.t-comment { color: #707f8c; }
+	.t-keyword { color: #ad3da4; font-weight: 600; }
+	.t-const { color: #0f68a0; }
+	.t-prop { color: #3e8087; }
+	.t-string { color: #d12f1b; }
+	.t-punct, .t-brace, .t-bracket { color: #262626; }
+
+	/* Xcode "Default (Dark)" */
+	:global([data-theme='dark']) .mac-code { color: #dfdfe0; }
+	:global([data-theme='dark']) .t-comment { color: #7f8c98; }
+	:global([data-theme='dark']) .t-keyword { color: #ff7ab2; }
+	:global([data-theme='dark']) .t-const { color: #4eb0cc; }
+	:global([data-theme='dark']) .t-prop { color: #78c2b3; }
+	:global([data-theme='dark']) .t-string { color: #ff8170; }
+	:global([data-theme='dark']) :is(.t-punct, .t-brace, .t-bracket) { color: #dfdfe0; }
 </style>

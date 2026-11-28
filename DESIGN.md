@@ -14,7 +14,8 @@ default palette, type scale and shadows are switched off, so pages can only use 
 
 | Token | Value | Role |
 |---|---|---|
-| `canvas` | `#FFFFFF` | Page background, cards inside panels |
+| `canvas` | `#FFFFFF` | Page background |
+| `card` | `#FFFFFF` | Card fill (`.card`) |
 | `surface` | `#F5F5F5` | Section panels, secondary buttons, image wells, tags |
 | `line-strong` | `#D4D4D4` | Timeline dot rings |
 | `surface-hover` | `#EBEBEB` | Hover on secondary buttons and tags |
@@ -29,6 +30,26 @@ Rules:
 - No accent color, no gradients. State changes use the gray steps above.
 - Tech logos are always monochrome (`muted`, or `ink` on hover). Never in brand colors.
 - `muted` is the lightest gray allowed for text.
+
+### Dark mode
+
+Set by `<html data-theme="dark">`, chosen before first paint in `Base.astro`: the visitor's saved
+choice (`localStorage.theme`), otherwise the system setting. The sun/moon pill in the navbar
+(`ThemeToggle.astro`) switches it. Same token names, new values, so components need no `dark:` classes:
+
+| Token | Dark value |
+|---|---|
+| `canvas` | `#0A0A0A` |
+| `card` | `#121212` (a step above the page so cards read without relying on shadow) |
+| `surface` / `surface-hover` | `#1C1C1C` / `#262626` |
+| `line` / `line-strong` | `#262626` / `#3A3A3A` |
+| `ink` / `ink-hover` | `#EDEDED` / `#D4D4D4` |
+| `muted` | `#A1A1A1` |
+| `on-ink` | `#0A0A0A` |
+
+- Shadows add a faint white hairline, since black shadows don't show on a black page.
+- Near-black brand logos (Express, Prisma, GitHub…) render in `ink`. Resting logos are flat light gray, not grayscale.
+- The hero code card switches to its dark glass and Xcode dark colors; the background canvas draws in the dark `ink`.
 
 ## 2. Typography
 
@@ -104,11 +125,13 @@ right (↗).
 
 **Status badge:** pill, `bg-surface`, `text-sm` 500, a 8px `live` dot with a soft pulse.
 
-**Code card:** styled like a VS Code editor using the default "Light+" theme: white body with a
-`line` ring, `#F3F3F3` tab bar with one active white `mahbub.ts` tab (`#005FB8` top border), `#237893` line
-numbers, Geist Mono 14px. Syntax colors: keywords `#0000FF`, constants `#0070C1`, properties `#001080`,
-strings `#A31515`, comments `#008000` italic, braces `#0431FA`, brackets `#319331`, punctuation `#000000`.
-These colors are scoped to the card (it's content, like a screenshot) and must not be used anywhere else.
+**Code card:** a macOS window. Frosted glass (72% white / `#1E1E20` in dark, `blur(24px) saturate(180%)`)
+so the background shape blurs behind it, 14px radius, 0.5px hairline edge and a deep soft shadow. Title bar
+with traffic lights (`#FF5F57`, `#FEBC2E`, `#28C840`, 12px) and a centered `mahbub.ts` title, 13px 600.
+Geist Mono 14px with faint line numbers. Syntax colors follow Xcode Default: light — keywords `#AD3DA4` 600,
+constants `#0F68A0`, properties `#3E8087`, strings `#D12F1B`, comments `#707F8C`, plain `#262626`; dark —
+keywords `#FF7AB2`, constants `#4EB0CC`, properties `#78C2B3`, strings `#FF8170`, comments `#7F8C98`,
+plain `#DFDFE0`. These colors are scoped to the card (it's content, like a screenshot) and must not be used anywhere else.
 
 **Stat card:** white card, number in `text-h2` 650, label `text-sm muted`.
 

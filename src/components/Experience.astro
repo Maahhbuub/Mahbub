@@ -48,7 +48,7 @@ const range = years.length ? (Math.min(...years) === Math.max(...years) ? `${yea
 	</div>
 
 	<div class="mt-12 space-y-3 md:space-y-4">
-		<ol class="card divide-y divide-line px-6 md:px-8" data-reveal>
+		<ol class="card card-glass divide-y divide-line px-6 md:px-8" data-reveal>
 			{entries.map((e) => {
 				const Icon = e.kind === 'education' ? GraduationCap : Briefcase;
 				return (
@@ -78,7 +78,7 @@ const range = years.length ? (Math.min(...years) === Math.max(...years) ? `${yea
 			})}
 		</ol>
 
-		<div class="card px-6 md:px-8" data-reveal>
+		<div class="card card-glass px-6 md:px-8" data-reveal>
 			<div class="flex items-center justify-between gap-4 border-b border-line py-5">
 				<h3 id="achievements-title" class="text-base font-semibold text-ink">Achievements</h3>
 				{range && <p class="text-sm text-muted">{range}</p>}

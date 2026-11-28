@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Download, Menu, X } from '@lucide/astro';
 import profile from '../../data/profile.json';
+import ThemeToggle from './ThemeToggle.astro';
 
 // Only show the Résumé button when the PDF is actually in /public (no dead download).
 const hasResume = existsSync(join(process.cwd(), 'public', profile.assets.resume));
@@ -19,7 +20,7 @@ const links = [
 <header id="site-nav" class="fixed inset-x-0 top-4 z-50 px-3 md:px-5">
 	<div class="relative mx-auto max-w-[calc(var(--container-content)-1.5rem)]">
 		<nav
-			class="nav-bar grid h-14 grid-cols-[1fr_auto] items-center rounded-full border border-transparent pr-2 pl-6 md:grid-cols-[1fr_auto_1fr]"
+			class="nav-bar grid h-14 grid-cols-[1fr_auto] items-center rounded-full border border-transparent pr-2 pl-4 sm:pl-6 md:grid-cols-[1fr_auto_1fr]"
 			aria-label="Primary"
 		>
 			<a href="/" class="justify-self-start text-[15px] font-semibold tracking-tight text-ink">{profile.displayName}</a>
@@ -34,10 +35,11 @@ const links = [
 				))}
 			</ul>
 
-			<div class="flex items-center gap-1 justify-self-end">
+			<div class="flex items-center gap-1.5 justify-self-end md:gap-2">
+				<ThemeToggle />
 				{hasResume && (
-					<a href={profile.assets.resume} class="hidden items-center gap-2 rounded-full bg-ink px-[18px] py-2.5 text-[15px] leading-5 font-medium text-on-ink transition-colors duration-150 hover:bg-ink-hover md:inline-flex" download>
-						<Download size={15} stroke-width={1.75} aria-hidden="true" /> Resume
+					<a href={profile.assets.resume} class="hidden size-10 items-center justify-center gap-2 rounded-full bg-ink text-[15px] leading-5 font-medium text-on-ink transition-colors duration-150 hover:bg-ink-hover md:inline-flex lg:size-auto lg:px-[18px] lg:py-2.5" download aria-label="Download resume">
+						<Download size={15} stroke-width={1.75} aria-hidden="true" /> <span class="hidden lg:inline">Resume</span>
 					</a>
 				)}
 				<button type="button" class="btn-icon md:hidden" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
@@ -84,14 +86,14 @@ const links = [
 	}
 	/* Narrows a little once it floats over the page. */
 	#site-nav[data-scrolled] .nav-bar {
-		max-width: min(calc(100% - 1rem), 60rem);
+		max-width: min(calc(100% - 0.5rem), 60rem);
 	}
-	/* Mobile menu follows the bar's width (the bar only loses 0.5rem a side below md). */
+	/* Mobile menu follows the bar's width (the bar only loses 0.25rem a side below md). */
 	#mobile-menu {
 		transition: inset 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
 	#site-nav[data-scrolled] #mobile-menu {
-		inset-inline: 0.5rem;
+		inset-inline: 0.25rem;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.nav-bar,

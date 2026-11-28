@@ -93,6 +93,11 @@ const tiles = categories.flatMap((c) =>
 		filter: none;
 		opacity: 1;
 	}
+	/* Dark mode: grayscale of a dark brand color is too dim on black, so rest as flat light gray instead. */
+	:global([data-theme='dark']) .skill-card:not(:hover) :global(.skill-logo) {
+		filter: grayscale(1) brightness(0) invert(1);
+		opacity: 0.55;
+	}
 
 	/* Same column counts as before, but rows are centered (the last partial row sits in the middle). */
 	.skill-grid {

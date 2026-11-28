@@ -1,7 +1,7 @@
 ---
 // Scroll-reactive background: dot grid, rotating wireframe icosahedron + octahedron,
 // and right-edge ruler ticks. Ported from the provided
-// React component (ScrollBackground.jsx) to a dependency-free Astro component, light theme only.
+// React component (ScrollBackground.jsx) to a dependency-free Astro component. Follows the light/dark theme.
 ---
 
 <div class="scroll-bg-root" aria-hidden="true">
@@ -62,7 +62,9 @@
 	const ctx = canvas?.getContext('2d');
 
 	if (canvas && ctx) {
-		const INK = '20, 20, 20'; // --color-ink #141414
+		// Line color follows the theme: --color-ink in each palette.
+		const inkFor = () => (document.documentElement.dataset.theme === 'dark' ? '237, 237, 237' : '20, 20, 20');
+		let INK = inkFor();
 		const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 		let width = 0, height = 0, dpr = 1;
@@ -213,6 +215,11 @@
 			cancelAnimationFrame(rafId);
 			rafId = 0;
 			requestFrame();
+		});
+
+		new MutationObserver(() => { INK = inkFor(); requestFrame(); }).observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-theme'],
 		});
 
 		requestFrame();

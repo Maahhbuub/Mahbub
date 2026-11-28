@@ -1,0 +1,70 @@
+---
+import { Moon, Sun } from '@lucide/astro';
+---
+
+<!-- Light/dark switch: a pill with a raised thumb that slides under the active icon.
+     The active state comes from <html data-theme>, so it is right before any JS runs. -->
+<div class="theme-toggle relative inline-flex shrink-0 rounded-full bg-surface p-1" role="group" aria-label="Color theme" data-theme-toggle>
+	<span class="theme-thumb absolute top-1 left-1 size-7 rounded-full bg-canvas shadow-card md:size-8 dark:bg-line-strong" aria-hidden="true"></span>
+	<button type="button" class="theme-btn relative inline-flex size-7 items-center justify-center rounded-full md:size-8" data-set-theme="light" aria-pressed="false">
+		<Sun size={16} stroke-width={1.75} aria-hidden="true" />
+		<span class="sr-only">Light theme</span>
+	</button>
+	<button type="button" class="theme-btn relative inline-flex size-7 items-center justify-center rounded-full md:size-8" data-set-theme="dark" aria-pressed="false">
+		<Moon size={16} stroke-width={1.75} aria-hidden="true" />
+		<span class="sr-only">Dark theme</span>
+	</button>
+</div>
+
+<style>
+	/* Needs JS to switch, so it only appears when JS runs. */
+	:global(html:not(.js)) .theme-toggle {
+		display: none;
+	}
+	.theme-thumb {
+		transition: translate 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	:global([data-theme='dark']) .theme-thumb {
+		translate: 100% 0;
+	}
+	.theme-btn {
+		color: var(--color-muted);
+		transition: color 150ms ease;
+	}
+	.theme-btn:hover,
+	:global([data-theme='light']) .theme-btn[data-set-theme='light'],
+	:global([data-theme='dark']) .theme-btn[data-set-theme='dark'] {
+		color: var(--color-ink);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.theme-thumb {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	type Theme = 'light' | 'dark';
+	const root = document.documentElement;
+	const toggles = document.querySelectorAll<HTMLElement>('[data-theme-toggle]');
+
+	const sync = () => {
+		toggles.forEach((t) =>
+			t.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
+				b.setAttribute('aria-pressed', String(b.dataset.setTheme === root.dataset.theme));
+			}),
+		);
+	};
+
+	toggles.forEach((t) =>
+		t.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
+			b.addEventListener('click', () => {
+				(window as unknown as { __setTheme: (t: Theme) => void }).__setTheme(b.dataset.setTheme as Theme);
+			});
+		}),
+	);
+
+	// Also catches changes made by the system setting (see Base.astro).
+	new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+	sync();
+</script>
