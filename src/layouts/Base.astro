@@ -113,7 +113,13 @@ const personLd = {
 					},
 					{ rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
 				);
-				items.forEach((el) => io.observe(el));
+				// Anything already on screen at load (even just its top edge) animates in right away,
+				// so a partly visible block like the hero code card never sits there as blank space.
+				const vh = window.innerHeight;
+				items.forEach((el) => {
+					if (el.getBoundingClientRect().top < vh) el.classList.add('is-visible');
+					else io.observe(el);
+				});
 			}
 		</script>
 	</body>
