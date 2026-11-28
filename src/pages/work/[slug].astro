@@ -51,28 +51,28 @@ const { project: p, next } = Astro.props;
 					</div>
 				</div>
 
-				<div class="panel mt-10 p-2 md:p-3" data-reveal style="--reveal-delay: 120ms">
-					<div class="card p-2">
+				<div class="mt-10" data-reveal style="--reveal-delay: 120ms">
+					<div class="card card-glass p-2">
 						<ProjectVisual project={p} size="lg" eager banner />
 					</div>
 				</div>
 			</header>
 
 			<div class="container-page grid grid-cols-1 gap-10 pt-12 md:pt-16 lg:grid-cols-12">
-				<div class="panel space-y-3 md:space-y-4 lg:col-span-8">
-					<section class="card p-6 md:p-8" aria-labelledby="problem" data-reveal>
+				<div class="space-y-3 md:space-y-4 lg:col-span-8">
+					<section class="card card-glass p-6 md:p-8" aria-labelledby="problem" data-reveal>
 						<p class="eyebrow">01</p>
 						<h2 id="problem" class="mt-2 text-h3">The problem</h2>
 						<p class="mt-3 text-base text-ink/85">{p.problem}</p>
 					</section>
 
-					<section class="card p-6 md:p-8" aria-labelledby="role" data-reveal>
+					<section class="card card-glass p-6 md:p-8" aria-labelledby="role" data-reveal>
 						<p class="eyebrow">02</p>
 						<h2 id="role" class="mt-2 text-h3">My role</h2>
 						<p class="mt-3 text-base text-ink/85">{p.role}</p>
 					</section>
 
-					<section class="card p-6 md:p-8" aria-labelledby="approach" data-reveal>
+					<section class="card card-glass p-6 md:p-8" aria-labelledby="approach" data-reveal>
 						<p class="eyebrow">03</p>
 						<h2 id="approach" class="mt-2 text-h3">The approach</h2>
 						{p.architecture.length > 0 && (
@@ -110,8 +110,8 @@ const { project: p, next } = Astro.props;
 				</div>
 
 				<aside class="lg:col-span-4" aria-label="Project details">
-					<div class="panel space-y-3 lg:sticky lg:top-24" data-reveal>
-						<div class="card p-6">
+					<div class="space-y-3 lg:sticky lg:top-24" data-reveal>
+						<div class="card card-glass p-6">
 							<h2 class="text-sm font-semibold text-ink">Tech stack</h2>
 							<ul class="mt-4 flex flex-wrap gap-1.5">
 								{p.techStack.map((t) => {
@@ -120,7 +120,7 @@ const { project: p, next } = Astro.props;
 								})}
 							</ul>
 						</div>
-						<div class="card p-6">
+						<div class="card card-glass p-6">
 							<h2 class="text-sm font-semibold text-ink">At a glance</h2>
 							<dl class="mt-4 space-y-3 text-sm">
 								{p.year && <div class="flex justify-between gap-4"><dt class="text-muted">Year</dt><dd class="text-ink">{p.year}</dd></div>}
@@ -133,7 +133,7 @@ const { project: p, next } = Astro.props;
 			</div>
 
 			<nav class="container-page pt-12 md:pt-16" aria-label="Next project">
-				<a href={`/work/${next.slug}`} class="panel group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-surface-hover md:p-10" data-reveal>
+				<a href={`/work/${next.slug}`} class="panel panel-glass group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-surface-hover md:p-10" data-reveal>
 					<span>
 						<span class="eyebrow block">Next project</span>
 						<span class="mt-2 block text-h2 font-heading text-ink">{next.title}</span>
