@@ -1,5 +1,7 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { ArrowRight, Download } from '@lucide/astro';
 import profile from '../../data/profile.json';
 import experience from '../../data/experience.json';
 import cp from '../../data/competitive-programming.json';
@@ -13,6 +15,8 @@ const profileIcons = { GitHub: github, LinkedIn: linkedin, LeetCode: leetcode, C
 const profiles = Object.entries(profileIcons)
 	.map(([platform, icon]) => ({ platform, icon, url: social.find((s) => s.platform === platform)?.url }))
 	.filter((p) => p.url);
+// Resume pill only when the PDF is really in /public (no dead download).
+const hasResume = existsSync(join(process.cwd(), 'public', profile.assets.resume));
 const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 
 // Code card: every value comes from data/.
@@ -61,7 +65,7 @@ const lines: [string, string | string[]][] = [
 			</a>
 		</div>
 
-		<ul class="mt-4 flex flex-wrap gap-1" aria-label="Find me online" data-reveal style="--reveal-delay: 270ms">
+		<ul class="mt-4 flex flex-wrap gap-1" aria-label="Profiles and resume" data-reveal style="--reveal-delay: 270ms">
 			{profiles.map((p) => (
 				<li>
 					<a href={p.url} target="_blank" rel="noopener noreferrer" class="social-link inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover">
@@ -71,6 +75,15 @@ const lines: [string, string | string[]][] = [
 					</a>
 				</li>
 			))}
+			{hasResume && (
+				<li>
+					<a href={profile.assets.resume} download class="social-link inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover">
+						<Download size={14} stroke-width={2} aria-hidden="true" />
+						<span class="social-label">Resume</span>
+						<span class="sr-only">(PDF download)</span>
+					</a>
+				</li>
+			)}
 		</ul>
 	</div>
 
