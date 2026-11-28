@@ -126,7 +126,7 @@ right (↗).
 **Status badge:** pill, `bg-surface`, `text-sm` 500, a 8px `live` dot with a soft pulse.
 
 **Code card:** a macOS window. Frosted glass (72% white / `#1E1E20` in dark, `blur(24px) saturate(180%)`)
-so the background shape blurs behind it, 14px radius, 0.5px hairline edge and a deep soft shadow. Title bar
+so the background shape blurs behind it, 14px radius, 0.5px hairline edge and a short, soft shadow. Title bar
 with traffic lights (`#FF5F57`, `#FEBC2E`, `#28C840`, 12px) and a centered `mahbub.ts` title, 13px 600.
 Geist Mono 14px with faint line numbers. Syntax colors follow Xcode Default: light — keywords `#AD3DA4` 600,
 constants `#0F68A0`, properties `#3E8087`, strings `#D12F1B`, comments `#707F8C`, plain `#262626`; dark —
