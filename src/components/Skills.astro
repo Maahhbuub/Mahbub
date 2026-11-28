@@ -59,6 +59,12 @@ const tiles = categories.flatMap((c) =>
 <style>
 	/* Phones: one row that scrolls sideways instead of wrapping. py-1 keeps the focus ring unclipped. */
 	.skill-tabs { scrollbar-width: none; }
+	@media (max-width: 39.99rem) {
+		.skill-tabs {
+			-webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+			mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+		}
+	}
 	.skill-tabs::-webkit-scrollbar { display: none; }
 
 	.skill-tab[aria-selected='false'] {

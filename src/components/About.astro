@@ -27,7 +27,7 @@ const stats = [
 <section id="about" class="section container-page" aria-labelledby="about-title">
 	<div>
 		<div class="grid gap-3 md:gap-4 lg:grid-cols-12">
-			<div class="card card-glass flex flex-col items-start p-6 md:p-8 lg:col-span-4" data-reveal>
+			<div class="card card-glass flex flex-col items-start justify-center p-6 md:p-8 lg:col-span-4" data-reveal>
 				{hasPhoto ? (
 					<img src={profile.assets.avatar} alt={`Portrait of ${profile.displayName}`} width="160" height="160" loading="lazy" class="size-28 rounded-full object-cover md:size-36" />
 				) : (
@@ -35,7 +35,7 @@ const stats = [
 				)}
 				<p class="mt-6 text-h3 font-semibold">{profile.fullName}</p>
 				<p class="text-sm text-muted">{profile.headline} · {profile.location}</p>
-				<p class="mt-auto pt-8 text-sm text-muted italic">“{profile.tagline}”</p>
+				<p class="mt-5 text-sm text-muted italic">“{profile.tagline}”</p>
 			</div>
 
 			<div class="card card-glass p-6 md:p-10 lg:col-span-8" data-reveal style="--reveal-delay: 60ms">

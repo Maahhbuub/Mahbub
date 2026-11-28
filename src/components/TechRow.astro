@@ -19,10 +19,11 @@ const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));
 </section>
 
 <style>
-	/* Same treatment as the Skills tiles: grey until hovered, then the brand color. */
+	/* Flat muted grey at rest (black at 56% = #707070 on white, 4.9:1), brand color on hover.
+	   Grayscale was too faint for light brands like React and Tailwind. */
 	.stack-item :global(.stack-logo) {
-		filter: grayscale(1);
-		opacity: 0.6;
+		filter: brightness(0);
+		opacity: 0.56;
 		transition:
 			filter 200ms ease,
 			opacity 200ms ease;

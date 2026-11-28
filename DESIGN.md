@@ -129,7 +129,7 @@ right (↗).
 so the background shape blurs behind it, 14px radius, 0.5px hairline edge and a short, soft shadow. Title bar
 with traffic lights (`#FF5F57`, `#FEBC2E`, `#28C840`, 12px) and a centered `mahbub.ts` title, 13px 600.
 Geist Mono 14px with faint line numbers. Syntax colors follow Xcode Default: light — keywords `#AD3DA4` 600,
-constants `#0F68A0`, properties `#3E8087`, strings `#D12F1B`, comments `#707F8C`, plain `#262626`; dark —
+constants `#0F68A0`, properties `#3E8087`, strings `#D12F1B`, comments `#5D6C79`, plain `#262626`; dark —
 keywords `#FF7AB2`, constants `#4EB0CC`, properties `#78C2B3`, strings `#FF8170`, comments `#7F8C98`,
 plain `#DFDFE0`. These colors are scoped to the card (it's content, like a screenshot) and must not be used anywhere else.
 
