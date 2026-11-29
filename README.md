@@ -28,13 +28,13 @@ All text comes from JSON files in `src/data/`, so most updates don't touch any c
 | `profile.json` | Name, headline, location, tagline, stats, asset paths (avatar, résumé) |
 | `contact.json` | Email and phone in the Contact section |
 | `social-links.json` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
-| `projects.json` | Project cards and case studies: stack, features, architecture, links, screenshot path |
-| `experience.json`, `education.json`, `achievements.json` | The Experience timeline and awards |
 | `skills.json` | The Skills grid and the technology count in About |
+| `experience.json`, `education.json`, `achievements.json` | The Experience timeline and awards |
 | `competitive-programming.json` | Codeforces numbers in the hero, code card and About |
 
-Each case study's one-line result, problem, role and outcome live in `src/lib/projects.ts`. A
-project only gets a card if it has an entry there. Keep the numbers real.
+Projects live in `src/lib/projects.ts`: stack, features, architecture, links, screenshot path, and
+each case study's one-line result, problem, role and outcome (`caseStudy`). A project only gets a
+card if it has a `caseStudy`. Keep the numbers real.
 
 `gallery.json` isn't used by any page yet.
 
@@ -44,7 +44,7 @@ Put these in `public/`. Each one appears automatically once its file exists:
 
 - `Mahbub.pdf`: the résumé behind the navbar's Résumé button. The button hides if the file is missing.
 - `avatar.png`: the portrait in About. Until it exists, an "MR" monogram is shown.
-- Project screenshots at the `image` path in `projects.json` (for example
+- Project screenshots at the `image` path in `src/lib/projects.ts` (for example
   `public/projects/Wanderlust.png`). Until one exists, the card shows the project's tech logos.
 
 ## Project structure
