@@ -21,7 +21,7 @@ npm run preview   # serve ./dist locally
 
 ## Editing content
 
-All text comes from JSON files in `data/`, so most updates don't touch any components.
+All text comes from JSON files in `src/data/`, so most updates don't touch any components.
 
 | File | What it drives |
 |---|---|
@@ -50,9 +50,9 @@ Put these in `public/`. Each one appears automatically once its file exists:
 ## Project structure
 
 ```text
-data/                 Site content (JSON)
 public/               Static files served as-is
 src/
+  data/               Site content (JSON)
   components/         One component per section, plus Nav, Footer and helpers
   layouts/Base.astro  <head>, SEO and structured data, skip link, scroll reveal
   lib/                Case-study copy (projects.ts) and tech logos (tech.ts)

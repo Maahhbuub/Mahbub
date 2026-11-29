@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Download, Menu, X } from '@lucide/astro';
-import profile from '../../data/profile.json';
+import profile from '../data/profile.json';
 import ThemeToggle from './ThemeToggle.astro';
 
 const hasResume = existsSync(join(process.cwd(), 'public', profile.assets.resume));

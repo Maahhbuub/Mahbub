@@ -7,7 +7,7 @@ import Glyph from '../../components/Glyph.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
 import { glyph, github as ghGlyph } from '../../lib/tech';
 import { projects, type CaseStudy } from '../../lib/projects';
-import profile from '../../../data/profile.json';
+import profile from '../../data/profile.json';
 
 export function getStaticPaths() {
 	return projects.map((p, i) => ({

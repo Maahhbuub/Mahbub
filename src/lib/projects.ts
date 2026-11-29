@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import raw from '../../data/projects.json';
+import raw from '../data/projects.json';
 
 export interface CaseStudy {
 	slug: string;
