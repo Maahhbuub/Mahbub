@@ -166,7 +166,9 @@ staggered 60ms in grids. Card hover: 200ms shadow and lift. Everything is disabl
 a fixed full-screen canvas behind all content (`z-index: -1`, no pointer events), drawn only in `ink`
 at 4–22% opacity. It has a dot grid that drifts with scroll, streaks with scroll speed and parts around
 the pointer; a wireframe icosahedron with a counter-rotating octahedron and a dashed orbital ring,
-rotating slowly and gliding across the page as you scroll; and ruler ticks on the right edge (768px and up). Under `prefers-reduced-motion` it draws static
+rotating slowly and gliding across the page as you scroll (at the top of the home page, 1024px and up, it
+sits centered in the hero's right half, level with the hero text, and eases onto its glide path as the hero
+scrolls away); and ruler ticks on the right edge (768px and up). Under `prefers-reduced-motion` it draws static
 frames, redrawn on scroll, with no idle spin, streaks or pointer effect.
 
 ## Avoid

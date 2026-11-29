@@ -55,6 +55,7 @@
 
 	const canvas = document.querySelector<HTMLCanvasElement>('[data-scroll-bg]');
 	const ctx = canvas?.getContext('2d');
+	const anchor = document.querySelector<HTMLElement>('[data-shape-anchor]');
 
 	if (canvas && ctx) {
 		const inkFor = () => (document.documentElement.dataset.theme === 'dark' ? '237, 237, 237' : '20, 20, 20');
@@ -125,9 +126,17 @@
 			}
 
 			const fade = width < 768 ? 0.45 : 1;
-			const baseRadius = Math.min(width, height) * (width < 768 ? 0.28 : 0.26);
-			const cx = width < 768 ? width * 0.5 : width * (0.76 - 0.52 * Math.sin(progress * Math.PI));
-			const cy = height * 0.5 + Math.cos(progress * Math.PI * 2) * (height * 0.07);
+			const baseRadius = width < 768 ? Math.min(width, height) * 0.28 : Math.min(Math.min(width, 1200) * 0.165, height * 0.26);
+			let cx = width < 768 ? width * 0.5 : width * (0.76 - 0.52 * Math.sin(progress * Math.PI));
+			let cy = height * 0.5 + Math.cos(progress * Math.PI * 2) * (height * 0.07);
+			const box = anchor?.getBoundingClientRect();
+			if (box && box.width > 0 && width >= 768) {
+				const pageTop = box.top + window.scrollY;
+				const t = Math.min(1, Math.max(0, smoothScroll / Math.max(1, pageTop + box.height)));
+				const pin = 1 - t * t * (3 - 2 * t);
+				cx += (box.left + box.width / 2 - width * 0.76) * pin;
+				cy += (pageTop + box.height / 2 - height * 0.57) * pin;
+			}
 			const idle = reduced ? 0 : elapsed * 0.09;
 			const rx = smoothScroll * 0.0024 + idle;
 			const ry = smoothScroll * 0.0034 + idle * 1.3;
