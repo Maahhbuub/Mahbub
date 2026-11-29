@@ -1,6 +1,6 @@
 ---
 import Glyph from './Glyph.astro';
-import { glyph } from '../lib/tech';
+import { glyph } from '../data/tech';
 
 const names = ['React', 'Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'MongoDB', 'Prisma', 'Express.js', 'Tailwind CSS', 'Docker', 'Python', 'C++'];
 const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));

@@ -31,11 +31,11 @@ All text comes from TypeScript data files in `src/data/`, so most updates don't 
 | `experience.ts`, `education.ts`, `achievements.ts` | The Experience timeline and awards |
 | `competitive-programming.ts` | Codeforces numbers in the hero, code card and About |
 
-Projects live in `src/lib/projects.ts`: stack, features, architecture, links, screenshot path, and
+Projects live in `src/data/projects.ts`: stack, features, architecture, links, screenshot path, and
 each case study's one-line result, problem, role and outcome (`caseStudy`). A project only gets a
 card if it has a `caseStudy`. Keep the numbers real.
 
-The skill list (by category) lives in `src/lib/tech.ts` as `skills`, next to the logos. It drives
+The skill list (by category) lives in `src/data/tech.ts` as `skills`, next to the logos. It drives
 the Skills grid and the technology count in About.
 
 `gallery.ts` isn't used by any page yet.
@@ -46,7 +46,7 @@ Put these in `public/`. Each one appears automatically once its file exists:
 
 - `Mahbub.pdf`: the résumé behind the navbar's Résumé button. The button hides if the file is missing.
 - `avatar.png`: the portrait in About. Until it exists, an "MR" monogram is shown.
-- Project screenshots at the `image` path in `src/lib/projects.ts` (for example
+- Project screenshots at the `image` path in `src/data/projects.ts` (for example
   `public/projects/Wanderlust.png`). Until one exists, the card shows the project's tech logos.
 
 ## Project structure
@@ -54,10 +54,9 @@ Put these in `public/`. Each one appears automatically once its file exists:
 ```text
 public/               Static files served as-is
 src/
-  data/               Site content (TypeScript)
+  data/               Site content, projects (projects.ts) and tech logos (tech.ts)
   components/         One component per section, plus Nav, Footer and helpers
   layouts/Base.astro  <head>, SEO and structured data, skip link, scroll reveal
-  lib/                Case-study copy (projects.ts) and tech logos (tech.ts)
   pages/              index, work/[slug] (case studies), 404
   styles/global.css   Design tokens (Tailwind @theme) and shared classes
 DESIGN.md             The design system

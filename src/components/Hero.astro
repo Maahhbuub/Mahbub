@@ -7,7 +7,7 @@ import experience from '../data/experience';
 import cp from '../data/competitive-programming';
 import social from '../data/social-links';
 import Glyph from './Glyph.astro';
-import { codeforces, github, leetcode, linkedin } from '../lib/tech';
+import { codeforces, github, leetcode, linkedin } from '../data/tech';
 
 const current = experience.find((e) => e.current && e.company);
 const profileIcons = { GitHub: github, LinkedIn: linkedin, LeetCode: leetcode, Codeforces: codeforces };
