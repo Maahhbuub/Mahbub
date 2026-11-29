@@ -1,13 +1,32 @@
 ---
-import Glyph from './Glyph.astro';
-import { glyph } from '../data/tech';
+import Glyph from "./Glyph.astro";
+import { glyph } from "../data/tech";
 
-const names = ['React', 'Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'MongoDB', 'Prisma', 'Express.js', 'Tailwind CSS', 'Docker', 'Python', 'C++'];
+const names = [
+	"React",
+	"Node.js",
+	"TypeScript",
+	"PostgreSQL",
+	"Redis",
+	"MongoDB",
+	"Prisma",
+	"Express.js",
+	"Tailwind CSS",
+	"Docker",
+	"Python",
+	"C++",
+];
 const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));
 ---
 
-<section class="container-page pt-20 md:pt-28" aria-labelledby="stack-title" data-reveal>
-	<h2 id="stack-title" class="eyebrow text-center">My everyday stack</h2>
+<section
+	class="container-page pt-20 md:pt-28"
+	aria-labelledby="stack-title"
+	data-reveal
+>
+	<h2 id="stack-title" class="eyebrow text-center">
+		My everyday stack
+	</h2>
 	<ul class="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-7 md:gap-x-12">
 		{logos.map((l) => (
 			<li class="stack-item" title={l.name}>
@@ -30,7 +49,7 @@ const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));
 		filter: none;
 		opacity: 1;
 	}
-	:global([data-theme='dark']) .stack-item:not(:hover) :global(.stack-logo) {
+	:global([data-theme="dark"]) .stack-item:not(:hover) :global(.stack-logo) {
 		filter: grayscale(1) brightness(0) invert(1);
 		opacity: 0.55;
 	}

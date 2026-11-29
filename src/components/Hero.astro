@@ -1,23 +1,40 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { ArrowRight, Download } from '@lucide/astro';
-import profile from '../data/profile';
-import social from '../data/social-links';
-import Glyph from './Glyph.astro';
-import { codeforces, github, leetcode, linkedin } from '../data/tech';
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { ArrowRight, Download } from "@lucide/astro";
+import profile from "../data/profile";
+import social from "../data/social-links";
+import Glyph from "./Glyph.astro";
+import { codeforces, github, leetcode, linkedin } from "../data/tech";
 
-const profileIcons = { GitHub: github, LinkedIn: linkedin, LeetCode: leetcode, Codeforces: codeforces };
+const profileIcons = {
+	GitHub: github,
+	LinkedIn: linkedin,
+	LeetCode: leetcode,
+	Codeforces: codeforces,
+};
 const profiles = Object.entries(profileIcons)
-	.map(([platform, icon]) => ({ platform, icon, url: social.find((s) => s.platform === platform)?.url }))
+	.map(([platform, icon]) => ({
+		platform,
+		icon,
+		url: social.find((s) => s.platform === platform)?.url,
+	}))
 	.filter((p) => p.url);
-const hasResume = existsSync(join(process.cwd(), 'public', profile.assets.resume));
-const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
+const hasResume = existsSync(
+	join(process.cwd(), "public", profile.assets.resume),
+);
+const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 ---
 
-<section id="top" class="container-page grid grid-cols-1 items-center pt-6 md:pt-24 lg:grid-cols-12 lg:gap-10">
+<section
+	id="top"
+	class="container-page grid grid-cols-1 items-center pt-6 md:pt-24 lg:grid-cols-12 lg:gap-10"
+>
 	<div class="min-w-0 lg:col-span-6">
-		<p class="inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-3 text-sm font-medium text-ink" data-reveal>
+		<p
+			class="inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-3 text-sm font-medium text-ink"
+			data-reveal
+		>
 			<span class="relative flex size-2" aria-hidden="true">
 				<span class="absolute inset-0 animate-ping rounded-full bg-live opacity-60 motion-reduce:hidden"></span>
 				<span class="relative size-2 rounded-full bg-live"></span>
@@ -25,34 +42,74 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 			Available for work
 		</p>
 
-		<h1 class="mt-6 text-display whitespace-nowrap lg:text-[clamp(3.5rem,5.4vw,4.25rem)]" data-reveal style="--reveal-delay: 60ms">
-			Hey, <br/> I’m {profile.nickname}.
+		<h1
+			class="mt-6 text-display whitespace-nowrap lg:text-[clamp(3.5rem,5.4vw,4.25rem)]"
+			data-reveal
+			style="--reveal-delay: 60ms"
+		>
+			Hey, I’m <br /> {profile.displayName}.
 		</h1>
 
-		<p class="mt-3 text-[1.125rem] font-medium sm:text-[1.5rem]" data-reveal style="--reveal-delay: 120ms">
-			<span class="sr-only">{profile.roles.join(', ')}</span>
+		<p
+			class="mt-3 text-[1.125rem] font-medium sm:text-[1.5rem]"
+			data-reveal
+			style="--reveal-delay: 120ms"
+		>
+			<span class="sr-only">{profile.roles.join(", ")}</span>
 			<span aria-hidden="true">
-				<span data-article>{article(profile.roles[0])}</span>{' '}
-				<span id="hero-role" class="text-muted" data-roles={JSON.stringify(profile.roles)}>{profile.roles[0]}</span><span class="hero-caret" aria-hidden="true"></span>
+				<span data-article>{article(profile.roles[0])}</span>{" "}
+				<span
+					id="hero-role"
+					class="text-muted"
+					data-roles={JSON.stringify(profile.roles)}
+				>
+					{profile.roles[0]}
+				</span>
+				<span class="hero-caret" aria-hidden="true"></span>
 			</span>
 		</p>
 
-		<p class="mt-3 max-w-lg text-base text-muted" data-reveal style="--reveal-delay: 180ms">
+		<p
+			class="mt-3 max-w-lg text-base text-muted"
+			data-reveal
+			style="--reveal-delay: 180ms"
+		>
 			{profile.shortBio}
 		</p>
 
-		<div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay: 240ms">
-			<a href="#work" class="btn btn-primary">View my work</a>
+		<div
+			class="mt-9 flex flex-wrap gap-3"
+			data-reveal
+			style="--reveal-delay: 240ms"
+		>
+			<a href="#work" class="btn btn-primary">
+				View my work
+			</a>
 			<a href="#contact" class="btn btn-secondary group">
 				Get in touch
-				<ArrowRight size={16} stroke-width={1.75} aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5" />
+				<ArrowRight
+					size={16}
+					stroke-width={1.75}
+					aria-hidden="true"
+					class="transition-transform duration-150 group-hover:translate-x-0.5"
+				/>
 			</a>
 		</div>
 
-		<ul class="mt-4 flex flex-wrap gap-1" aria-label="Profiles and resume" data-reveal style="--reveal-delay: 270ms">
+		<ul
+			class="mt-4 flex flex-wrap gap-1"
+			aria-label="Profiles and resume"
+			data-reveal
+			style="--reveal-delay: 270ms"
+		>
 			{profiles.map((p) => (
 				<li>
-					<a href={p.url} target="_blank" rel="noopener noreferrer" class="social-link inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover">
+					<a
+						href={p.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="social-link inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover"
+					>
 						<Glyph icon={p.icon} size={14} />
 						<span class="social-label">{p.platform}</span>
 						<span class="sr-only">(opens in a new tab)</span>
@@ -61,8 +118,16 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 			))}
 			{hasResume && (
 				<li>
-					<a href={profile.assets.resume} download class="social-link inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover">
-						<Download size={14} stroke-width={2} aria-hidden="true" />
+					<a
+						href={profile.assets.resume}
+						download
+						class="social-link inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover"
+					>
+						<Download
+							size={14}
+							stroke-width={2}
+							aria-hidden="true"
+						/>
 						<span class="social-label">Resume</span>
 						<span class="sr-only">(PDF download)</span>
 					</a>
@@ -71,15 +136,21 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 		</ul>
 	</div>
 
-	<div class="hidden lg:col-span-6 lg:block lg:translate-x-12 lg:self-stretch" aria-hidden="true" data-shape-anchor></div>
+	<div
+		class="hidden lg:col-span-6 lg:block lg:translate-x-12 lg:self-stretch"
+		aria-hidden="true"
+		data-shape-anchor
+	></div>
 </section>
 
 <script>
-	const el = document.getElementById('hero-role');
-	const articleEl = el?.parentElement?.querySelector('[data-article]');
-	const roles: string[] = el ? JSON.parse(el.dataset.roles || '[]') : [];
-	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	const articleFor = (w: string) => (/^[aeiou]/i.test(w) ? 'An' : 'A');
+	const el = document.getElementById("hero-role");
+	const articleEl = el?.parentElement?.querySelector("[data-article]");
+	const roles: string[] = el ? JSON.parse(el.dataset.roles || "[]") : [];
+	const reduced = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
+	const articleFor = (w: string) => (/^[aeiou]/i.test(w) ? "An" : "A");
 	const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 	async function run() {
@@ -120,8 +191,16 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 		background: currentColor;
 		animation: caret-blink 1s steps(1) infinite;
 	}
-	@keyframes caret-blink { 50% { opacity: 0; } }
-	@media (prefers-reduced-motion: reduce) { .hero-caret { animation: none; } }
+	@keyframes caret-blink {
+		50% {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hero-caret {
+			animation: none;
+		}
+	}
 
 	.social-label {
 		max-width: 0;
@@ -141,6 +220,8 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 		opacity: 1;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.social-label { transition: none; }
+		.social-label {
+			transition: none;
+		}
 	}
 </style>

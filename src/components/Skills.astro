@@ -1,35 +1,60 @@
 ---
-import Glyph from './Glyph.astro';
-import { glyph, skills } from '../data/tech';
+import Glyph from "./Glyph.astro";
+import { glyph, skills } from "../data/tech";
 
 const categories = [
-	{ id: 'frontend', label: 'Frontend', items: skills.frontend },
-	{ id: 'backend', label: 'Backend', items: [...skills.backend, ...skills.databases, ...skills.ormOdm, ...skills.backendAsAService] },
-	{ id: 'tools', label: 'Tools', items: skills.tools },
-	{ id: 'languages', label: 'Languages', items: skills.languages },
+	{ id: "frontend", label: "Frontend", items: skills.frontend },
+	{
+		id: "backend",
+		label: "Backend",
+		items: [
+			...skills.backend,
+			...skills.databases,
+			...skills.ormOdm,
+			...skills.backendAsAService,
+		],
+	},
+	{ id: "tools", label: "Tools", items: skills.tools },
+	{ id: "languages", label: "Languages", items: skills.languages },
 ];
-const tabs = [{ id: 'all', label: 'All' }, ...categories.map(({ id, label }) => ({ id, label }))];
+const tabs = [
+	{ id: "all", label: "All" },
+	...categories.map(({ id, label }) => ({ id, label })),
+];
 
 const tiles = categories.flatMap((c) =>
-	c.items.map((name) => ({ name, cat: c.id, icon: glyph(name) })).filter((t) => t.icon),
+	c.items
+		.map((name) => ({ name, cat: c.id, icon: glyph(name) }))
+		.filter((t) => t.icon),
 );
 ---
 
-<section id="skills" class="section container-page" aria-labelledby="skills-title">
+<section
+	id="skills"
+	class="section container-page"
+	aria-labelledby="skills-title"
+>
 	<div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
 		<div class="max-w-measure">
 			<p class="eyebrow">Skills</p>
-			<h2 id="skills-title" class="mt-3 text-h2">What I work with</h2>
+			<h2 id="skills-title" class="mt-3 text-h2">
+				What I work with
+			</h2>
 		</div>
 
-		<div class="skill-tabs -mx-5 -my-1 flex gap-2 overflow-x-auto px-5 py-1 max-sm:w-[calc(100%+2.5rem)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="tablist" aria-label="Filter skills" data-skill-tabs>
+		<div
+			class="skill-tabs -mx-5 -my-1 flex gap-2 overflow-x-auto px-5 py-1 max-sm:w-[calc(100%+2.5rem)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+			role="tablist"
+			aria-label="Filter skills"
+			data-skill-tabs
+		>
 			{tabs.map((t, i) => (
 				<button
 					type="button"
 					role="tab"
 					id={`skill-tab-${t.id}`}
 					aria-controls="skill-grid"
-					aria-selected={i === 0 ? 'true' : 'false'}
+					aria-selected={i === 0 ? "true" : "false"}
 					tabindex={i === 0 ? 0 : -1}
 					data-filter={t.id}
 					class="skill-tab h-10 shrink-0 rounded-full px-4 text-sm font-medium transition-colors duration-150"
@@ -41,12 +66,24 @@ const tiles = categories.flatMap((c) =>
 	</div>
 
 	<div class="mt-10" data-reveal style="--reveal-delay: 80ms">
-		<ul id="skill-grid" role="tabpanel" aria-labelledby="skill-tab-all" class="skill-grid flex flex-wrap justify-center">
+		<ul
+			id="skill-grid"
+			role="tabpanel"
+			aria-labelledby="skill-tab-all"
+			class="skill-grid flex flex-wrap justify-center"
+		>
 			{tiles.map((t) => (
 				<li class="skill-tile" data-cat={t.cat}>
 					<div class="skill-card card flex aspect-square flex-col items-center justify-center gap-1.5 rounded-tile p-1.5 text-center">
-						<Glyph icon={t.icon!} size={40} brand class="skill-logo size-5 sm:size-6" />
-						<span class="text-[11px] leading-tight font-medium text-ink sm:text-xs">{t.name}</span>
+						<Glyph
+							icon={t.icon!}
+							size={40}
+							brand
+							class="skill-logo size-5 sm:size-6"
+						/>
+						<span class="text-[11px] leading-tight font-medium text-ink sm:text-xs">
+							{t.name}
+						</span>
 					</div>
 				</li>
 			))}
@@ -55,23 +92,35 @@ const tiles = categories.flatMap((c) =>
 </section>
 
 <style>
-	.skill-tabs { scrollbar-width: none; }
+	.skill-tabs {
+		scrollbar-width: none;
+	}
 	@media (max-width: 39.99rem) {
 		.skill-tabs {
-			-webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
-			mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+			-webkit-mask-image: linear-gradient(
+				to right,
+				black calc(100% - 2.5rem),
+				transparent
+			);
+			mask-image: linear-gradient(
+				to right,
+				black calc(100% - 2.5rem),
+				transparent
+			);
 		}
 	}
-	.skill-tabs::-webkit-scrollbar { display: none; }
+	.skill-tabs::-webkit-scrollbar {
+		display: none;
+	}
 
-	.skill-tab[aria-selected='false'] {
+	.skill-tab[aria-selected="false"] {
 		background: var(--color-surface);
 		color: var(--color-ink);
 	}
-	.skill-tab[aria-selected='false']:hover {
+	.skill-tab[aria-selected="false"]:hover {
 		background: var(--color-surface-hover);
 	}
-	.skill-tab[aria-selected='true'] {
+	.skill-tab[aria-selected="true"] {
 		background: var(--color-ink);
 		color: var(--color-on-ink);
 	}
@@ -96,7 +145,7 @@ const tiles = categories.flatMap((c) =>
 		filter: none;
 		opacity: 1;
 	}
-	:global([data-theme='dark']) .skill-card:not(:hover) :global(.skill-logo) {
+	:global([data-theme="dark"]) .skill-card:not(:hover) :global(.skill-logo) {
 		filter: grayscale(1) brightness(0) invert(1);
 		opacity: 0.55;
 	}
@@ -110,13 +159,20 @@ const tiles = categories.flatMap((c) =>
 		width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
 	}
 	@media (min-width: 40rem) {
-		.skill-grid { --cols: 6; --gap: 0.5rem; }
+		.skill-grid {
+			--cols: 6;
+			--gap: 0.5rem;
+		}
 	}
 	@media (min-width: 48rem) {
-		.skill-grid { --cols: 8; }
+		.skill-grid {
+			--cols: 8;
+		}
 	}
 	@media (min-width: 64rem) {
-		.skill-grid { --cols: 10; }
+		.skill-grid {
+			--cols: 10;
+		}
 	}
 
 	.skill-tile {
@@ -145,44 +201,61 @@ const tiles = categories.flatMap((c) =>
 </style>
 
 <script>
-	const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-skill-tabs] [role="tab"]')];
-	const grid = document.getElementById('skill-grid')!;
-	const tiles = [...grid.querySelectorAll<HTMLElement>('.skill-tile')];
-	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const tabs = [
+		...document.querySelectorAll<HTMLButtonElement>(
+			'[data-skill-tabs] [role="tab"]',
+		),
+	];
+	const grid = document.getElementById("skill-grid")!;
+	const tiles = [...grid.querySelectorAll<HTMLElement>(".skill-tile")];
+	const reduce = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
 	const FADE = reduce ? 0 : 200;
 	let timer: number | undefined;
 
 	const select = (tab: HTMLButtonElement) => {
 		tabs.forEach((t) => {
 			const on = t === tab;
-			t.setAttribute('aria-selected', String(on));
+			t.setAttribute("aria-selected", String(on));
 			t.tabIndex = on ? 0 : -1;
 		});
-		grid.setAttribute('aria-labelledby', tab.id);
+		grid.setAttribute("aria-labelledby", tab.id);
 
 		const filter = tab.dataset.filter!;
-		const match = (el: HTMLElement) => filter === 'all' || el.dataset.cat === filter;
+		const match = (el: HTMLElement) =>
+			filter === "all" || el.dataset.cat === filter;
 
 		window.clearTimeout(timer);
-		tiles.forEach((el) => !el.hidden && el.classList.add('is-leaving'));
+		tiles.forEach((el) => !el.hidden && el.classList.add("is-leaving"));
 
 		timer = window.setTimeout(() => {
 			tiles.forEach((el) => {
-				el.classList.remove('is-leaving');
+				el.classList.remove("is-leaving");
 				el.hidden = !match(el);
-				if (!el.hidden) el.classList.add('is-entering');
+				if (!el.hidden) el.classList.add("is-entering");
 			});
-			requestAnimationFrame(() => requestAnimationFrame(() => tiles.forEach((el) => el.classList.remove('is-entering'))));
+			requestAnimationFrame(() =>
+				requestAnimationFrame(() =>
+					tiles.forEach((el) => el.classList.remove("is-entering")),
+				),
+			);
 		}, FADE);
 	};
 
 	tabs.forEach((tab, i) => {
-		tab.addEventListener('click', () => select(tab));
-		tab.addEventListener('keydown', (e) => {
-			const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-			if (!dir && e.key !== 'Home' && e.key !== 'End') return;
+		tab.addEventListener("click", () => select(tab));
+		tab.addEventListener("keydown", (e) => {
+			const dir =
+				e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+			if (!dir && e.key !== "Home" && e.key !== "End") return;
 			e.preventDefault();
-			const next = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : tabs[(i + dir + tabs.length) % tabs.length];
+			const next =
+				e.key === "Home"
+					? tabs[0]
+					: e.key === "End"
+						? tabs[tabs.length - 1]
+						: tabs[(i + dir + tabs.length) % tabs.length];
 			next.focus();
 			select(next);
 		});

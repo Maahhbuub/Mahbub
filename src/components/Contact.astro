@@ -1,42 +1,79 @@
 ---
-import { ArrowUpRight, Mail } from '@lucide/astro';
-import Glyph from './Glyph.astro';
-import { github, linkedin } from '../data/tech';
-import contact from '../data/contact';
-import social from '../data/social-links';
-import profile from '../data/profile';
+import { ArrowUpRight, Mail } from "@lucide/astro";
+import Glyph from "./Glyph.astro";
+import { github, linkedin } from "../data/tech";
+import contact from "../data/contact";
+import social from "../data/social-links";
+import profile from "../data/profile";
 
-const order = ['GitHub', 'LinkedIn', 'Twitter', 'LeetCode', 'Codeforces'];
-const profiles = order.map((n) => social.find((s) => s.platform === n)!).filter(Boolean);
-const iconFor = (n: string) => (n === 'GitHub' ? github : n === 'LinkedIn' ? linkedin : undefined);
+const order = ["GitHub", "LinkedIn", "Twitter", "LeetCode", "Codeforces"];
+const profiles = order
+	.map((n) => social.find((s) => s.platform === n)!)
+	.filter(Boolean);
+const iconFor = (n: string) =>
+	n === "GitHub" ? github : n === "LinkedIn" ? linkedin : undefined;
 ---
 
-<section id="contact" class="section container-page" aria-labelledby="contact-title">
+<section
+	id="contact"
+	class="section container-page"
+	aria-labelledby="contact-title"
+>
 	<div class="panel panel-glass px-5 py-14 text-center md:px-10 md:py-24">
 		<div class="mx-auto max-w-3xl" data-reveal>
 			<p class="eyebrow">Contact</p>
-			<h2 id="contact-title" class="mt-3 text-h2">Let’s build something together.</h2>
+			<h2 id="contact-title" class="mt-3 text-h2">
+				Let’s build something together.
+			</h2>
 			<p class="mx-auto mt-5 max-w-measure text-base text-muted">
-				I’m open to software engineering roles and interesting projects. Email me and I’ll get back to you.
+				I’m open to software engineering roles and interesting projects.
+				Email me and I’ll get back to you.
 			</p>
 
 			<div class="mt-9 flex flex-col items-center gap-3">
-				<a href={`mailto:${contact.email}`} class="btn btn-primary h-12 px-6 text-base">
-					<Mail size={18} stroke-width={1.75} aria-hidden="true" /> {contact.email}
+				<a
+					href={`mailto:${contact.email}`}
+					class="btn btn-primary h-12 px-6 text-base"
+				>
+					<Mail size={18} stroke-width={1.75} aria-hidden="true" />{" "}
+					{contact.email}
 				</a>
-				<p class="text-sm text-muted">{profile.location} · <a href={`tel:${contact.phone.e164}`} class="-my-3 inline-flex min-h-11 items-center hover:text-ink">{contact.phone.display}</a></p>
+				<p class="text-sm text-muted">
+					{profile.location} ·{" "}
+					<a
+						href={`tel:${contact.phone.e164}`}
+						class="-my-3 inline-flex min-h-11 items-center hover:text-ink"
+					>
+						{contact.phone.display}
+					</a>
+				</p>
 			</div>
 		</div>
 
-		<ul class="mt-12 flex flex-wrap justify-center gap-2" aria-label="Find me online" data-reveal style="--reveal-delay: 80ms">
+		<ul
+			class="mt-12 flex flex-wrap justify-center gap-2"
+			aria-label="Find me online"
+			data-reveal
+			style="--reveal-delay: 80ms"
+		>
 			{profiles.map((s) => {
 				const icon = iconFor(s.platform);
 				return (
 					<li>
-						<a href={s.url} target="_blank" rel="noopener noreferrer" class="group inline-flex h-10 items-center gap-2 rounded-full bg-canvas px-4 text-sm font-medium text-ink shadow-card transition-shadow hover:shadow-card-hover">
+						<a
+							href={s.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="group inline-flex h-10 items-center gap-2 rounded-full bg-canvas px-4 text-sm font-medium text-ink shadow-card transition-shadow hover:shadow-card-hover"
+						>
 							{icon && <Glyph icon={icon} size={15} />}
 							{s.platform}
-							<ArrowUpRight size={14} stroke-width={1.75} aria-hidden="true" class="text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+							<ArrowUpRight
+								size={14}
+								stroke-width={1.75}
+								aria-hidden="true"
+								class="text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+							/>
 							<span class="sr-only">(opens in a new tab)</span>
 						</a>
 					</li>

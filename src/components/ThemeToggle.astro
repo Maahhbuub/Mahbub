@@ -1,14 +1,32 @@
 ---
-import { Moon, Sun } from '@lucide/astro';
+import { Moon, Sun } from "@lucide/astro";
 ---
 
-<div class="theme-toggle relative inline-flex shrink-0 rounded-full bg-surface p-1" role="group" aria-label="Color theme" data-theme-toggle>
-	<span class="theme-thumb absolute top-1 left-1 size-8 rounded-full bg-canvas shadow-card md:size-8 dark:bg-line-strong" aria-hidden="true"></span>
-	<button type="button" class="theme-btn relative inline-flex size-8 items-center justify-center rounded-full" data-set-theme="light" aria-pressed="false">
+<div
+	class="theme-toggle relative inline-flex shrink-0 rounded-full bg-surface p-1"
+	role="group"
+	aria-label="Color theme"
+	data-theme-toggle
+>
+	<span
+		class="theme-thumb absolute top-1 left-1 size-8 rounded-full bg-canvas shadow-card md:size-8 dark:bg-line-strong"
+		aria-hidden="true"
+	></span>
+	<button
+		type="button"
+		class="theme-btn relative inline-flex size-8 items-center justify-center rounded-full"
+		data-set-theme="light"
+		aria-pressed="false"
+	>
 		<Sun size={16} stroke-width={1.75} aria-hidden="true" />
 		<span class="sr-only">Light theme</span>
 	</button>
-	<button type="button" class="theme-btn relative inline-flex size-8 items-center justify-center rounded-full" data-set-theme="dark" aria-pressed="false">
+	<button
+		type="button"
+		class="theme-btn relative inline-flex size-8 items-center justify-center rounded-full"
+		data-set-theme="dark"
+		aria-pressed="false"
+	>
 		<Moon size={16} stroke-width={1.75} aria-hidden="true" />
 		<span class="sr-only">Dark theme</span>
 	</button>
@@ -21,11 +39,11 @@ import { Moon, Sun } from '@lucide/astro';
 	.theme-thumb {
 		transition: translate 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
-	:global([data-theme='dark']) .theme-thumb {
+	:global([data-theme="dark"]) .theme-thumb {
 		translate: 100% 0;
 	}
 	.theme-btn::before {
-		content: '';
+		content: "";
 		position: absolute;
 		inset: -6px 0;
 	}
@@ -34,8 +52,8 @@ import { Moon, Sun } from '@lucide/astro';
 		transition: color 150ms ease;
 	}
 	.theme-btn:hover,
-	:global([data-theme='light']) .theme-btn[data-set-theme='light'],
-	:global([data-theme='dark']) .theme-btn[data-set-theme='dark'] {
+	:global([data-theme="light"]) .theme-btn[data-set-theme="light"],
+	:global([data-theme="dark"]) .theme-btn[data-set-theme="dark"] {
 		color: var(--color-ink);
 	}
 	@media (prefers-reduced-motion: reduce) {
@@ -46,26 +64,40 @@ import { Moon, Sun } from '@lucide/astro';
 </style>
 
 <script>
-	type Theme = 'light' | 'dark';
+	type Theme = "light" | "dark";
 	const root = document.documentElement;
-	const toggles = document.querySelectorAll<HTMLElement>('[data-theme-toggle]');
+	const toggles = document.querySelectorAll<HTMLElement>(
+		"[data-theme-toggle]",
+	);
 
 	const sync = () => {
 		toggles.forEach((t) =>
-			t.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
-				b.setAttribute('aria-pressed', String(b.dataset.setTheme === root.dataset.theme));
-			}),
+			t
+				.querySelectorAll<HTMLButtonElement>("[data-set-theme]")
+				.forEach((b) => {
+					b.setAttribute(
+						"aria-pressed",
+						String(b.dataset.setTheme === root.dataset.theme),
+					);
+				}),
 		);
 	};
 
 	toggles.forEach((t) =>
-		t.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
-			b.addEventListener('click', () => {
-				(window as unknown as { __setTheme: (t: Theme) => void }).__setTheme(b.dataset.setTheme as Theme);
-			});
-		}),
+		t
+			.querySelectorAll<HTMLButtonElement>("[data-set-theme]")
+			.forEach((b) => {
+				b.addEventListener("click", () => {
+					(
+						window as unknown as { __setTheme: (t: Theme) => void }
+					).__setTheme(b.dataset.setTheme as Theme);
+				});
+			}),
 	);
 
-	new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+	new MutationObserver(sync).observe(root, {
+		attributes: true,
+		attributeFilter: ["data-theme"],
+	});
 	sync();
 </script>

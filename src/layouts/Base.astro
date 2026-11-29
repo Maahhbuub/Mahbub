@@ -1,9 +1,9 @@
 ---
-import '../styles/global.css';
-import ScrollBackground from '../components/ScrollBackground.astro';
-import profile from '../data/profile';
-import social from '../data/social-links';
-import contact from '../data/contact';
+import "../styles/global.css";
+import ScrollBackground from "../components/ScrollBackground.astro";
+import profile from "../data/profile";
+import social from "../data/social-links";
+import contact from "../data/contact";
 
 interface Props {
 	title?: string;
@@ -15,21 +15,23 @@ const {
 	description = `${profile.displayName} is a software engineer in ${profile.location} building full-stack web systems with React, Node.js, PostgreSQL and Redis, and a competitive programmer.`,
 } = Astro.props;
 
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = Astro.site
+	? new URL(Astro.url.pathname, Astro.site).href
+	: undefined;
 
 const personLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Person',
+	"@context": "https://schema.org",
+	"@type": "Person",
 	name: profile.fullName,
 	alternateName: profile.nickname,
 	jobTitle: profile.headline,
 	email: `mailto:${contact.email}`,
 	address: {
-		'@type': 'PostalAddress',
+		"@type": "PostalAddress",
 		addressLocality: contact.location.city,
 		addressCountry: contact.location.country,
 	},
-	alumniOf: 'United International University',
+	alumniOf: "United International University",
 	sameAs: social.map((s) => s.url),
 	...(canonical ? { url: canonical } : {}),
 };
@@ -61,58 +63,89 @@ const personLd = {
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:creator" content="@Maahhbuub" />
 
-		<script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify(personLd)}
+		/>
 		<meta name="generator" content={Astro.generator} />
 
 		<script is:inline>
-			document.documentElement.classList.add('js');
+			document.documentElement.classList.add("js");
 			(function () {
 				var root = document.documentElement;
-				var media = window.matchMedia('(prefers-color-scheme: dark)');
+				var media = window.matchMedia("(prefers-color-scheme: dark)");
 				var saved = null;
-				try { saved = localStorage.getItem('theme'); } catch (e) {}
+				try {
+					saved = localStorage.getItem("theme");
+				} catch (e) {}
 				function apply(theme) {
 					root.dataset.theme = theme;
-					var meta = document.querySelector('meta[name="theme-color"]');
-					if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#ffffff');
+					var meta = document.querySelector(
+						'meta[name="theme-color"]',
+					);
+					if (meta)
+						meta.setAttribute(
+							"content",
+							theme === "dark" ? "#0a0a0a" : "#ffffff",
+						);
 				}
-				apply(saved === 'dark' || saved === 'light' ? saved : media.matches ? 'dark' : 'light');
-				media.addEventListener('change', function (e) {
+				apply(
+					saved === "dark" || saved === "light"
+						? saved
+						: media.matches
+							? "dark"
+							: "light",
+				);
+				media.addEventListener("change", function (e) {
 					var s = null;
-					try { s = localStorage.getItem('theme'); } catch (err) {}
-					if (s !== 'dark' && s !== 'light') apply(e.matches ? 'dark' : 'light');
+					try {
+						s = localStorage.getItem("theme");
+					} catch (err) {}
+					if (s !== "dark" && s !== "light")
+						apply(e.matches ? "dark" : "light");
 				});
 				window.__setTheme = function (theme) {
-					try { localStorage.setItem('theme', theme); } catch (e) {}
+					try {
+						localStorage.setItem("theme", theme);
+					} catch (e) {}
 					apply(theme);
 				};
 			})();
 		</script>
 	</head>
 	<body>
-		<a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to content</a>
+		<a
+			href="#main"
+			class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+		>
+			Skip to content
+		</a>
 		<ScrollBackground />
 		<slot />
 		<script>
-			const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
-			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			if (reduce || !('IntersectionObserver' in window)) {
-				items.forEach((el) => el.classList.add('is-visible'));
+			const items =
+				document.querySelectorAll<HTMLElement>("[data-reveal]");
+			const reduce = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			).matches;
+			if (reduce || !("IntersectionObserver" in window)) {
+				items.forEach((el) => el.classList.add("is-visible"));
 			} else {
 				const io = new IntersectionObserver(
 					(entries) => {
 						for (const e of entries) {
 							if (e.isIntersecting) {
-								e.target.classList.add('is-visible');
+								e.target.classList.add("is-visible");
 								io.unobserve(e.target);
 							}
 						}
 					},
-					{ rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+					{ rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
 				);
 				const vh = window.innerHeight;
 				items.forEach((el) => {
-					if (el.getBoundingClientRect().top < vh) el.classList.add('is-visible');
+					if (el.getBoundingClientRect().top < vh)
+						el.classList.add("is-visible");
 					else io.observe(el);
 				});
 			}

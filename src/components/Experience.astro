@@ -1,27 +1,27 @@
 ---
-import { Award, Briefcase, GraduationCap, Medal, Trophy } from '@lucide/astro';
-import experience from '../data/experience';
-import education from '../data/education';
-import achievements from '../data/achievements';
+import { Award, Briefcase, GraduationCap, Medal, Trophy } from "@lucide/astro";
+import experience from "../data/experience";
+import education from "../data/education";
+import achievements from "../data/achievements";
 
 const degree = education[0];
 
 const entries = [
 	...experience.map((e) => ({
-		kind: 'work' as const,
+		kind: "work" as const,
 		title: e.role,
 		org: e.company,
-		period: e.period?.replace(' - ', ' – ') ?? 'Ongoing',
+		period: e.period?.replace(" - ", " – ") ?? "Ongoing",
 		current: e.current,
 		body: e.description,
 	})),
 	{
-		kind: 'education' as const,
-		title: degree.degree ?? 'B.Sc. in CSE',
+		kind: "education" as const,
+		title: degree.degree ?? "B.Sc. in CSE",
 		org: degree.institution,
 		period: `${degree.startYear} – ${degree.endYear}`,
 		current: false,
-		body: `CGPA ${degree.cgpa}. ${degree.location ?? ''}`.trim(),
+		body: `CGPA ${degree.cgpa}. ${degree.location ?? ""}`.trim(),
 	},
 ];
 const awards = achievements.slice(0, 3).map((a) => {
@@ -32,45 +32,77 @@ const awards = achievements.slice(0, 3).map((a) => {
 		line2: event ?? a.category,
 		line3: event ? `${a.date} · ${a.category}` : a.date,
 		year,
-		Icon: a.category === 'Project' ? Trophy : /qualifier/i.test(a.title) ? Award : Medal,
+		Icon:
+			a.category === "Project"
+				? Trophy
+				: /qualifier/i.test(a.title)
+					? Award
+					: Medal,
 	};
 });
 const years = awards.map((a) => a.year).filter(Boolean);
-const range = years.length ? (Math.min(...years) === Math.max(...years) ? `${years[0]}` : `${Math.min(...years)} — ${Math.max(...years)}`) : '';
+const range = years.length
+	? Math.min(...years) === Math.max(...years)
+		? `${years[0]}`
+		: `${Math.min(...years)} — ${Math.max(...years)}`
+	: "";
 ---
 
-<section id="experience" class="section container-page" aria-labelledby="experience-title">
+<section
+	id="experience"
+	class="section container-page"
+	aria-labelledby="experience-title"
+>
 	<div class="max-w-measure" data-reveal>
 		<p class="eyebrow">Experience</p>
-		<h2 id="experience-title" class="mt-3 text-h2">Where I’ve been</h2>
-		<p class="mt-4 text-base text-muted">Roles, study and the projects in between.</p>
+		<h2 id="experience-title" class="mt-3 text-h2">
+			Where I’ve been
+		</h2>
+		<p class="mt-4 text-base text-muted">
+			Roles, study and the projects in between.
+		</p>
 	</div>
 
 	<div class="mt-12 space-y-3 md:space-y-4">
-		<ol class="card card-glass divide-y divide-line px-6 md:px-8" data-reveal>
+		<ol
+			class="card card-glass divide-y divide-line px-6 md:px-8"
+			data-reveal
+		>
 			{entries.map((e) => {
-				const Icon = e.kind === 'education' ? GraduationCap : Briefcase;
+				const Icon = e.kind === "education" ? GraduationCap : Briefcase;
 				return (
 					<li class="flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-6">
 						<div class="flex shrink-0 items-center gap-3 md:w-[220px]">
 							<span
 								class:list={[
-									'inline-flex size-10 shrink-0 items-center justify-center rounded-full',
-									e.current ? 'bg-ink text-on-ink' : 'bg-surface text-ink',
+									"inline-flex size-10 shrink-0 items-center justify-center rounded-full",
+									e.current
+										? "bg-ink text-on-ink"
+										: "bg-surface text-ink",
 								]}
 								aria-hidden="true"
 							>
 								<Icon size={18} stroke-width={1.75} />
 							</span>
 							<div>
-								<p class="text-sm font-medium text-ink">{e.period}</p>
-								<p class="text-xs text-muted">{e.current ? 'Current' : e.kind === 'education' ? 'Education' : 'Past'}</p>
+								<p class="text-sm font-medium text-ink">
+									{e.period}
+								</p>
+								<p class="text-xs text-muted">
+									{e.current
+										? "Current"
+										: e.kind === "education"
+											? "Education"
+											: "Past"}
+								</p>
 							</div>
 						</div>
 						<div class="min-w-0 flex-1">
 							<h3 class="text-h3">{e.title}</h3>
 							{e.org && <p class="text-sm text-muted">{e.org}</p>}
-							<p class="mt-2 max-w-measure text-sm text-ink/80">{e.body}</p>
+							<p class="mt-2 max-w-measure text-sm text-ink/80">
+								{e.body}
+							</p>
 						</div>
 					</li>
 				);
@@ -79,21 +111,38 @@ const range = years.length ? (Math.min(...years) === Math.max(...years) ? `${yea
 
 		<div class="card card-glass px-6 md:px-8" data-reveal>
 			<div class="flex items-center justify-between gap-4 border-b border-line py-5">
-				<h3 id="achievements-title" class="text-base font-semibold text-ink">Achievements</h3>
+				<h3
+					id="achievements-title"
+					class="text-base font-semibold text-ink"
+				>
+					Achievements
+				</h3>
 				{range && <p class="text-sm text-muted">{range}</p>}
 			</div>
-			<ul class="divide-y divide-line" aria-labelledby="achievements-title">
+			<ul
+				class="divide-y divide-line"
+				aria-labelledby="achievements-title"
+			>
 				{awards.map(({ award, line2, line3, year, Icon }) => (
 					<li class="flex items-center gap-4 py-6 md:gap-6">
-						<span class="flex w-6 shrink-0 justify-center text-ink md:w-10" aria-hidden="true">
+						<span
+							class="flex w-6 shrink-0 justify-center text-ink md:w-10"
+							aria-hidden="true"
+						>
 							<Icon size={20} stroke-width={1.75} />
 						</span>
 						<div class="min-w-0 flex-1">
-							<p class="text-base font-semibold text-ink">{award}</p>
+							<p class="text-base font-semibold text-ink">
+								{award}
+							</p>
 							<p class="mt-1 text-sm text-muted">{line2}</p>
 							<p class="mt-0.5 text-sm text-muted">{line3}</p>
 						</div>
-						{year > 0 && <span class="shrink-0 rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-ink">{year}</span>}
+						{year > 0 && (
+							<span class="shrink-0 rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-ink">
+								{year}
+							</span>
+						)}
 					</li>
 				))}
 			</ul>

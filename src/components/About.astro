@@ -1,65 +1,132 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import profile from '../data/profile';
-import { skills } from '../data/tech';
-import education from '../data/education';
-import experience from '../data/experience';
-import cp from '../data/competitive-programming';
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import profile from "../data/profile";
+import { skills } from "../data/tech";
+import education from "../data/education";
+import experience from "../data/experience";
+import cp from "../data/competitive-programming";
 
-const hasPhoto = existsSync(join(process.cwd(), 'public', profile.assets.avatar));
-const initials = profile.displayName.split(' ').map((w) => w[0]).join('');
+const hasPhoto = existsSync(
+	join(process.cwd(), "public", profile.assets.avatar),
+);
+const initials = profile.displayName
+	.split(" ")
+	.map((w) => w[0])
+	.join("");
 const current = experience.find((e) => e.current && e.company);
 const degree = education[0];
 
 const techCount = new Set([
-	...skills.languages, ...skills.frontend, ...skills.backend, ...skills.databases,
-	...skills.ormOdm, ...skills.backendAsAService, ...skills.tools,
+	...skills.languages,
+	...skills.frontend,
+	...skills.backend,
+	...skills.databases,
+	...skills.ormOdm,
+	...skills.backendAsAService,
+	...skills.tools,
 ]).size;
 
 const stats = [
-	{ value: profile.quickFacts.experience.replace(' Years', ''), label: 'Years building software' },
-	{ value: profile.quickFacts.projectsBuilt.replace(' Projects', ''), label: 'Projects built' },
-	{ value: `${techCount}`, label: 'Technologies in my toolkit' },
+	{
+		value: profile.quickFacts.experience.replace(" Years", ""),
+		label: "Years building software",
+	},
+	{
+		value: profile.quickFacts.projectsBuilt.replace(" Projects", ""),
+		label: "Projects built",
+	},
+	{ value: `${techCount}`, label: "Technologies in my toolkit" },
 ];
 ---
 
-<section id="about" class="section container-page" aria-labelledby="about-title">
+<section
+	id="about"
+	class="section container-page"
+	aria-labelledby="about-title"
+>
 	<div>
 		<div class="grid gap-3 md:gap-4 lg:grid-cols-12">
-			<div class="card card-glass flex flex-col items-start justify-center p-6 md:p-8 lg:col-span-4" data-reveal>
+			<div
+				class="card card-glass flex flex-col items-start justify-center p-6 md:p-8 lg:col-span-4"
+				data-reveal
+			>
 				{hasPhoto ? (
-					<img src={profile.assets.avatar} alt={`Portrait of ${profile.displayName}`} width="160" height="160" loading="lazy" class="size-28 rounded-full object-cover md:size-36" />
+					<img
+						src={profile.assets.avatar}
+						alt={`Portrait of ${profile.displayName}`}
+						width="160"
+						height="160"
+						loading="lazy"
+						class="size-28 rounded-full object-cover md:size-36"
+					/>
 				) : (
-					<span class="inline-flex size-28 items-center justify-center rounded-full bg-surface text-h2 font-heading text-ink md:size-36" role="img" aria-label={`${profile.displayName}`}>{initials}</span>
+					<span
+						class="inline-flex size-28 items-center justify-center rounded-full bg-surface text-h2 font-heading text-ink md:size-36"
+						role="img"
+						aria-label={`${profile.displayName}`}
+					>
+						{initials}
+					</span>
 				)}
 				<p class="mt-6 text-h3 font-semibold">{profile.fullName}</p>
-				<p class="text-sm text-muted">{profile.headline} · {profile.location}</p>
-				<p class="mt-5 text-sm text-muted italic">“{profile.tagline}”</p>
+				<p class="text-sm text-muted">
+					{profile.headline} · {profile.location}
+				</p>
+				<p class="mt-5 text-sm text-muted italic">
+					“{profile.tagline}”
+				</p>
 			</div>
 
-			<div class="card card-glass p-6 md:p-10 lg:col-span-8" data-reveal style="--reveal-delay: 60ms">
+			<div
+				class="card card-glass p-6 md:p-10 lg:col-span-8"
+				data-reveal
+				style="--reveal-delay: 60ms"
+			>
 				<p class="eyebrow">About</p>
-				<h2 id="about-title" class="mt-3 text-h2">A little about me</h2>
+				<h2 id="about-title" class="mt-3 text-h2">
+					A little about me
+				</h2>
 				<div class="mt-6 max-w-measure space-y-4 text-base text-ink/85">
 					<p>
-						I’m {profile.fullName}, but most people call me {profile.nickname}. I studied computer science at
-						{' '}{degree.institution}{current && <>, and today I’m a {current.role.toLowerCase()} of {current.company}, an AI-driven technology company</>}.
+						I’m {profile.fullName}, but most people call me{" "}
+						{profile.nickname}. I studied computer science at{" "}
+						{degree.institution}
+						{current && (
+							<>
+								, and today I’m a {current.role.toLowerCase()}{" "}
+								of {current.company}, an AI-driven technology
+								company
+							</>
+						)}
+						.
 					</p>
 					<p>
-						I like owning the whole system: the React interface, the Node.js API, and the database and cache
-						underneath. Competitive programming keeps my problem-solving sharp. I’ve solved {cp.summary.problemsSolvedCodeforces} problems
-						on Codeforces, mostly {cp.summary.strengths.slice(0, -1).join(', ').toLowerCase()} and {cp.summary.strengths.at(-1)!.toLowerCase()}.
+						I like owning the whole system: the React interface, the
+						Node.js API, and the database and cache underneath.
+						Competitive programming keeps my problem-solving sharp.
+						I’ve solved {cp.summary.problemsSolvedCodeforces}{" "}
+						problems on Codeforces, mostly{" "}
+						{cp.summary.strengths
+							.slice(0, -1)
+							.join(", ")
+							.toLowerCase()}{" "}
+						and {cp.summary.strengths.at(-1)!.toLowerCase()}.
 					</p>
 					<p>
-						When I’m not debugging something I swear was working yesterday, I’m playing video games or hunting
-						for the world’s best cup of coffee.
+						When I’m not debugging something I swear was working
+						yesterday, I’m playing video games or hunting for the
+						world’s best cup of coffee.
 					</p>
 				</div>
 			</div>
 
 			{stats.map((s, i) => (
-				<div class="card card-glass p-6 md:p-8 lg:col-span-4" data-reveal style={`--reveal-delay: ${i * 60}ms`}>
+				<div
+					class="card card-glass p-6 md:p-8 lg:col-span-4"
+					data-reveal
+					style={`--reveal-delay: ${i * 60}ms`}
+				>
 					<p class="text-h2 font-heading text-ink">{s.value}</p>
 					<p class="mt-1 text-sm text-muted">{s.label}</p>
 				</div>

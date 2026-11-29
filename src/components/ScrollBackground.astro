@@ -26,9 +26,18 @@
 	const PHI = (1 + Math.sqrt(5)) / 2;
 	const ICO: V3[] = (
 		[
-			[-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
-			[0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
-			[PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1],
+			[-1, PHI, 0],
+			[1, PHI, 0],
+			[-1, -PHI, 0],
+			[1, -PHI, 0],
+			[0, -1, PHI],
+			[0, 1, PHI],
+			[0, -1, -PHI],
+			[0, 1, -PHI],
+			[PHI, 0, -1],
+			[PHI, 0, 1],
+			[-PHI, 0, -1],
+			[-PHI, 0, 1],
 		] as V3[]
 	).map(([x, y, z]) => {
 		const l = Math.hypot(x, y, z);
@@ -37,32 +46,77 @@
 	const ICO_EDGES: [number, number][] = [];
 	for (let i = 0; i < ICO.length; i++)
 		for (let j = i + 1; j < ICO.length; j++)
-			if (Math.hypot(ICO[i][0] - ICO[j][0], ICO[i][1] - ICO[j][1], ICO[i][2] - ICO[j][2]) < 1.15) ICO_EDGES.push([i, j]);
+			if (
+				Math.hypot(
+					ICO[i][0] - ICO[j][0],
+					ICO[i][1] - ICO[j][1],
+					ICO[i][2] - ICO[j][2],
+				) < 1.15
+			)
+				ICO_EDGES.push([i, j]);
 
-	const OCT: V3[] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+	const OCT: V3[] = [
+		[1, 0, 0],
+		[-1, 0, 0],
+		[0, 1, 0],
+		[0, -1, 0],
+		[0, 0, 1],
+		[0, 0, -1],
+	];
 	const OCT_EDGES: [number, number][] = [
-		[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [4, 3], [3, 5], [5, 2],
+		[0, 2],
+		[0, 3],
+		[0, 4],
+		[0, 5],
+		[1, 2],
+		[1, 3],
+		[1, 4],
+		[1, 5],
+		[2, 4],
+		[4, 3],
+		[3, 5],
+		[5, 2],
 	];
 
-	const rotate3D = (x: number, y: number, z: number, rx: number, ry: number, rz: number): V3 => {
-		const cx = Math.cos(rx), sx = Math.sin(rx);
-		const y1 = y * cx - z * sx, z1 = y * sx + z * cx;
-		const cy = Math.cos(ry), sy = Math.sin(ry);
-		const x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
-		const cz = Math.cos(rz), sz = Math.sin(rz);
+	const rotate3D = (
+		x: number,
+		y: number,
+		z: number,
+		rx: number,
+		ry: number,
+		rz: number,
+	): V3 => {
+		const cx = Math.cos(rx),
+			sx = Math.sin(rx);
+		const y1 = y * cx - z * sx,
+			z1 = y * sx + z * cx;
+		const cy = Math.cos(ry),
+			sy = Math.sin(ry);
+		const x2 = x * cy + z1 * sy,
+			z2 = -x * sy + z1 * cy;
+		const cz = Math.cos(rz),
+			sz = Math.sin(rz);
 		return [x2 * cz - y1 * sz, x2 * sz + y1 * cz, z2];
 	};
 
-	const canvas = document.querySelector<HTMLCanvasElement>('[data-scroll-bg]');
-	const ctx = canvas?.getContext('2d');
-	const anchor = document.querySelector<HTMLElement>('[data-shape-anchor]');
+	const canvas =
+		document.querySelector<HTMLCanvasElement>("[data-scroll-bg]");
+	const ctx = canvas?.getContext("2d");
+	const anchor = document.querySelector<HTMLElement>("[data-shape-anchor]");
 
 	if (canvas && ctx) {
-		const inkFor = () => (document.documentElement.dataset.theme === 'dark' ? '237, 237, 237' : '20, 20, 20');
+		const inkFor = () =>
+			document.documentElement.dataset.theme === "dark"
+				? "237, 237, 237"
+				: "20, 20, 20";
 		let INK = inkFor();
-		const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const reducedQuery = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		);
 
-		let width = 0, height = 0, dpr = 1;
+		let width = 0,
+			height = 0,
+			dpr = 1;
 		const resize = () => {
 			width = window.innerWidth;
 			height = window.innerHeight;
@@ -75,8 +129,10 @@
 
 		let targetScroll = window.scrollY || 0;
 		let smoothScroll = targetScroll;
-		let pointerX = width * 0.7, pointerY = height * 0.35;
-		let smoothPX = pointerX, smoothPY = pointerY;
+		let pointerX = width * 0.7,
+			pointerY = height * 0.35;
+		let smoothPX = pointerX,
+			smoothPY = pointerY;
 		let rafId = 0;
 		const start = performance.now();
 
@@ -84,12 +140,17 @@
 			const reduced = reducedQuery.matches;
 			const elapsed = (now - start) * 0.001;
 
-			smoothScroll = reduced ? targetScroll : smoothScroll + (targetScroll - smoothScroll) * 0.1;
+			smoothScroll = reduced
+				? targetScroll
+				: smoothScroll + (targetScroll - smoothScroll) * 0.1;
 			const velocity = reduced ? 0 : targetScroll - smoothScroll;
 			smoothPX += (pointerX - smoothPX) * 0.06;
 			smoothPY += (pointerY - smoothPY) * 0.06;
 
-			const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+			const maxScroll = Math.max(
+				1,
+				document.documentElement.scrollHeight - window.innerHeight,
+			);
 			const progress = Math.min(1, Math.max(0, smoothScroll / maxScroll));
 
 			ctx.clearRect(0, 0, width, height);
@@ -97,15 +158,26 @@
 			const spacing = width < 640 ? 52 : 46;
 			const parallaxY = (smoothScroll * 0.22) % spacing;
 			const absVel = Math.abs(velocity);
-			const streak = Math.min(absVel * 0.24, 20) * Math.sign(velocity || 1);
+			const streak =
+				Math.min(absVel * 0.24, 20) * Math.sign(velocity || 1);
 			ctx.lineWidth = 1;
 			for (let x = spacing * 0.5; x < width; x += spacing) {
-				for (let y = spacing * 0.5 - parallaxY; y < height + spacing; y += spacing) {
+				for (
+					let y = spacing * 0.5 - parallaxY;
+					y < height + spacing;
+					y += spacing
+				) {
 					const worldY = y + smoothScroll * 0.22;
-					const wave = Math.sin(x * 0.005 + worldY * 0.006 - smoothScroll * 0.0045);
-					const dx = x - smoothPX, dy = y - smoothPY;
+					const wave = Math.sin(
+						x * 0.005 + worldY * 0.006 - smoothScroll * 0.0045,
+					);
+					const dx = x - smoothPX,
+						dy = y - smoothPY;
 					const distSq = dx * dx + dy * dy;
-					const repel = distSq < 32400 && !reduced ? (1 - distSq / 32400) * 8 : 0;
+					const repel =
+						distSq < 32400 && !reduced
+							? (1 - distSq / 32400) * 8
+							: 0;
 					const angle = Math.atan2(dy, dx);
 					const px = x + Math.cos(angle) * repel + wave * 3.2;
 					const py = y + Math.sin(angle) * repel;
@@ -126,13 +198,27 @@
 			}
 
 			const fade = width < 768 ? 0.45 : 1;
-			const baseRadius = width < 768 ? Math.min(width, height) * 0.28 : Math.min(Math.min(width, 1200) * 0.165, height * 0.26);
-			let cx = width < 768 ? width * 0.5 : width * (0.76 - 0.52 * Math.sin(progress * Math.PI));
-			let cy = height * 0.5 + Math.cos(progress * Math.PI * 2) * (height * 0.07);
+			const baseRadius =
+				width < 768
+					? Math.min(width, height) * 0.28
+					: Math.min(Math.min(width, 1200) * 0.165, height * 0.26);
+			let cx =
+				width < 768
+					? width * 0.5
+					: width * (0.76 - 0.52 * Math.sin(progress * Math.PI));
+			let cy =
+				height * 0.5 +
+				Math.cos(progress * Math.PI * 2) * (height * 0.07);
 			const box = anchor?.getBoundingClientRect();
 			if (box && box.width > 0 && width >= 768) {
 				const pageTop = box.top + window.scrollY;
-				const t = Math.min(1, Math.max(0, smoothScroll / Math.max(1, pageTop + box.height)));
+				const t = Math.min(
+					1,
+					Math.max(
+						0,
+						smoothScroll / Math.max(1, pageTop + box.height),
+					),
+				);
 				const pin = 1 - t * t * (3 - 2 * t);
 				cx += (box.left + box.width / 2 - width * 0.76) * pin;
 				cy += (pageTop + box.height / 2 - height * 0.57) * pin;
@@ -148,20 +234,36 @@
 			ctx.strokeStyle = `rgba(${INK}, ${(0.07 * fade).toFixed(3)})`;
 			ctx.setLineDash([4, 8]);
 			ctx.beginPath();
-			ctx.ellipse(0, 0, baseRadius * 1.34, baseRadius * 0.52, 0.35, 0, Math.PI * 2);
+			ctx.ellipse(
+				0,
+				0,
+				baseRadius * 1.34,
+				baseRadius * 0.52,
+				0.35,
+				0,
+				Math.PI * 2,
+			);
 			ctx.stroke();
 			ctx.setLineDash([]);
 			ctx.restore();
 
 			const fov = 560;
 			const ico = ICO.map(([vx, vy, vz]) => {
-				const [x1, y1, z1] = rotate3D(vx * baseRadius, vy * baseRadius, vz * baseRadius, rx, ry, rz);
+				const [x1, y1, z1] = rotate3D(
+					vx * baseRadius,
+					vy * baseRadius,
+					vz * baseRadius,
+					rx,
+					ry,
+					rz,
+				);
 				const s = fov / (fov + z1);
 				return [cx + x1 * s, cy + y1 * s, z1] as V3;
 			});
 			for (const [a, b] of ICO_EDGES) {
-				const p1 = ico[a], p2 = ico[b];
-				const depth = ((p1[2] + p2[2]) * 0.5 / baseRadius + 1) * 0.5;
+				const p1 = ico[a],
+					p2 = ico[b];
+				const depth = (((p1[2] + p2[2]) * 0.5) / baseRadius + 1) * 0.5;
 				ctx.strokeStyle = `rgba(${INK}, ${((0.045 + depth * 0.12) * fade).toFixed(3)})`;
 				ctx.beginPath();
 				ctx.moveTo(p1[0], p1[1]);
@@ -173,7 +275,14 @@
 
 			const innerR = baseRadius * 0.52;
 			const oct = OCT.map(([vx, vy, vz]) => {
-				const [x1, y1, z1] = rotate3D(vx * innerR, vy * innerR, vz * innerR, -rx * 1.35, -ry * 1.15, -rz);
+				const [x1, y1, z1] = rotate3D(
+					vx * innerR,
+					vy * innerR,
+					vz * innerR,
+					-rx * 1.35,
+					-ry * 1.15,
+					-rz,
+				);
 				const s = fov / (fov + z1);
 				return [cx + x1 * s, cy + y1 * s];
 			});
@@ -207,18 +316,42 @@
 			if (!rafId) rafId = requestAnimationFrame(render);
 		};
 
-		window.addEventListener('resize', () => { resize(); requestFrame(); }, { passive: true });
-		window.addEventListener('scroll', () => { targetScroll = window.scrollY || 0; requestFrame(); }, { passive: true });
-		window.addEventListener('pointermove', (e) => { pointerX = e.clientX; pointerY = e.clientY; }, { passive: true });
-		reducedQuery.addEventListener('change', () => {
+		window.addEventListener(
+			"resize",
+			() => {
+				resize();
+				requestFrame();
+			},
+			{ passive: true },
+		);
+		window.addEventListener(
+			"scroll",
+			() => {
+				targetScroll = window.scrollY || 0;
+				requestFrame();
+			},
+			{ passive: true },
+		);
+		window.addEventListener(
+			"pointermove",
+			(e) => {
+				pointerX = e.clientX;
+				pointerY = e.clientY;
+			},
+			{ passive: true },
+		);
+		reducedQuery.addEventListener("change", () => {
 			cancelAnimationFrame(rafId);
 			rafId = 0;
 			requestFrame();
 		});
 
-		new MutationObserver(() => { INK = inkFor(); requestFrame(); }).observe(document.documentElement, {
+		new MutationObserver(() => {
+			INK = inkFor();
+			requestFrame();
+		}).observe(document.documentElement, {
 			attributes: true,
-			attributeFilter: ['data-theme'],
+			attributeFilter: ["data-theme"],
 		});
 
 		requestFrame();
