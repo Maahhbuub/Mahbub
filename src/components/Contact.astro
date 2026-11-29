@@ -2,9 +2,9 @@
 import { ArrowUpRight, Mail } from '@lucide/astro';
 import Glyph from './Glyph.astro';
 import { github, linkedin } from '../lib/tech';
-import contact from '../data/contact.json';
-import social from '../data/social-links.json';
-import profile from '../data/profile.json';
+import contact from '../data/contact';
+import social from '../data/social-links';
+import profile from '../data/profile';
 
 const order = ['GitHub', 'LinkedIn', 'Twitter', 'LeetCode', 'Codeforces'];
 const profiles = order.map((n) => social.find((s) => s.platform === n)!).filter(Boolean);

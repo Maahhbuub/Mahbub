@@ -21,15 +21,15 @@ npm run preview   # serve ./dist locally
 
 ## Editing content
 
-All text comes from JSON files in `src/data/`, so most updates don't touch any components.
+All text comes from TypeScript data files in `src/data/`, so most updates don't touch any components.
 
 | File | What it drives |
 |---|---|
-| `profile.json` | Name, headline, location, tagline, stats, asset paths (avatar, résumé) |
-| `contact.json` | Email and phone in the Contact section |
-| `social-links.json` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
-| `experience.json`, `education.json`, `achievements.json` | The Experience timeline and awards |
-| `competitive-programming.json` | Codeforces numbers in the hero, code card and About |
+| `profile.ts` | Name, headline, location, tagline, stats, asset paths (avatar, résumé) |
+| `contact.ts` | Email and phone in the Contact section |
+| `social-links.ts` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
+| `experience.ts`, `education.ts`, `achievements.ts` | The Experience timeline and awards |
+| `competitive-programming.ts` | Codeforces numbers in the hero, code card and About |
 
 Projects live in `src/lib/projects.ts`: stack, features, architecture, links, screenshot path, and
 each case study's one-line result, problem, role and outcome (`caseStudy`). A project only gets a
@@ -38,7 +38,7 @@ card if it has a `caseStudy`. Keep the numbers real.
 The skill list (by category) lives in `src/lib/tech.ts` as `skills`, next to the logos. It drives
 the Skills grid and the technology count in About.
 
-`gallery.json` isn't used by any page yet.
+`gallery.ts` isn't used by any page yet.
 
 ## Images and files
 
@@ -54,7 +54,7 @@ Put these in `public/`. Each one appears automatically once its file exists:
 ```text
 public/               Static files served as-is
 src/
-  data/               Site content (JSON)
+  data/               Site content (TypeScript)
   components/         One component per section, plus Nav, Footer and helpers
   layouts/Base.astro  <head>, SEO and structured data, skip link, scroll reveal
   lib/                Case-study copy (projects.ts) and tech logos (tech.ts)

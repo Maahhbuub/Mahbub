@@ -1,11 +1,11 @@
 ---
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import profile from '../data/profile.json';
+import profile from '../data/profile';
 import { skills } from '../lib/tech';
-import education from '../data/education.json';
-import experience from '../data/experience.json';
-import cp from '../data/competitive-programming.json';
+import education from '../data/education';
+import experience from '../data/experience';
+import cp from '../data/competitive-programming';
 
 const hasPhoto = existsSync(join(process.cwd(), 'public', profile.assets.avatar));
 const initials = profile.displayName.split(' ').map((w) => w[0]).join('');
