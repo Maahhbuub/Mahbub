@@ -11,7 +11,6 @@ export interface Glyph {
 	hex: string;
 }
 
-// LinkedIn isn't in Simple Icons or Lucide, so its glyph is inlined here.
 export const linkedin: Glyph = {
 	title: 'LinkedIn',
 	hex: '0A66C2',
@@ -21,7 +20,6 @@ export const github: Glyph = siGithub;
 export const leetcode: Glyph = siLeetcode;
 export const codeforces: Glyph = siCodeforces;
 
-// Keyed by the names used in data/*.json.
 const byName: Record<string, Glyph> = {
 	React: siReact,
 	'React Native': siReact,

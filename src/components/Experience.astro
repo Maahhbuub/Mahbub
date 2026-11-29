@@ -29,7 +29,6 @@ const awards = achievements.slice(0, 3).map((a) => {
 	const event = (a as { event?: string }).event;
 	return {
 		award: (a as { award?: string }).award ?? a.title,
-		// With an event: event on line 2, "date · category" on line 3. Without: category, then date.
 		line2: event ?? a.category,
 		line3: event ? `${a.date} · ${a.category}` : a.date,
 		year,

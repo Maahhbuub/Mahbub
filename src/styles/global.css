@@ -2,18 +2,15 @@
 @import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/geist-mono";
 
-/* Dark mode is driven by <html data-theme="dark">, set before first paint in Base.astro. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Design tokens: see DESIGN.md. Default palette, type scale and shadows are
-   disabled so pages can only use these names. */
 @theme {
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
 
   --color-canvas: #ffffff;
-  --color-card: #ffffff; /* cards; a step lighter than canvas in dark mode */
+  --color-card: #ffffff;
   --color-surface: #f5f5f5;
   --color-surface-hover: #ebebeb;
   --color-line: #ebebeb;
@@ -22,7 +19,7 @@
   --color-muted: #707070;
   --color-on-ink: #ffffff;
   --color-line-strong: #d4d4d4;
-  --color-live: #16a34a; /* status dot only */
+  --color-live: #16a34a;
 
   --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
@@ -39,14 +36,12 @@
   --text-h3: 1.25rem;
   --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.2px;
-  --text-title: 1.75rem; /* featured project title, lg+ only */
+  --text-title: 1.75rem;
   --text-title--line-height: 1.25;
   --text-title--letter-spacing: -0.3px;
   --text-h2: clamp(2rem, 1.4rem + 2.2vw, 2.75rem);
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.4px;
-  /* Hero greeting only. Scales with the viewport so it always fits on one line;
-     lg+ uses a column-based size in Hero.astro. */
   --text-display: min(10.5vw, 4.5rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -1.5px;
@@ -69,14 +64,13 @@
   --shadow-nav: 0 8px 30px rgb(0 0 0 / 0.06);
   --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.1);
 
-  --container-content: 75rem; /* 1200px */
-  --container-measure: 40rem; /* 640px */
+  --container-content: 75rem;
+  --container-measure: 40rem;
 
-  --spacing-section: 7.5rem; /* 120px */
-  --spacing-section-sm: 5rem; /* 80px */
+  --spacing-section: 7.5rem;
+  --spacing-section-sm: 5rem;
 }
 
-/* Dark palette: same token names, so every component switches with no extra classes. */
 [data-theme="dark"] {
   --color-canvas: #0a0a0a;
   --color-card: #121212;
@@ -90,7 +84,6 @@
   --color-line-strong: #3a3a3a;
   --color-live: #22c55e;
 
-  /* Shadows barely show on black, so cards also get a faint hairline. */
   --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06), 0 4px 16px -4px rgb(0 0 0 / 0.6);
   --shadow-nav: 0 0 0 1px rgb(255 255 255 / 0.04), 0 8px 30px rgb(0 0 0 / 0.5);
   --shadow-card-hover: 0 0 0 1px rgb(255 255 255 / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.7);
@@ -174,11 +167,9 @@
   .card {
     @apply rounded-card bg-card shadow-card;
   }
-  /* Translucent card (Work, About, Experience): the background 3D shape stays visible as it passes beneath. */
   .card-glass {
     background-color: color-mix(in srgb, var(--color-card) 72%, transparent);
   }
-  /* Same idea for the grey Contact panel. */
   .panel-glass {
     background-color: color-mix(in srgb, var(--color-surface) 72%, transparent);
   }
@@ -193,7 +184,6 @@
   .eyebrow {
     @apply text-sm font-medium text-muted;
   }
-  /* Brand logos that are near-black (Express, Prisma, GitHub…) would vanish on the dark page. */
   [data-theme="dark"] svg[data-dark-brand] {
     fill: var(--color-ink);
   }

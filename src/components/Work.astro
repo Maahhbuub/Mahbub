@@ -68,7 +68,6 @@ import { projects } from '../lib/projects';
 										Live site <ArrowUpRight size={14} stroke-width={1.75} aria-hidden="true" /><span class="sr-only"> (opens in a new tab)</span>
 									</a>
 								)}
-								{/* With 3+ links the label would wrap onto its own row on phones; the arrow circle and the card itself still lead to the case study. */}
 								<span class:list={['ml-auto text-muted transition-colors group-hover:text-ink', p.github.length + (p.liveUrl ? 1 : 0) > 2 && 'max-sm:hidden']} aria-hidden="true">Case study</span>
 							</div>
 						</div>

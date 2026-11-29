@@ -7,7 +7,7 @@ export interface CaseStudy {
 	title: string;
 	subtitle?: string;
 	year?: string;
-	result: string; // one line, real figures only
+	result: string;
 	problem: string;
 	role: string;
 	approach: string[];
@@ -16,15 +16,10 @@ export interface CaseStudy {
 	techStack: string[];
 	liveUrl?: string | null;
 	github: { label: string; short: string; href: string }[];
-	image?: string; // only set when the file exists in /public
+	image?: string;
 	achievement?: string;
 }
 
-/*
- * Case-study copy. Problem, approach and outcome are drawn from data/projects.json.
- * `role` is NOT in the data: it is inferred (repo ownership, project type) and should be
- * confirmed by Mahbub before publishing.
- */
 const copy: Record<string, { result: string; problem: string; role: string; outcome: string[] }> = {
 	Zippify: {
 		result: 'Cut redirect latency by 39% with a Redis cache layer',

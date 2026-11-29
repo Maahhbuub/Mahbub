@@ -2,8 +2,6 @@
 import { Moon, Sun } from '@lucide/astro';
 ---
 
-<!-- Light/dark switch: a pill with a raised thumb that slides under the active icon.
-     The active state comes from <html data-theme>, so it is right before any JS runs. -->
 <div class="theme-toggle relative inline-flex shrink-0 rounded-full bg-surface p-1" role="group" aria-label="Color theme" data-theme-toggle>
 	<span class="theme-thumb absolute top-1 left-1 size-8 rounded-full bg-canvas shadow-card md:size-8 dark:bg-line-strong" aria-hidden="true"></span>
 	<button type="button" class="theme-btn relative inline-flex size-8 items-center justify-center rounded-full" data-set-theme="light" aria-pressed="false">
@@ -17,7 +15,6 @@ import { Moon, Sun } from '@lucide/astro';
 </div>
 
 <style>
-	/* Needs JS to switch, so it only appears when JS runs. */
 	:global(html:not(.js)) .theme-toggle {
 		display: none;
 	}
@@ -27,7 +24,6 @@ import { Moon, Sun } from '@lucide/astro';
 	:global([data-theme='dark']) .theme-thumb {
 		translate: 100% 0;
 	}
-	/* Hit area reaches 44px tall without changing the pill's look. */
 	.theme-btn::before {
 		content: '';
 		position: absolute;
@@ -70,7 +66,6 @@ import { Moon, Sun } from '@lucide/astro';
 		}),
 	);
 
-	// Also catches changes made by the system setting (see Base.astro).
 	new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 	sync();
 </script>

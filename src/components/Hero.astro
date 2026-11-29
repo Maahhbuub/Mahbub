@@ -10,16 +10,13 @@ import Glyph from './Glyph.astro';
 import { codeforces, github, leetcode, linkedin } from '../lib/tech';
 
 const current = experience.find((e) => e.current && e.company);
-// Profile icons under the hero buttons (order and icons; URLs come from data/social-links.json).
 const profileIcons = { GitHub: github, LinkedIn: linkedin, LeetCode: leetcode, Codeforces: codeforces };
 const profiles = Object.entries(profileIcons)
 	.map(([platform, icon]) => ({ platform, icon, url: social.find((s) => s.platform === platform)?.url }))
 	.filter((p) => p.url);
-// Resume pill only when the PDF is really in /public (no dead download).
 const hasResume = existsSync(join(process.cwd(), 'public', profile.assets.resume));
 const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
 
-// Code card: every value comes from data/.
 const lines: [string, string | string[]][] = [
 	['name', profile.displayName],
 	['role', profile.headline],
@@ -118,7 +115,6 @@ const lines: [string, string | string[]][] = [
 </section>
 
 <script>
-	// Typewriter: type a role, hold, erase, move to the next one.
 	const el = document.getElementById('hero-role');
 	const articleEl = el?.parentElement?.querySelector('[data-article]');
 	const roles: string[] = el ? JSON.parse(el.dataset.roles || '[]') : [];
@@ -167,8 +163,6 @@ const lines: [string, string | string[]][] = [
 	@keyframes caret-blink { 50% { opacity: 0; } }
 	@media (prefers-reduced-motion: reduce) { .hero-caret { animation: none; } }
 
-	/* Profile links: icon only, the name slides out on hover or keyboard focus.
-	   The name stays in the DOM (clipped, not hidden), so screen readers always hear it. */
 	.social-label {
 		max-width: 0;
 		margin-left: 0;
@@ -190,7 +184,6 @@ const lines: [string, string | string[]][] = [
 		.social-label { transition: none; }
 	}
 
-	/* macOS window, Xcode colors. Scoped to the code card only: it's content, like a screenshot. */
 	.mac-window {
 		--mac-bg: rgb(255 255 255 / 0.72);
 		--mac-bar: rgb(246 246 246 / 0.6);
@@ -223,7 +216,6 @@ const lines: [string, string | string[]][] = [
 		border-bottom: 0.5px solid var(--mac-edge);
 	}
 	.mac-title { color: var(--mac-title); letter-spacing: -0.1px; }
-	/* Traffic lights: flat fill with a hairline rim, like the real ones. */
 	.mac-light {
 		width: 12px;
 		height: 12px;
@@ -234,7 +226,6 @@ const lines: [string, string | string[]][] = [
 	.mac-min { background: #febc2e; }
 	.mac-max { background: #28c840; }
 
-	/* One row per line: number gutter + code that wraps (no horizontal scroll). */
 	.mac-code { counter-reset: line; }
 	.mac-code > li {
 		position: relative;
@@ -256,13 +247,11 @@ const lines: [string, string | string[]][] = [
 		color: var(--mac-gutter);
 		user-select: none;
 	}
-	/* Indented lines: first line starts 2ch in, wrapped lines hang a further 2ch under the value. */
 	.mac-code > li.indent-1 {
 		padding-left: calc(3.5ch + 1.25rem + 4ch);
 		text-indent: -2ch;
 	}
 
-	/* Xcode "Default (Light)" */
 	.mac-code { color: #262626; }
 	.t-comment { color: #5d6c79; }
 	.t-keyword { color: #ad3da4; font-weight: 600; }
@@ -271,7 +260,6 @@ const lines: [string, string | string[]][] = [
 	.t-string { color: #d12f1b; }
 	.t-punct, .t-brace, .t-bracket { color: #262626; }
 
-	/* Xcode "Default (Dark)" */
 	:global([data-theme='dark']) .mac-code { color: #dfdfe0; }
 	:global([data-theme='dark']) .t-comment { color: #7f8c98; }
 	:global([data-theme='dark']) .t-keyword { color: #ff7ab2; }

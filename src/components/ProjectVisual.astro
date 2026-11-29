@@ -54,7 +54,6 @@ const stack = p.techStack.map((t) => ({ name: t, icon: glyph(t) })).filter((t) =
 </div>
 
 <style>
-	/* Subtle dot grid behind the logo tiles (a pattern, not a color gradient). */
 	.pv-dots {
 		background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1.2px);
 		background-size: 18px 18px;
@@ -82,7 +81,6 @@ const stack = p.techStack.map((t) => ({ name: t, icon: glyph(t) })).filter((t) =
 		filter: none;
 		opacity: 1;
 	}
-	/* Dark mode: grayscale of a dark brand color is too dim on black, so rest as flat light gray instead. */
 	:global([data-theme='dark']) .pv:not(.pv--color) :global(.pv-logo) {
 		filter: grayscale(1) brightness(0) invert(1);
 		opacity: 0.6;
@@ -91,7 +89,6 @@ const stack = p.techStack.map((t) => ({ name: t, icon: glyph(t) })).filter((t) =
 		filter: none;
 		opacity: 1;
 	}
-	/* Case-study banner: no card to hover, so show logos in full color. */
 	.pv--color :global(.pv-logo) {
 		filter: none;
 		opacity: 1;
