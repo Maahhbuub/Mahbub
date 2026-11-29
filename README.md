@@ -28,13 +28,15 @@ All text comes from JSON files in `src/data/`, so most updates don't touch any c
 | `profile.json` | Name, headline, location, tagline, stats, asset paths (avatar, résumé) |
 | `contact.json` | Email and phone in the Contact section |
 | `social-links.json` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
-| `skills.json` | The Skills grid and the technology count in About |
 | `experience.json`, `education.json`, `achievements.json` | The Experience timeline and awards |
 | `competitive-programming.json` | Codeforces numbers in the hero, code card and About |
 
 Projects live in `src/lib/projects.ts`: stack, features, architecture, links, screenshot path, and
 each case study's one-line result, problem, role and outcome (`caseStudy`). A project only gets a
 card if it has a `caseStudy`. Keep the numbers real.
+
+The skill list (by category) lives in `src/lib/tech.ts` as `skills`, next to the logos. It drives
+the Skills grid and the technology count in About.
 
 `gallery.json` isn't used by any page yet.
 

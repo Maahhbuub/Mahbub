@@ -53,3 +53,15 @@ const byName: Record<string, Glyph> = {
 };
 
 export const glyph = (name: string): Glyph | undefined => byName[name];
+
+export const skills = {
+	languages: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript', 'PHP'],
+	frontend: ['React', 'React Native', 'HTML', 'CSS', 'Tailwind CSS'],
+	backend: ['Node.js', 'Express.js'],
+	databases: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis'],
+	ormOdm: ['Prisma', 'Mongoose'],
+	backendAsAService: ['Firebase', 'Supabase'],
+	tools: ['Git', 'GitHub', 'Docker', 'Postman'],
+	concepts: ['Data Structures & Algorithms', 'REST APIs', 'OOP'],
+	algorithmicStrengths: ['Dynamic Programming', 'Graph Algorithms', 'Number Theory'],
+};
