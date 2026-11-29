@@ -3,33 +3,20 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ArrowRight, Download } from '@lucide/astro';
 import profile from '../data/profile';
-import experience from '../data/experience';
-import cp from '../data/competitive-programming';
 import social from '../data/social-links';
 import Glyph from './Glyph.astro';
 import { codeforces, github, leetcode, linkedin } from '../data/tech';
 
-const current = experience.find((e) => e.current && e.company);
 const profileIcons = { GitHub: github, LinkedIn: linkedin, LeetCode: leetcode, Codeforces: codeforces };
 const profiles = Object.entries(profileIcons)
 	.map(([platform, icon]) => ({ platform, icon, url: social.find((s) => s.platform === platform)?.url }))
 	.filter((p) => p.url);
 const hasResume = existsSync(join(process.cwd(), 'public', profile.assets.resume));
 const article = (word: string) => (/^[aeiou]/i.test(word) ? 'An' : 'A');
-
-const lines: [string, string | string[]][] = [
-	['name', profile.displayName],
-	['role', profile.headline],
-	['based', profile.location],
-	...(current ? [['now', `${current.role} @ ${current.company}`] as [string, string]] : []),
-	['stack', ['React', 'Node.js', 'PostgreSQL']],
-	['codeforces', `${cp.summary.problemsSolvedCodeforces} solved`],
-	['fuel', 'coffee'],
-];
 ---
 
-<section id="top" class="container-page grid grid-cols-1 items-center gap-14 pt-6 md:pt-24 lg:grid-cols-12 lg:gap-10">
-	<div class="min-w-0 lg:col-span-6">
+<section id="top" class="container-page pt-6 md:pt-24">
+	<div class="min-w-0">
 		<p class="inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-3 text-sm font-medium text-ink" data-reveal>
 			<span class="relative flex size-2" aria-hidden="true">
 				<span class="absolute inset-0 animate-ping rounded-full bg-live opacity-60 motion-reduce:hidden"></span>
@@ -83,35 +70,6 @@ const lines: [string, string | string[]][] = [
 			)}
 		</ul>
 	</div>
-
-	<figure class="min-w-0 lg:col-span-6" data-reveal style="--reveal-delay: 300ms">
-		<div class="lg:ml-auto lg:w-fit lg:max-w-full">
-			<div class="mac-window overflow-hidden rounded-well">
-				<div class="mac-titlebar relative flex h-11 items-center px-4">
-					<span class="relative z-10 flex gap-2" aria-hidden="true">
-						<span class="mac-light mac-close"></span>
-						<span class="mac-light mac-min"></span>
-						<span class="mac-light mac-max"></span>
-					</span>
-					<span class="mac-title absolute inset-x-0 text-center text-[13px] font-semibold">mahbub.ts</span>
-				</div>
-				<ol class="mac-code pt-4 pb-6 font-mono text-[12px] leading-[1.8] sm:text-[13px] xl:text-sm" aria-label="mahbub.ts">
-					<li><span class="t-comment">// about me, in one object</span></li>
-					<li><span class="t-keyword">const</span> <span class="t-const">mahbub</span> <span class="t-punct">=</span> <span class="t-brace">{"{"}</span></li>
-					{lines.map(([k, v]) => (
-						<li class="indent-1">
-							<span class="t-prop">{k}</span><span class="t-punct">:</span>{' '}
-							{Array.isArray(v)
-								? <><span class="t-bracket">[</span>{v.map((x, i) => <><span class="t-string">"{x}"</span>{i < v.length - 1 && <span class="t-punct">, </span>}</>)}<span class="t-bracket">]</span></>
-								: <span class="t-string">"{v}"</span>}<span class="t-punct">,</span>
-						</li>
-					))}
-					<li><span class="t-brace">{"}"}</span><span class="t-punct">;</span></li>
-				</ol>
-			</div>
-		</div>
-		<figcaption class="sr-only">A short code snippet summarising who I am.</figcaption>
-	</figure>
 </section>
 
 <script>
@@ -183,88 +141,4 @@ const lines: [string, string | string[]][] = [
 	@media (prefers-reduced-motion: reduce) {
 		.social-label { transition: none; }
 	}
-
-	.mac-window {
-		--mac-bg: rgb(255 255 255 / 0.72);
-		--mac-bar: rgb(246 246 246 / 0.6);
-		--mac-edge: rgb(0 0 0 / 0.1);
-		--mac-gutter: rgb(0 0 0 / 0.22);
-		--mac-title: rgb(0 0 0 / 0.7);
-		background: var(--mac-bg);
-		-webkit-backdrop-filter: blur(24px) saturate(180%);
-		backdrop-filter: blur(24px) saturate(180%);
-		box-shadow:
-			0 0 0 0.5px var(--mac-edge),
-			inset 0 0.5px 0 rgb(255 255 255 / 0.6),
-			0 1px 3px rgb(0 0 0 / 0.05),
-			0 10px 24px -12px rgb(0 0 0 / 0.12);
-	}
-	:global([data-theme='dark']) .mac-window {
-		--mac-bg: rgb(30 30 32 / 0.72);
-		--mac-bar: rgb(44 44 46 / 0.55);
-		--mac-edge: rgb(255 255 255 / 0.12);
-		--mac-gutter: rgb(255 255 255 / 0.22);
-		--mac-title: rgb(255 255 255 / 0.72);
-		box-shadow:
-			0 0 0 0.5px var(--mac-edge),
-			inset 0 0.5px 0 rgb(255 255 255 / 0.08),
-			0 1px 3px rgb(0 0 0 / 0.3),
-			0 10px 24px -12px rgb(0 0 0 / 0.5);
-	}
-	.mac-titlebar {
-		background: var(--mac-bar);
-		border-bottom: 0.5px solid var(--mac-edge);
-	}
-	.mac-title { color: var(--mac-title); letter-spacing: -0.1px; }
-	.mac-light {
-		width: 12px;
-		height: 12px;
-		border-radius: 9999px;
-		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18);
-	}
-	.mac-close { background: #ff5f57; }
-	.mac-min { background: #febc2e; }
-	.mac-max { background: #28c840; }
-
-	.mac-code { counter-reset: line; }
-	.mac-code > li {
-		position: relative;
-		padding-left: calc(3.5ch + 1.25rem);
-		padding-right: 1.5rem;
-		white-space: normal;
-		overflow-wrap: anywhere;
-	}
-	@media (min-width: 64rem) {
-		.mac-code > li { white-space: nowrap; }
-	}
-	.mac-code > li::before {
-		counter-increment: line;
-		content: counter(line);
-		position: absolute;
-		left: 0;
-		width: 3.5ch;
-		text-align: right;
-		color: var(--mac-gutter);
-		user-select: none;
-	}
-	.mac-code > li.indent-1 {
-		padding-left: calc(3.5ch + 1.25rem + 4ch);
-		text-indent: -2ch;
-	}
-
-	.mac-code { color: #262626; }
-	.t-comment { color: #5d6c79; }
-	.t-keyword { color: #ad3da4; font-weight: 600; }
-	.t-const { color: #0f68a0; }
-	.t-prop { color: #3e8087; }
-	.t-string { color: #d12f1b; }
-	.t-punct, .t-brace, .t-bracket { color: #262626; }
-
-	:global([data-theme='dark']) .mac-code { color: #dfdfe0; }
-	:global([data-theme='dark']) .t-comment { color: #7f8c98; }
-	:global([data-theme='dark']) .t-keyword { color: #ff7ab2; }
-	:global([data-theme='dark']) .t-const { color: #4eb0cc; }
-	:global([data-theme='dark']) .t-prop { color: #78c2b3; }
-	:global([data-theme='dark']) .t-string { color: #ff8170; }
-	:global([data-theme='dark']) :is(.t-punct, .t-brace, .t-bracket) { color: #dfdfe0; }
 </style>

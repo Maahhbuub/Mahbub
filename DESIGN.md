@@ -49,12 +49,11 @@ choice (`localStorage.theme`), otherwise the system setting. The sun/moon pill i
 
 - Shadows add a faint white hairline, since black shadows don't show on a black page.
 - Near-black brand logos (Express, Prisma, GitHub…) render in `ink`. Resting logos are flat light gray, not grayscale.
-- The hero code card switches to its dark glass and Xcode dark colors; the background canvas draws in the dark `ink`.
+- The background canvas draws in the dark `ink`.
 
 ## 2. Typography
 
 **Geist** (variable, self-hosted via `@fontsource-variable/geist`) for everything.
-**Geist Mono** only inside code snippets.
 
 | Token | Size / line-height | Weight | Tracking | Use |
 |---|---|---|---|---|
@@ -124,14 +123,6 @@ right (↗).
 **Footer:** `line` top border, `text-sm muted`.
 
 **Status badge:** pill, `bg-surface`, `text-sm` 500, a 8px `live` dot with a soft pulse.
-
-**Code card:** a macOS window. Frosted glass (72% white / `#1E1E20` in dark, `blur(24px) saturate(180%)`)
-so the background shape blurs behind it, 14px radius, 0.5px hairline edge and a short, soft shadow. Title bar
-with traffic lights (`#FF5F57`, `#FEBC2E`, `#28C840`, 12px) and a centered `mahbub.ts` title, 13px 600.
-Geist Mono 14px with faint line numbers. Syntax colors follow Xcode Default: light — keywords `#AD3DA4` 600,
-constants `#0F68A0`, properties `#3E8087`, strings `#D12F1B`, comments `#5D6C79`, plain `#262626`; dark —
-keywords `#FF7AB2`, constants `#4EB0CC`, properties `#78C2B3`, strings `#FF8170`, comments `#7F8C98`,
-plain `#DFDFE0`. These colors are scoped to the card (it's content, like a screenshot) and must not be used anywhere else.
 
 **Stat card:** white card, number in `text-h2` 650, label `text-sm muted`.
 

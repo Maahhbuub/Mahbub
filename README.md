@@ -29,7 +29,7 @@ All text comes from TypeScript data files in `src/data/`, so most updates don't 
 | `contact.ts` | Email and phone in the Contact section |
 | `social-links.ts` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
 | `experience.ts`, `education.ts`, `achievements.ts` | The Experience timeline and awards |
-| `competitive-programming.ts` | Codeforces numbers in the hero, code card and About |
+| `competitive-programming.ts` | Codeforces numbers in About |
 
 Projects live in `src/data/projects.ts`: stack, features, architecture, links, screenshot path, and
 each case study's one-line result, problem, role and outcome (`caseStudy`). A project only gets a
@@ -86,5 +86,5 @@ That enables the canonical URL and `og:url` tags, which are skipped while `site`
 
 ## Credits
 
-- Fonts: [Geist and Geist Mono](https://vercel.com/font), self-hosted via Fontsource
+- Fonts: [Geist](https://vercel.com/font), self-hosted via Fontsource
 - Icons: [Lucide](https://lucide.dev); tech logos from [Simple Icons](https://simpleicons.org) (CC0)
