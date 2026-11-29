@@ -4,7 +4,7 @@ export default {
 	nickname: 'Mahbub',
 	location: 'Dhaka, Bangladesh',
 	headline: 'Software Engineer',
-	roles: ['Software Engineer', 'Competitive Programmer', 'React Developer', 'Coffee Addict', 'Video Games Lover'],
+	roles: ['Software Engineer', 'Competitive Programmer', 'Game Enthusiast', 'Coffee Addict'],
 	shortBio: "Full-stack engineer building reliable web apps with React, Node.js and PostgreSQL, with a competitive programmer's eye for efficient code.",
 	about: [
 		"Hello! I'm Mahbubur Rahman — a passionate software engineer who thrives at the intersection of creativity and technical precision. I don't just write code; I craft digital experiences.",
