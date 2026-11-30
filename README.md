@@ -47,7 +47,7 @@ Put these in `public/`. Each one appears automatically once its file exists:
 - `Mahbub.pdf`: the résumé behind the navbar's Résumé button. The button hides if the file is missing.
 - `avatar.png`: the portrait in About. Until it exists, an "MR" monogram is shown.
 - Project screenshots at the `image` path in `src/data/projects.ts` (for example
-  `public/projects/Wanderlust.png`). Until one exists, the card shows the project's tech logos.
+  `public/projects/wanderlust.svg`). Until one exists, the card shows the project's tech logos.
 
 ## Project structure
 

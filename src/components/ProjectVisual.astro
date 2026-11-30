@@ -21,9 +21,11 @@ const stack = p.techStack
 	class:list={[
 		"pv relative overflow-hidden rounded-well bg-surface",
 		banner && "pv--color",
-		!p.image && banner
-			? "aspect-[16/10] md:aspect-[21/8]"
-			: "aspect-[16/10]",
+		p.image
+			? "aspect-[16/9]"
+			: banner
+				? "aspect-[16/10] md:aspect-[21/8]"
+				: "aspect-[16/10]",
 	]}
 >
 	{p.image ? (
@@ -31,7 +33,7 @@ const stack = p.techStack
 			src={p.image}
 			alt={`Screenshot of ${p.title}`}
 			width="1600"
-			height="1000"
+			height="900"
 			loading={eager ? "eager" : "lazy"}
 			decoding="async"
 			class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"

@@ -129,9 +129,9 @@ right (↗).
 **Timeline:** a 1px `line` rail with a 10px dot per entry (`ink` filled when current,
 `canvas` with a `line-strong` ring otherwise) and a white card beside each dot.
 
-**Project card:** white card that lifts 4px with `shadow-card-hover` on hover. Top: a 16:10 `surface`
-well holding either the screenshot (fills the well, `object-cover`, zooms 2% on hover) or, until one
-exists, the stack logos as
+**Project card:** white card that lifts 4px with `shadow-card-hover` on hover. Top: a `surface`
+well holding either the project image (16:9 SVG at `public/projects/<slug>.svg`, fills the well,
+`object-cover`, zooms 2% on hover) or, until one exists (16:10), the stack logos as
 slightly rotated white tiles over a subtle `line-strong` dot grid. Logos are grayscale at 75% and turn
 full color and straighten on hover (full color on case-study banners). Awards sit as a black pill in the
 well's bottom-left. Body: `01 | type · year`, a 36px arrow circle (fills `ink` on hover), the title,

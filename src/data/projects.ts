@@ -74,7 +74,7 @@ const data: Project[] = [
 			frontend: 'https://github.com/Maahhbuub/zippify-web',
 			backend: 'https://github.com/Maahhbuub/zippify-server',
 		},
-		image: '/projects/Zippify.png',
+		image: '/projects/zippify.svg',
 		caseStudy: {
 			result: 'Cut redirect latency by 39% with a Redis cache layer',
 			problem:
@@ -114,7 +114,7 @@ const data: Project[] = [
 		techStack: ['EJS', 'Node.js', 'Express.js', 'MongoDB', 'Cloudinary', 'Bootstrap'],
 		liveUrl: 'https://wanderlust-3r2u.onrender.com/',
 		repo: 'https://github.com/Maahhbuub/Wanderlust',
-		image: '/projects/Wanderlust.png',
+		image: '/projects/wanderlust.svg',
 		caseStudy: {
 			result: 'Shipped a live rental platform with maps, reviews and image uploads',
 			problem:
@@ -157,7 +157,7 @@ const data: Project[] = [
 		techStack: ['Python', 'PHP', 'JavaScript', 'MySQL', 'Tailwind CSS'],
 		liveUrl: null,
 		repo: 'https://github.com/TashinParvez/direct-edge',
-		image: '/projects/DirectEdge.jpg',
+		image: '/projects/directedge.svg',
 		caseStudy: {
 			result: 'Won 2nd place at the UIU CSE Project Show (Summer 2025)',
 			problem:
