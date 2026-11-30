@@ -162,7 +162,7 @@ const data: Project[] = [
 			result: 'Won 2nd place at the UIU CSE Project Show (Summer 2025)',
 			problem:
 				'Agricultural supply chains pass through many middlemen, so farmers earn less and logistics cost more. DirectEdge lets farmers sell directly to distributors and retailers.',
-			role: 'Developer on a university team, working across the PHP views, the Python API and the MySQL schema.',
+			role: 'Backend developer on a university team, working on the Python API and the MySQL schema.',
 			outcome: [
 				'1st Runner-Up (2nd place) at the UIU CSE Project Show, Summer 2025.',
 				'Multi-role dashboards for agents, shop owners and warehouses.',
