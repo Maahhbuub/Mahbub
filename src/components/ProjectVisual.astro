@@ -77,7 +77,7 @@ const stack = p.techStack
 		</div>
 	)}
 
-	{p.achievement && (
+	{p.achievement && !p.image && (
 		<span class="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-on-ink md:bottom-4 md:left-4">
 			<Trophy size={13} stroke-width={1.75} aria-hidden="true" />{" "}
 			{p.achievement.split(",")[0]}

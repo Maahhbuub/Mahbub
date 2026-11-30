@@ -30,7 +30,8 @@ const awards = achievements.slice(0, 3).map((a) => {
 	return {
 		award: (a as { award?: string }).award ?? a.title,
 		line2: event ?? a.category,
-		line3: event ? `${a.date} · ${a.category}` : a.date,
+		line3: event ? a.category : null,
+		date: a.date,
 		year,
 		Icon:
 			a.category === "Project"
@@ -123,7 +124,7 @@ const range = years.length
 				class="divide-y divide-line"
 				aria-labelledby="achievements-title"
 			>
-				{awards.map(({ award, line2, line3, year, Icon }) => (
+				{awards.map(({ award, line2, line3, date, year, Icon }) => (
 					<li class="flex items-center gap-4 py-6 md:gap-6">
 						<span
 							class="flex w-6 shrink-0 justify-center text-ink md:w-10"
@@ -136,11 +137,11 @@ const range = years.length
 								{award}
 							</p>
 							<p class="mt-1 text-sm text-muted">{line2}</p>
-							<p class="mt-0.5 text-sm text-muted">{line3}</p>
+							{line3 && <p class="mt-0.5 text-sm text-muted">{line3}</p>}
 						</div>
-						{year > 0 && (
+						{date && (
 							<span class="shrink-0 rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-ink">
-								{year}
+								{date}
 							</span>
 						)}
 					</li>

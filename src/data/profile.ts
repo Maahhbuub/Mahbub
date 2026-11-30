@@ -27,7 +27,7 @@ export default {
 		'Money Heist (favorite characters: The Professor & Berlin)',
 	],
 	assets: {
-		avatar: '/avatar.png',
+		avatar: '/avatar.webp',
 		favicon: '/favicon.png',
 		resume: '/Mahbub.pdf',
 	},

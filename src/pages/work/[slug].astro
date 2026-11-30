@@ -214,33 +214,12 @@ const { project: p, next } = Astro.props;
 								})}
 							</ul>
 						</div>
-						<div class="card card-glass p-6">
-							<h2 class="text-sm font-semibold text-ink">
-								At a glance
-							</h2>
-							<dl class="mt-4 space-y-3 text-sm">
-								{p.year && (
-									<div class="flex justify-between gap-4">
-										<dt class="text-muted">Year</dt>
-										<dd class="text-ink">{p.year}</dd>
-									</div>
-								)}
-								<div class="flex justify-between gap-4">
-									<dt class="text-muted">Type</dt>
-									<dd class="text-right text-ink">
-										{p.subtitle}
-									</dd>
-								</div>
-								{p.achievement && (
-									<div class="flex justify-between gap-4">
-										<dt class="text-muted">Award</dt>
-										<dd class="text-right text-ink">
-											{p.achievement}
-										</dd>
-									</div>
-								)}
-							</dl>
-						</div>
+						{p.achievement && (
+							<div class="card card-glass p-6">
+								<h2 class="text-sm font-semibold text-ink">Award</h2>
+								<p class="mt-4 text-sm text-ink">{p.achievement}</p>
+							</div>
+						)}
 					</div>
 				</aside>
 			</div>

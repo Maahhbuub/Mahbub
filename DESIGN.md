@@ -53,7 +53,7 @@ choice (`localStorage.theme`), otherwise the system setting. The sun/moon pill i
 
 ## 2. Typography
 
-**Geist** (variable, self-hosted via `@fontsource-variable/geist`) for everything.
+**Hanken Grotesk** (variable, self-hosted via `@fontsource-variable/hanken-grotesk`) for everything.
 
 | Token | Size / line-height | Weight | Tracking | Use |
 |---|---|---|---|---|
@@ -66,7 +66,8 @@ choice (`localStorage.theme`), otherwise the system setting. The sun/moon pill i
 | `text-sm` | 14 / 1.45 | 400–500 | 0 | Card descriptions, nav, buttons, tags |
 | `text-xs` | 12 / 1.35 | 500 | 0 | Dates, labels |
 
-- Headings are centered for section intros. Body inside cards is left-aligned.
+- Section intros (eyebrow, heading, lead) are left-aligned; the Contact panel, the stack row label and the
+  404 page are centered. Body inside cards is left-aligned.
 - Body measure is at most 640px.
 
 ## 3. Spacing & layout
@@ -134,17 +135,18 @@ well holding either the project image (16:9 SVG at `public/projects/<slug>.svg`,
 `object-cover`, zooms 2% on hover) or, until one exists (16:10), the stack logos as
 slightly rotated white tiles over a subtle `line-strong` dot grid. Logos are grayscale at 75% and turn
 full color and straighten on hover (full color on case-study banners). Awards sit as a black pill in the
-well's bottom-left. Body: `01 | type · year`, a 36px arrow circle (fills `ink` on hover), the title,
+well's bottom-left, only on the logo placeholder (a project image carries its own award). Body: `01 | type · year`, a 36px arrow circle (fills `ink` on hover), the title,
 the one-line **result** with a small trend icon (real numbers only), outlined stack tags, then a
 divider and Code (or Frontend / Backend) / Live site / Case study. The whole card links to `/work/<slug>`.
 
 **Case-study page:** back link, title plus result, screenshot well, then four blocks in order
-(Problem, My role, Approach, Result) as white cards in a gray panel, and a stack sidebar.
+(Problem, My role, Approach, Result) as white cards in a gray panel, and a sidebar with the stack and,
+when the project has one, an Award card.
 
 **Skill tiles:** pill tabs (All / Frontend / Backend / Tools / Languages; on phones one row that scrolls sideways, edge to edge, no visible scrollbar): the active one is `bg-ink
 text-on-ink`, the others `bg-surface`. Below them, a `panel` holding a grid of small square white `card` tiles
 with `rounded-tile` corners (4 per row on phones, 6 from `sm`, 8 from `md`, 10 from `lg`; rows are centered, so a partial last row sits in the middle). Each tile has a centered 24px (20px on mobile) Simple Icons logo in
-brand color, shown grayscale at 60% opacity, with the name below at 12px (11px on mobile). On hover the logo goes to
+brand color, shown as a flat silhouette at 56% opacity at rest (the same as the stack row), with the name below at 12px (11px on mobile). On hover the logo goes to
 full color and the tile lifts 3px with `shadow-card-hover`. Switching tabs fades tiles out and in
 (200ms opacity and scale). Brand colors are allowed here because they come from the logos themselves.
 
@@ -152,7 +154,7 @@ full color and the tile lifts 3px with `shadow-card-hover`. Switching tabs fades
 
 - **UI icons:** Lucide, 1.75px stroke, 16–18px.
 - **Tech logos:** Simple Icons (CC0) paths, monochrome. The LinkedIn glyph is inlined.
-- **Portrait:** a round photo (`/avatar.png`). Until it exists, a monogram circle in `surface`.
+- **Portrait:** a round photo (`/avatar.webp`, 288px, sharp at 2x for its 144px display). Until it exists, a monogram circle in `surface`.
 - **Screenshots:** fill the card's image well (`object-cover object-top`). If a project has
   no screenshot yet, the well shows its stack logos centered in `muted` as a placeholder.
 
@@ -180,7 +182,8 @@ per-technology badges, icons inside headlines, and borders plus shadows on the s
 
 Every link or button is at least 44px tall. Text links inside rows (project card links, the
 phone number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the
-row's visual spacing doesn't change.
+row's visual spacing doesn't change. The hero's icon-only profile links stay 32px visually but get a
+44px-tall hit area from a `::before` overlay, like the theme toggle's buttons.
 
 ## 404 page
 

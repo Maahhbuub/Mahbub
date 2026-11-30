@@ -197,20 +197,20 @@
 				}
 			}
 
-			const fade = width < 768 ? 0.45 : 1;
+			const fade = width < 1024 ? 0.45 : 1;
 			const baseRadius =
 				width < 768
 					? Math.min(width, height) * 0.28
 					: Math.min(Math.min(width, 1200) * 0.165, height * 0.26);
 			let cx =
-				width < 768
+				width < 1024
 					? width * 0.5
 					: width * (0.76 - 0.52 * Math.sin(progress * Math.PI));
 			let cy =
 				height * 0.5 +
 				Math.cos(progress * Math.PI * 2) * (height * 0.07);
 			const box = anchor?.getBoundingClientRect();
-			if (box && box.width > 0 && width >= 768) {
+			if (box && box.width > 0 && width >= 1024) {
 				const pageTop = box.top + window.scrollY;
 				const t = Math.min(
 					1,

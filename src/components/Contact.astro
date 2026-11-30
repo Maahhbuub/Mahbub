@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight, Mail } from "@lucide/astro";
 import Glyph from "./Glyph.astro";
-import { github, linkedin } from "../data/tech";
+import { codeforces, github, leetcode, linkedin, x } from "../data/tech";
 import contact from "../data/contact";
 import social from "../data/social-links";
 import profile from "../data/profile";
@@ -10,8 +10,14 @@ const order = ["GitHub", "LinkedIn", "Twitter", "LeetCode", "Codeforces"];
 const profiles = order
 	.map((n) => social.find((s) => s.platform === n)!)
 	.filter(Boolean);
-const iconFor = (n: string) =>
-	n === "GitHub" ? github : n === "LinkedIn" ? linkedin : undefined;
+const icons: Record<string, typeof github> = {
+	GitHub: github,
+	LinkedIn: linkedin,
+	Twitter: x,
+	LeetCode: leetcode,
+	Codeforces: codeforces,
+};
+const iconFor = (n: string) => icons[n];
 ---
 
 <section

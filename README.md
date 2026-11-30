@@ -45,7 +45,8 @@ the Skills grid and the technology count in About.
 Put these in `public/`. Each one appears automatically once its file exists:
 
 - `Mahbub.pdf`: the résumé behind the navbar's Résumé button. The button hides if the file is missing.
-- `avatar.png`: the portrait in About. Until it exists, an "MR" monogram is shown.
+- `avatar.webp`: the portrait in About (288px WebP; the path is `assets.avatar` in `src/data/profile.ts`).
+  Until it exists, an "MR" monogram is shown.
 - Project screenshots at the `image` path in `src/data/projects.ts` (for example
   `public/projects/wanderlust.svg`). Until one exists, the card shows the project's tech logos.
 
@@ -86,5 +87,5 @@ That enables the canonical URL and `og:url` tags, which are skipped while `site`
 
 ## Credits
 
-- Fonts: [Geist](https://vercel.com/font), self-hosted via Fontsource
+- Font: [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk), self-hosted via Fontsource
 - Icons: [Lucide](https://lucide.dev); tech logos from [Simple Icons](https://simpleicons.org) (CC0)

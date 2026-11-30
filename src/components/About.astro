@@ -121,16 +121,18 @@ const stats = [
 				</div>
 			</div>
 
-			{stats.map((s, i) => (
-				<div
-					class="card card-glass p-6 md:p-8 lg:col-span-4"
-					data-reveal
-					style={`--reveal-delay: ${i * 60}ms`}
-				>
-					<p class="text-h2 font-heading text-ink">{s.value}</p>
-					<p class="mt-1 text-sm text-muted">{s.label}</p>
-				</div>
-			))}
+			<div class="grid grid-cols-3 gap-3 md:gap-4 lg:col-span-12">
+				{stats.map((s, i) => (
+					<div
+						class="card card-glass px-4 py-5 sm:p-6 md:p-8"
+						data-reveal
+						style={`--reveal-delay: ${i * 60}ms`}
+					>
+						<p class="text-h2 font-heading text-ink">{s.value}</p>
+						<p class="mt-1 text-xs text-muted sm:text-sm">{s.label}</p>
+					</div>
+				))}
+			</div>
 		</div>
 	</div>
 </section>

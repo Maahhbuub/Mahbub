@@ -2,7 +2,7 @@ import {
 	siReact, siNodedotjs, siTypescript, siJavascript, siPostgresql, siRedis, siMongodb,
 	siPrisma, siExpress, siTailwindcss, siDocker, siPython, siCplusplus, siMysql, siGit,
 	siFirebase, siSupabase, siPhp, siEjs, siCloudinary, siBootstrap, siPostman, siC,
-	siOpenjdk, siHtml5, siCss, siMongoose, siGithub, siLeetcode, siCodeforces,
+	siOpenjdk, siHtml5, siCss, siMongoose, siGithub, siLeetcode, siCodeforces, siX,
 } from 'simple-icons';
 
 export interface Glyph {
@@ -19,6 +19,7 @@ export const linkedin: Glyph = {
 export const github: Glyph = siGithub;
 export const leetcode: Glyph = siLeetcode;
 export const codeforces: Glyph = siCodeforces;
+export const x: Glyph = siX;
 
 const byName: Record<string, Glyph> = {
 	React: siReact,

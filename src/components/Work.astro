@@ -112,8 +112,9 @@ import { projects } from "../data/projects";
 										<Glyph icon={ghGlyph} size={14} />{" "}
 										{g.short}
 										<span class="sr-only">
-											{" "}
-											code on GitHub (opens in a new tab)
+											{g.short === "Code"
+												? " on GitHub (opens in a new tab)"
+												: " code on GitHub (opens in a new tab)"}
 										</span>
 									</a>
 								))}
