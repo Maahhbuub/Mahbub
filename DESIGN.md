@@ -131,7 +131,8 @@ right (↗).
 `canvas` with a `line-strong` ring otherwise) and a white card beside each dot.
 
 **Project card:** white card that lifts 4px with `shadow-card-hover` on hover. Top: a `surface`
-well holding either the project image (16:9 SVG at `public/projects/<slug>.svg`, fills the well,
+well holding either the project image (16:9, 1600x900 WebP at `public/projects/<slug>.webp`, exported from the
+`<slug>.svg` original; decoded in the background after page load so it appears with its card; fills the well,
 `object-cover`, zooms 2% on hover) or, until one exists (16:10), the stack logos as
 slightly rotated white tiles over a subtle `line-strong` dot grid. Logos are grayscale at 75% and turn
 full color and straighten on hover (full color on case-study banners). Awards sit as a black pill in the

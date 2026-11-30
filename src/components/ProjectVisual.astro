@@ -36,6 +36,7 @@ const stack = p.techStack
 			height="900"
 			loading={eager ? "eager" : "lazy"}
 			decoding="async"
+			data-predecode
 			class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
 		/>
 	) : (
@@ -84,6 +85,17 @@ const stack = p.techStack
 		</span>
 	)}
 </div>
+
+<script>
+	const predecode = () => {
+		document.querySelectorAll<HTMLImageElement>("img[data-predecode]").forEach((img) => {
+			img.loading = "eager";
+			img.decode().catch(() => {});
+		});
+	};
+	if ("requestIdleCallback" in window) requestIdleCallback(predecode, { timeout: 2000 });
+	else setTimeout(predecode, 300);
+</script>
 
 <style>
 	.pv-dots {

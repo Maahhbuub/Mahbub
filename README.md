@@ -47,8 +47,10 @@ Put these in `public/`. Each one appears automatically once its file exists:
 - `Mahbub.pdf`: the résumé behind the navbar's Résumé button. The button hides if the file is missing.
 - `avatar.webp`: the portrait in About (288px WebP; the path is `assets.avatar` in `src/data/profile.ts`).
   Until it exists, an "MR" monogram is shown.
-- Project screenshots at the `image` path in `src/data/projects.ts` (for example
-  `public/projects/wanderlust.svg`). Until one exists, the card shows the project's tech logos.
+- Project images at the `image` path in `src/data/projects.ts` (for example
+  `public/projects/wanderlust.webp`, 1600x900). Until one exists, the card shows the project's tech logos.
+  The `.svg` files next to them are the editable originals; the site uses a WebP exported from each one,
+  because phones are slow to draw the SVGs' blurred shadows. Re-export the WebP after editing an SVG.
 
 ## Project structure
 
