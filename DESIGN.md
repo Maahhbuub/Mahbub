@@ -100,7 +100,7 @@ No borders on cards inside panels (the shadow separates them). The navbar and fo
 - *Focus:* 2px `ink` outline, 2px offset. *Disabled:* 40% opacity.
 
 **Navbar:** a floating pill, `fixed` 16px from the top, centered, max 1176px wide (the content width
-minus 24px) with 12px side margins on phones and 20px from `md`, 56px tall, `rounded-full`, padding 24px left and 8px right. Three-part grid: name (15px
+minus 24px) with 12px side margins on phones and 20px from `md`, 56px tall, `rounded-full`, padding 24px left and 8px right. Three-part grid: name (17px
 semibold `ink`) on the left; Work / About / Experience / Contact centered (15px 500 `ink`, 32px apart,
 `muted` on hover; the section in view gets a `surface` pill behind it); a black "Résumé" pill on the
 right (15px 500, 10px 18px padding, `ink-hover` on hover). Fully transparent at the top of the page.
