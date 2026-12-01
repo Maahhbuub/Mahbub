@@ -118,7 +118,8 @@
   }
   section[id] {
     scroll-margin-top: 6.5rem;
-  }  @media (prefers-reduced-motion: no-preference) {
+  }
+  @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
