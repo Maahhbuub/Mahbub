@@ -3,8 +3,7 @@
 // drag the cat, hover or click it to make it scratch once, double-click it to sleep or wake, and it walks around [data-oneko-dodge] elements.
 // Adapted for this site:
 // - it walks to where you tap on touch screens, and can be dragged with a finger;
-// - it keeps its position from page to page (sessionStorage) and its sleep state across visits (localStorage);
-// - it starts in the bottom-left corner, clear of the navbar.
+// - it keeps its position from page to page (sessionStorage) and its sleep state across visits (localStorage).
 
 (function oneko() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -12,7 +11,9 @@
 
   const POSITION_KEY = 'oneko:position';
   const SLEEP_KEY = 'oneko:forceSleep';
-  const DODGE_PADDING = 20;
+  // Half the cat's width: enough that it never overlaps an obstacle, small enough to leave
+  // a way past the hero name on narrow phones
+  const DODGE_PADDING = 16;
   const DRAG_THRESHOLD = 5;
   const DOUBLE_CLICK_MS = 400;
   const nekoSpeed = 10;
@@ -20,7 +21,7 @@
   const nekoEl = document.createElement('div');
 
   let nekoPosX = 32;
-  let nekoPosY = window.innerHeight - 32;
+  let nekoPosY = 32;
   let mousePosX = 0;
   let mousePosY = 0;
 
@@ -169,23 +170,32 @@
       const r = rects[i];
       if (!pointInRect(nekoPosX + stepX, nekoPosY + stepY, r)) continue;
 
-      if (nekoPosY <= r.top || nekoPosY >= r.bottom) {
-        const canLeft = r.left > 16;
-        const canRight = r.right < window.innerWidth - 16;
-        const viaLeft =
-          Math.abs(nekoPosX - r.left) + Math.abs(targetX - r.left) <=
-          Math.abs(nekoPosX - r.right) + Math.abs(targetX - r.right);
-        const goLeft = canLeft && (viaLeft || !canRight);
-        return { x: goLeft ? -nekoSpeed : nekoSpeed, y: 0 };
+      // Beside it (including at a corner, once past an end): walk up or down that side
+      if (nekoPosX <= r.left || nekoPosX >= r.right) {
+        const canTop = r.top >= 16;
+        const canBottom = r.bottom <= window.innerHeight - 16;
+        if (!canTop && !canBottom) return { x: 0, y: 0 };
+        // Head the way the target is; only compare distances when it's level with the obstacle
+        const viaTop =
+          targetY < r.top ||
+          (targetY <= r.bottom &&
+            Math.abs(nekoPosY - r.top) + Math.abs(targetY - r.top) <=
+              Math.abs(nekoPosY - r.bottom) + Math.abs(targetY - r.bottom));
+        const goTop = canTop && (viaTop || !canBottom);
+        return { x: 0, y: goTop ? -nekoSpeed : nekoSpeed };
       }
 
-      const canTop = r.top > 16;
-      const canBottom = r.bottom < window.innerHeight - 16;
-      const viaTop =
-        Math.abs(nekoPosY - r.top) + Math.abs(targetY - r.top) <=
-        Math.abs(nekoPosY - r.bottom) + Math.abs(targetY - r.bottom);
-      const goTop = canTop && (viaTop || !canBottom);
-      return { x: 0, y: goTop ? -nekoSpeed : nekoSpeed };
+      // Above or below it: walk along to whichever end has room to pass and is shorter
+      const canLeft = r.left >= 16;
+      const canRight = r.right <= window.innerWidth - 16;
+      if (!canLeft && !canRight) return { x: 0, y: 0 };
+      const viaLeft =
+        targetX < r.left ||
+        (targetX <= r.right &&
+          Math.abs(nekoPosX - r.left) + Math.abs(targetX - r.left) <=
+            Math.abs(nekoPosX - r.right) + Math.abs(targetX - r.right));
+      const goLeft = canLeft && (viaLeft || !canRight);
+      return { x: goLeft ? -nekoSpeed : nekoSpeed, y: 0 };
     }
     return { x: stepX, y: stepY };
   }

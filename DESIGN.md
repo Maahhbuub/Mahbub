@@ -281,12 +281,12 @@ or pointer effect.
 `src/data/pet.ts`): the oneko pixel cat, 32px from a 256×128 sprite sheet (`oneko.gif`), drawn
 `pixelated`, `fixed` above everything (`z-index: 99999`) and `aria-hidden`. Its behavior follows the
 oneko on the reference site (ramx.in), with tap support added.
-- **Movement:** on a first visit it starts in the bottom-left corner. It chases the mouse pointer on
+- **Movement:** on a first visit it starts in the top-left corner (32, 32), as in the reference. It chases the mouse pointer on
   desktop and walks to where you tap on touch screens (a scroll doesn't count as a tap). It updates
   at 10 frames a second, stays inside the window, and can walk anywhere, including over the
   navbar, except your name in the hero. Elements marked `data-oneko-dodge` (only an inline-block
-  span around the name in the hero `h1`; "Hey, I'm" is free to walk over) are obstacles with 20px of padding: when its path would cross one,
-  the cat walks around it along the edge (over or under, or round an end, whichever way is shorter), never stops on them, can't be dropped on them, and walks out if the page
+  span around the name in the hero `h1`; "Hey, I'm" is free to walk over) are obstacles with 16px of padding (half the cat): when its path would cross one,
+  the cat walks around it along the edge (over or under, or round an end, whichever way is shorter and has room; if neither has room it waits at the edge), never stops on them, can't be dropped on them, and walks out if the page
   scrolls one under it while it's awake.
 - **Idle:** near its target it sits, and now and then it falls asleep, scratches itself or scratches
   the edge of the screen.
