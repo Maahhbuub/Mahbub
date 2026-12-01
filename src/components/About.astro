@@ -4,7 +4,6 @@ import { join } from "node:path";
 import profile from "../data/profile";
 import { skills } from "../data/tech";
 import education from "../data/education";
-import experience from "../data/experience";
 import cp from "../data/competitive-programming";
 
 const hasPhoto = existsSync(
@@ -14,7 +13,6 @@ const initials = profile.displayName
 	.split(" ")
 	.map((w) => w[0])
 	.join("");
-const current = experience.find((e) => e.current && e.company);
 const degree = education[0];
 
 const techCount = new Set([
@@ -91,15 +89,7 @@ const stats = [
 					<p>
 						I’m {profile.fullName}, but most people call me{" "}
 						{profile.nickname}. I studied computer science at{" "}
-						{degree.institution}
-						{current && (
-							<>
-								, and today I’m a {current.role.toLowerCase()}{" "}
-								of {current.company}, an AI-driven technology
-								company
-							</>
-						)}
-						.
+						{degree.institution}.
 					</p>
 					<p>
 						I like owning the whole system: the React interface, the
