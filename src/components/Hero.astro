@@ -47,7 +47,9 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 			data-reveal
 			style="--reveal-delay: 60ms"
 		>
-			Hey, I’m <br /> {profile.displayName}.
+			Hey, I’m <br /><span class="inline-block" data-oneko-dodge
+				>{profile.displayName}</span
+			>.
 		</h1>
 
 		<p

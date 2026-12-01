@@ -161,6 +161,35 @@
     return { x: closestX, y: r.bottom };
   }
 
+  // If the next step would enter an obstacle, walk along its edge instead: over the top or under the
+  // bottom when the cat is beside it, round the left or right end when it's above or below it,
+  // whichever way is shorter to the target and still inside the window.
+  function walkAround(rects, stepX, stepY, targetX, targetY) {
+    for (let i = 0; i < rects.length; i++) {
+      const r = rects[i];
+      if (!pointInRect(nekoPosX + stepX, nekoPosY + stepY, r)) continue;
+
+      if (nekoPosY <= r.top || nekoPosY >= r.bottom) {
+        const canLeft = r.left > 16;
+        const canRight = r.right < window.innerWidth - 16;
+        const viaLeft =
+          Math.abs(nekoPosX - r.left) + Math.abs(targetX - r.left) <=
+          Math.abs(nekoPosX - r.right) + Math.abs(targetX - r.right);
+        const goLeft = canLeft && (viaLeft || !canRight);
+        return { x: goLeft ? -nekoSpeed : nekoSpeed, y: 0 };
+      }
+
+      const canTop = r.top > 16;
+      const canBottom = r.bottom < window.innerHeight - 16;
+      const viaTop =
+        Math.abs(nekoPosY - r.top) + Math.abs(targetY - r.top) <=
+        Math.abs(nekoPosY - r.bottom) + Math.abs(targetY - r.bottom);
+      const goTop = canTop && (viaTop || !canBottom);
+      return { x: 0, y: goTop ? -nekoSpeed : nekoSpeed };
+    }
+    return { x: stepX, y: stepY };
+  }
+
   function pushOutOfObstacles(rects) {
     for (let i = 0; i < rects.length; i++) {
       if (pointInRect(nekoPosX, nekoPosY, rects[i])) {
@@ -338,13 +367,20 @@
         placeNeko();
       };
 
+      // Ends the drag. Also runs if the release never arrives (capture lost, window blurred),
+      // so the cat can't get stuck thinking it's still held.
+      let ended = false;
       const onUp = (e) => {
+        if (ended) return;
+        ended = true;
         clearTimeout(grabTimeout);
         grabbing = false;
         grabStop = true;
         nekoEl.removeEventListener('pointermove', onMove);
         nekoEl.removeEventListener('pointerup', onUp);
         nekoEl.removeEventListener('pointercancel', onUp);
+        nekoEl.removeEventListener('lostpointercapture', onUp);
+        window.removeEventListener('blur', onUp);
 
         if (!moved && e.type === 'pointerup') {
           onNekoClick();
@@ -362,6 +398,8 @@
       nekoEl.addEventListener('pointermove', onMove);
       nekoEl.addEventListener('pointerup', onUp);
       nekoEl.addEventListener('pointercancel', onUp);
+      nekoEl.addEventListener('lostpointercapture', onUp);
+      window.addEventListener('blur', onUp);
     });
 
     // Keep the position for the next page, and resync if the browser restores this page from its cache
@@ -501,12 +539,26 @@
         break;
       }
     }
+
+    // If an obstacle ended up under the cat (the page scrolled it there), walk out to its nearest edge
+    let escaping = false;
+    for (let i = 0; i < dodgeRects.length; i++) {
+      const r = dodgeRects[i];
+      if (nekoPosX > r.left && nekoPosX < r.right && nekoPosY > r.top && nekoPosY < r.bottom) {
+        const p = nearestPointOnRectBoundary(nekoPosX, nekoPosY, r);
+        targetX = p.x;
+        targetY = p.y;
+        escaping = true;
+        break;
+      }
+    }
+
     const effDiffX = nekoPosX - targetX;
     const effDiffY = nekoPosY - targetY;
     const effDistance = Math.sqrt(effDiffX * effDiffX + effDiffY * effDiffY);
     const useDist = effDistance > 1e-6 ? effDistance : 1;
 
-    if ((effDistance < nekoSpeed || effDistance < 48) && !forceSleep) {
+    if ((effDistance < nekoSpeed || effDistance < 48) && !forceSleep && !escaping) {
       idle();
       return;
     }
@@ -522,14 +574,22 @@
       return;
     }
 
-    let direction = effDiffY / useDist > 0.5 ? 'N' : '';
-    direction += effDiffY / useDist < -0.5 ? 'S' : '';
-    direction += effDiffX / useDist > 0.5 ? 'W' : '';
-    direction += effDiffX / useDist < -0.5 ? 'E' : '';
+    let stepX = -(effDiffX / useDist) * nekoSpeed;
+    let stepY = -(effDiffY / useDist) * nekoSpeed;
+    if (!escaping) {
+      const detour = walkAround(dodgeRects, stepX, stepY, targetX, targetY);
+      stepX = detour.x;
+      stepY = detour.y;
+    }
+
+    let direction = stepY < -nekoSpeed / 2 ? 'N' : '';
+    direction += stepY > nekoSpeed / 2 ? 'S' : '';
+    direction += stepX < -nekoSpeed / 2 ? 'W' : '';
+    direction += stepX > nekoSpeed / 2 ? 'E' : '';
     setSprite(direction || 'idle', frameCount);
 
-    nekoPosX -= (effDiffX / useDist) * nekoSpeed;
-    nekoPosY -= (effDiffY / useDist) * nekoSpeed;
+    nekoPosX += stepX;
+    nekoPosY += stepY;
 
     pushOutOfObstacles(dodgeRects);
     clampPosition();

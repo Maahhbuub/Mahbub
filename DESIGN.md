@@ -283,8 +283,11 @@ or pointer effect.
 oneko on the reference site (ramx.in), with tap support added.
 - **Movement:** on a first visit it starts in the bottom-left corner. It chases the mouse pointer on
   desktop and walks to where you tap on touch screens (a scroll doesn't count as a tap). It updates
-  at 10 frames a second, stays inside the window, and walks around elements marked
-  `data-oneko-dodge` (the navbar and its mobile menu), so it never covers the nav links.
+  at 10 frames a second, stays inside the window, and can walk anywhere, including over the
+  navbar, except your name in the hero. Elements marked `data-oneko-dodge` (only an inline-block
+  span around the name in the hero `h1`; "Hey, I'm" and the period are free to walk over) are obstacles with 20px of padding: when its path would cross one,
+  the cat walks around it along the edge (over or under, or round an end, whichever way is shorter), never stops on them, can't be dropped on them, and walks out if the page
+  scrolls one under it while it's awake.
 - **Idle:** near its target it sits, and now and then it falls asleep, scratches itself or scratches
   the edge of the screen.
 - **Hover or single click:** it scratches itself once (one pass of the three scratch frames, about
