@@ -30,6 +30,7 @@ All text comes from TypeScript data files in `src/data/`, so most updates don't 
 | `social-links.ts` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
 | `experience.ts`, `education.ts`, `achievements.ts` | The Experience timeline and awards |
 | `competitive-programming.ts` | Codeforces numbers in About |
+| `pet.ts` | `enabled` switches the oneko cat on or off on every page |
 
 Projects live in `src/data/projects.ts`: stack, features, architecture, links, screenshot path, and
 each case study's one-line result, problem, role and outcome (`caseStudy`). A project only gets a
@@ -89,3 +90,4 @@ That enables the canonical URL and `og:url` tags, which are skipped while `site`
 
 - Font: [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk), self-hosted via Fontsource
 - Icons: [Lucide](https://lucide.dev); tech logos from [Simple Icons](https://simpleicons.org) (CC0)
+- Cat: [oneko.js](https://github.com/adryd325/oneko.js) by adryd325 (MIT), in `public/oneko/`, with the drag and double-click-to-sleep behavior of the oneko on [ramx.in](https://www.ramx.in), adapted to follow taps and remember its position between pages

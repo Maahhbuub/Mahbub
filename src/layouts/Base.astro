@@ -4,6 +4,7 @@ import ScrollBackground from "../components/ScrollBackground.astro";
 import profile from "../data/profile";
 import social from "../data/social-links";
 import contact from "../data/contact";
+import pet from "../data/pet";
 
 interface Props {
 	title?: string;
@@ -122,6 +123,13 @@ const personLd = {
 		</a>
 		<ScrollBackground />
 		<slot />
+		{pet.enabled && (
+			<script
+				is:inline
+				src="/oneko/oneko.js"
+				data-cat="/oneko/oneko.gif"
+			></script>
+		)}
 		<script>
 			const items =
 				document.querySelectorAll<HTMLElement>("[data-reveal]");

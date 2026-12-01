@@ -23,6 +23,7 @@ const links = [
 		<nav
 			class="nav-bar grid h-14 grid-cols-[1fr_auto] items-center rounded-full border border-transparent pr-2 pl-4 sm:pl-6 md:grid-cols-[1fr_auto_1fr]"
 			aria-label="Primary"
+			data-oneko-dodge
 		>
 			<a
 				href="/"
@@ -89,6 +90,7 @@ const links = [
 
 		<div
 			id="mobile-menu"
+			data-oneko-dodge
 			class="absolute inset-x-0 top-full mt-2 hidden rounded-card border border-line bg-canvas p-2 shadow-nav md:hidden"
 		>
 			{links.map((l) => (

@@ -277,6 +277,27 @@ at about 4–22% opacity. It has three parts:
 Under `prefers-reduced-motion` it draws static frames, redrawn on scroll, with no idle spin, streaks
 or pointer effect.
 
+**Pet cat** (`public/oneko/oneko.js`, loaded from `Base.astro` on every page when `enabled` in
+`src/data/pet.ts`): the oneko pixel cat, 32px from a 256×128 sprite sheet (`oneko.gif`), drawn
+`pixelated`, `fixed` above everything (`z-index: 99999`) and `aria-hidden`. Its behavior follows the
+oneko on the reference site (ramx.in), with tap support added.
+- **Movement:** on a first visit it starts in the bottom-left corner. It chases the mouse pointer on
+  desktop and walks to where you tap on touch screens (a scroll doesn't count as a tap). It updates
+  at 10 frames a second, stays inside the window, and walks around elements marked
+  `data-oneko-dodge` (the navbar and its mobile menu), so it never covers the nav links.
+- **Idle:** near its target it sits, and now and then it falls asleep, scratches itself or scratches
+  the edge of the screen.
+- **Hover or single click:** it scratches itself once (one pass of the three scratch frames, about
+  0.6s) each time the mouse moves onto it, and each time it's clicked or tapped. Then it sits still,
+  even if the mouse stays on it. Not while asleep.
+- **Drag:** press and drag it with a mouse or finger. It shows the alert pose while held and
+  scratches against the drag direction, then stays where it's dropped.
+- **Double-click or double-tap it:** it falls asleep where it is. Do it again to wake it.
+- **Memory:** its position carries over from page to page (`sessionStorage`, `oneko:position`), and
+  its sleep state across visits (`localStorage`, `oneko:forceSleep`).
+- **Look:** the original sprite at full strength in both themes.
+- **Reduced motion:** it isn't shown under `prefers-reduced-motion`.
+
 ## Avoid
 
 Accent colors, decorative gradients, emoji icons, skill progress bars, colored per-technology badges,

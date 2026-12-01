@@ -1,0 +1,540 @@
+// oneko.js: https://github.com/adryd325/oneko.js (MIT)
+// Behaviour follows the oneko used on ramx.in (the sleek-portfolio reference):
+// drag the cat, hover or click it to make it scratch once, double-click it to sleep or wake, and it walks around [data-oneko-dodge] elements.
+// Adapted for this site:
+// - it walks to where you tap on touch screens, and can be dragged with a finger;
+// - it keeps its position from page to page (sessionStorage) and its sleep state across visits (localStorage);
+// - it starts in the bottom-left corner, clear of the navbar.
+
+(function oneko() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.getElementById('oneko')) return;
+
+  const POSITION_KEY = 'oneko:position';
+  const SLEEP_KEY = 'oneko:forceSleep';
+  const DODGE_PADDING = 20;
+  const DRAG_THRESHOLD = 5;
+  const DOUBLE_CLICK_MS = 400;
+  const nekoSpeed = 10;
+
+  const nekoEl = document.createElement('div');
+
+  let nekoPosX = 32;
+  let nekoPosY = window.innerHeight - 32;
+  let mousePosX = 0;
+  let mousePosY = 0;
+
+  let frameCount = 0;
+  let idleTime = 0;
+  let idleAnimation = null;
+  let idleAnimationFrame = 0;
+
+  let forceSleep = false;
+  let grabbing = false;
+  let grabStop = true;
+  let nudge = false;
+
+  const spriteSets = {
+    idle: [[-3, -3]],
+    alert: [[-7, -3]],
+    scratchSelf: [
+      [-5, 0],
+      [-6, 0],
+      [-7, 0],
+    ],
+    scratchWallN: [
+      [0, 0],
+      [0, -1],
+    ],
+    scratchWallS: [
+      [-7, -1],
+      [-6, -2],
+    ],
+    scratchWallE: [
+      [-2, -2],
+      [-2, -3],
+    ],
+    scratchWallW: [
+      [-4, 0],
+      [-4, -1],
+    ],
+    tired: [[-3, -2]],
+    sleeping: [
+      [-2, 0],
+      [-2, -1],
+    ],
+    N: [
+      [-1, -2],
+      [-1, -3],
+    ],
+    NE: [
+      [0, -2],
+      [0, -3],
+    ],
+    E: [
+      [-3, 0],
+      [-3, -1],
+    ],
+    SE: [
+      [-5, -1],
+      [-5, -2],
+    ],
+    S: [
+      [-6, -3],
+      [-7, -2],
+    ],
+    SW: [
+      [-5, -3],
+      [-6, -1],
+    ],
+    W: [
+      [-4, -2],
+      [-4, -3],
+    ],
+    NW: [
+      [-1, 0],
+      [-1, -1],
+    ],
+  };
+
+  // ---- storage ----
+
+  function readStorage(storage, key) {
+    try {
+      return JSON.parse(storage.getItem(key));
+    } catch {
+      return null;
+    }
+  }
+
+  function writeStorage(storage, key, value) {
+    try {
+      storage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }
+
+  function savePosition() {
+    writeStorage(sessionStorage, POSITION_KEY, { x: nekoPosX, y: nekoPosY });
+  }
+
+  function restoreState() {
+    const saved = readStorage(sessionStorage, POSITION_KEY);
+    if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
+      nekoPosX = saved.x;
+      nekoPosY = saved.y;
+    }
+    clampPosition();
+    forceSleep = readStorage(localStorage, SLEEP_KEY) === true;
+    mousePosX = nekoPosX;
+    mousePosY = nekoPosY;
+    placeNeko();
+  }
+
+  // ---- obstacles: elements with [data-oneko-dodge]; the cat goes around them, never on top ----
+
+  function getDodgeRects() {
+    const rects = [];
+    document.querySelectorAll('[data-oneko-dodge]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      rects.push({
+        left: r.left - DODGE_PADDING,
+        top: r.top - DODGE_PADDING,
+        right: r.right + DODGE_PADDING,
+        bottom: r.bottom + DODGE_PADDING,
+      });
+    });
+    return rects;
+  }
+
+  function pointInRect(px, py, r) {
+    return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
+  }
+
+  function nearestPointOnRectBoundary(px, py, r) {
+    const closestX = Math.max(r.left, Math.min(r.right, px));
+    const closestY = Math.max(r.top, Math.min(r.bottom, py));
+    const dMin = Math.min(px - r.left, r.right - px, py - r.top, r.bottom - py);
+    if (dMin === px - r.left) return { x: r.left, y: closestY };
+    if (dMin === r.right - px) return { x: r.right, y: closestY };
+    if (dMin === py - r.top) return { x: closestX, y: r.top };
+    return { x: closestX, y: r.bottom };
+  }
+
+  function pushOutOfObstacles(rects) {
+    for (let i = 0; i < rects.length; i++) {
+      if (pointInRect(nekoPosX, nekoPosY, rects[i])) {
+        const p = nearestPointOnRectBoundary(nekoPosX, nekoPosY, rects[i]);
+        nekoPosX = p.x;
+        nekoPosY = p.y;
+      }
+    }
+  }
+
+  // ---- helpers ----
+
+  function clampPosition() {
+    nekoPosX = Math.min(Math.max(16, nekoPosX), window.innerWidth - 16);
+    nekoPosY = Math.min(Math.max(16, nekoPosY), window.innerHeight - 16);
+  }
+
+  function placeNeko() {
+    nekoEl.style.left = `${nekoPosX - 16}px`;
+    nekoEl.style.top = `${nekoPosY - 16}px`;
+  }
+
+  function setSprite(name, frame) {
+    const sprite = spriteSets[name][frame % spriteSets[name].length];
+    nekoEl.style.backgroundPosition = `${sprite[0] * 32}px ${sprite[1] * 32}px`;
+  }
+
+  function resetIdleAnimation() {
+    idleAnimation = null;
+    idleAnimationFrame = 0;
+  }
+
+  function setSleep(asleep) {
+    forceSleep = asleep;
+    nudge = false;
+    writeStorage(localStorage, SLEEP_KEY, forceSleep);
+    resetIdleAnimation();
+    if (forceSleep) {
+      mousePosX = nekoPosX;
+      mousePosY = nekoPosY;
+    }
+  }
+
+  // A single scratch: the three scratch frames once, each held for two ticks (about 0.6s).
+  // Not while asleep or held.
+  function scratchOnce() {
+    if (forceSleep || grabbing) return;
+    idleAnimation = 'scratchOnce';
+    idleAnimationFrame = 0;
+  }
+
+  // Single click (or tap) the cat: it scratches once.
+  // Double-click (or double-tap): it falls asleep where it is; do it again to wake it up.
+  let lastClick = 0;
+  function onNekoClick() {
+    const now = performance.now();
+    if (now - lastClick < DOUBLE_CLICK_MS) {
+      setSleep(!forceSleep);
+      lastClick = 0;
+      return;
+    }
+    lastClick = now;
+    scratchOnce();
+  }
+
+  // ---- setup ----
+
+  function create() {
+    nekoEl.id = 'oneko';
+    nekoEl.setAttribute('aria-hidden', 'true');
+    nekoEl.style.width = '32px';
+    nekoEl.style.height = '32px';
+    nekoEl.style.position = 'fixed';
+    nekoEl.style.imageRendering = 'pixelated';
+    nekoEl.style.zIndex = '99999';
+    nekoEl.style.touchAction = 'none';
+    nekoEl.style.userSelect = 'none';
+    nekoEl.style.webkitUserSelect = 'none';
+    nekoEl.style.webkitTouchCallout = 'none';
+
+    let nekoFile = '/oneko/oneko.gif';
+    const curScript = document.currentScript;
+    if (curScript && curScript.dataset.cat) {
+      nekoFile = curScript.dataset.cat;
+    }
+    nekoEl.style.backgroundImage = `url(${nekoFile})`;
+
+    restoreState();
+    setSprite(forceSleep ? 'sleeping' : 'idle', 0);
+    document.body.appendChild(nekoEl);
+
+    window.addEventListener('mousemove', (e) => {
+      if (forceSleep) return;
+      mousePosX = e.clientX;
+      mousePosY = e.clientY;
+    });
+
+    // Touch and pen: walk to where you tap. A pointerup only arrives for taps;
+    // when a touch turns into a scroll, the browser sends pointercancel instead.
+    document.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse' || forceSleep || grabbing) return;
+      if (e.target === nekoEl) return;
+      mousePosX = e.clientX;
+      mousePosY = e.clientY;
+    });
+
+    window.addEventListener('resize', () => {
+      clampPosition();
+      placeNeko();
+      if (forceSleep) {
+        mousePosX = nekoPosX;
+        mousePosY = nekoPosY;
+      }
+    });
+
+    // Mouse moves onto the cat: it scratches itself once
+    nekoEl.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') scratchOnce();
+    });
+
+    // Drag the cat (mouse, finger or pen). A press without movement is a click.
+    nekoEl.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      nekoEl.setPointerCapture(e.pointerId);
+
+      grabbing = true;
+      let moved = false;
+      let startX = e.clientX;
+      let startY = e.clientY;
+      let startNekoX = nekoPosX;
+      let startNekoY = nekoPosY;
+      const downX = e.clientX;
+      const downY = e.clientY;
+      let grabTimeout;
+
+      const onMove = (e) => {
+        if (
+          Math.abs(e.clientX - downX) > DRAG_THRESHOLD ||
+          Math.abs(e.clientY - downY) > DRAG_THRESHOLD
+        ) {
+          moved = true;
+        }
+        if (!moved) return;
+
+        const deltaX = e.clientX - startX;
+        const deltaY = e.clientY - startY;
+        const absDeltaX = Math.abs(deltaX);
+        const absDeltaY = Math.abs(deltaY);
+
+        // Scratch in the opposite direction of the drag
+        if (absDeltaX > absDeltaY && absDeltaX > 10) {
+          setSprite(deltaX > 0 ? 'scratchWallW' : 'scratchWallE', frameCount);
+        } else if (absDeltaY > absDeltaX && absDeltaY > 10) {
+          setSprite(deltaY > 0 ? 'scratchWallN' : 'scratchWallS', frameCount);
+        }
+
+        if (grabStop || absDeltaX > 10 || absDeltaY > 10) {
+          grabStop = false;
+          clearTimeout(grabTimeout);
+          grabTimeout = setTimeout(() => {
+            grabStop = true;
+            nudge = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            startNekoX = nekoPosX;
+            startNekoY = nekoPosY;
+          }, 150);
+        }
+
+        nekoPosX = startNekoX + e.clientX - startX;
+        nekoPosY = startNekoY + e.clientY - startY;
+        pushOutOfObstacles(getDodgeRects());
+        clampPosition();
+        placeNeko();
+      };
+
+      const onUp = (e) => {
+        clearTimeout(grabTimeout);
+        grabbing = false;
+        grabStop = true;
+        nekoEl.removeEventListener('pointermove', onMove);
+        nekoEl.removeEventListener('pointerup', onUp);
+        nekoEl.removeEventListener('pointercancel', onUp);
+
+        if (!moved && e.type === 'pointerup') {
+          onNekoClick();
+          return;
+        }
+
+        // Dropped: stay here (and keep sleeping here, if asleep)
+        nudge = true;
+        resetIdleAnimation();
+        mousePosX = nekoPosX;
+        mousePosY = nekoPosY;
+        savePosition();
+      };
+
+      nekoEl.addEventListener('pointermove', onMove);
+      nekoEl.addEventListener('pointerup', onUp);
+      nekoEl.addEventListener('pointercancel', onUp);
+    });
+
+    // Keep the position for the next page, and resync if the browser restores this page from its cache
+    window.addEventListener('pagehide', savePosition);
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        restoreState();
+        resetIdleAnimation();
+      }
+    });
+
+    window.requestAnimationFrame(onAnimationFrame);
+  }
+
+  // ---- animation ----
+
+  let lastFrameTimestamp;
+
+  function onAnimationFrame(timestamp) {
+    // Stops execution if the neko element is removed from DOM
+    if (!nekoEl.isConnected) {
+      return;
+    }
+    if (!lastFrameTimestamp) {
+      lastFrameTimestamp = timestamp;
+    }
+    if (timestamp - lastFrameTimestamp > 100) {
+      lastFrameTimestamp = timestamp;
+      frame();
+    }
+    window.requestAnimationFrame(onAnimationFrame);
+  }
+
+  function idle() {
+    idleTime += 1;
+
+    // every ~ 20 seconds
+    if (
+      idleTime > 10 &&
+      Math.floor(Math.random() * 200) == 0 &&
+      idleAnimation == null
+    ) {
+      const availableIdleAnimations = ['sleeping', 'scratchSelf'];
+      if (nekoPosX < 32) {
+        availableIdleAnimations.push('scratchWallW');
+      }
+      if (nekoPosY < 32) {
+        availableIdleAnimations.push('scratchWallN');
+      }
+      if (nekoPosX > window.innerWidth - 32) {
+        availableIdleAnimations.push('scratchWallE');
+      }
+      if (nekoPosY > window.innerHeight - 32) {
+        availableIdleAnimations.push('scratchWallS');
+      }
+      idleAnimation =
+        availableIdleAnimations[
+          Math.floor(Math.random() * availableIdleAnimations.length)
+        ];
+    }
+
+    if (forceSleep) {
+      idleAnimation = 'sleeping';
+    }
+
+    switch (idleAnimation) {
+      case 'sleeping':
+        if (idleAnimationFrame < 8 && nudge && forceSleep) {
+          setSprite('idle', 0);
+          break;
+        } else if (nudge) {
+          nudge = false;
+          resetIdleAnimation();
+        }
+        if (idleAnimationFrame < 8) {
+          setSprite('tired', 0);
+          break;
+        }
+        setSprite('sleeping', Math.floor(idleAnimationFrame / 4));
+        if (idleAnimationFrame > 192 && !forceSleep) {
+          resetIdleAnimation();
+        }
+        break;
+      case 'scratchOnce':
+        setSprite('scratchSelf', Math.floor(idleAnimationFrame / 2));
+        if (idleAnimationFrame >= 5) {
+          resetIdleAnimation();
+        }
+        break;
+      case 'scratchWallN':
+      case 'scratchWallS':
+      case 'scratchWallE':
+      case 'scratchWallW':
+      case 'scratchSelf':
+        setSprite(idleAnimation, idleAnimationFrame);
+        if (idleAnimationFrame > 9) {
+          resetIdleAnimation();
+        }
+        break;
+      default:
+        setSprite('idle', 0);
+        return;
+    }
+    idleAnimationFrame += 1;
+  }
+
+  function frame() {
+    frameCount += 1;
+
+    if (grabbing) {
+      grabStop && setSprite('alert', 0);
+      return;
+    }
+
+
+    const diffX = nekoPosX - mousePosX;
+    const diffY = nekoPosY - mousePosY;
+
+    // Asleep: settle exactly on the sleeping spot
+    if (forceSleep && Math.abs(diffY) < nekoSpeed && Math.abs(diffX) < nekoSpeed) {
+      nekoPosX = mousePosX;
+      nekoPosY = mousePosY;
+      placeNeko();
+      idle();
+      return;
+    }
+
+    // Dodge obstacles: if the target is inside one, aim for the nearest point on its edge
+    const dodgeRects = getDodgeRects();
+    let targetX = mousePosX;
+    let targetY = mousePosY;
+    for (let i = 0; i < dodgeRects.length; i++) {
+      if (pointInRect(targetX, targetY, dodgeRects[i])) {
+        const p = nearestPointOnRectBoundary(targetX, targetY, dodgeRects[i]);
+        targetX = p.x;
+        targetY = p.y;
+        break;
+      }
+    }
+    const effDiffX = nekoPosX - targetX;
+    const effDiffY = nekoPosY - targetY;
+    const effDistance = Math.sqrt(effDiffX * effDiffX + effDiffY * effDiffY);
+    const useDist = effDistance > 1e-6 ? effDistance : 1;
+
+    if ((effDistance < nekoSpeed || effDistance < 48) && !forceSleep) {
+      idle();
+      return;
+    }
+
+    idleAnimation = null;
+    idleAnimationFrame = 0;
+
+    if (idleTime > 1) {
+      setSprite('alert', 0);
+      // count down after being alerted before moving
+      idleTime = Math.min(idleTime, 7);
+      idleTime -= 1;
+      return;
+    }
+
+    let direction = effDiffY / useDist > 0.5 ? 'N' : '';
+    direction += effDiffY / useDist < -0.5 ? 'S' : '';
+    direction += effDiffX / useDist > 0.5 ? 'W' : '';
+    direction += effDiffX / useDist < -0.5 ? 'E' : '';
+    setSprite(direction || 'idle', frameCount);
+
+    nekoPosX -= (effDiffX / useDist) * nekoSpeed;
+    nekoPosY -= (effDiffY / useDist) * nekoSpeed;
+
+    pushOutOfObstacles(dodgeRects);
+    clampPosition();
+    placeNeko();
+  }
+
+  create();
+})();
