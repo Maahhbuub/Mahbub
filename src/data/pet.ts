@@ -4,7 +4,7 @@ export default {
 	// Each id needs a sprite at public/oneko/oneko-<id>.gif. The first one is the default.
 	variants: [
 		{ id: 'classic', name: 'Cat' },
-		{ id: 'tora', name: 'Tabby cat' },
+		{ id: 'tora', name: 'Tora' },
 		{ id: 'dog', name: 'Dog' },
 	],
 };

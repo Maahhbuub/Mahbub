@@ -298,7 +298,7 @@ oneko on the reference site (ramx.in), with tap support added.
 - **Double-click or double-tap it:** it falls asleep where it is. Do it again to wake it.
 - **Choose a pet:** right-click it, or long-press it (half a second, held still) on a touch screen,
   to open the pet picker. The pets are listed in `variants` in `src/data/pet.ts`: Cat (`classic`,
-  the default), Tabby cat (`tora`) and Dog (`dog`). They all share the same sprite layout, so they
+  the default), Tora (`tora`) and Dog (`dog`). They all share the same sprite layout, so they
   move and behave the same.
 - **Memory:** its position carries over from page to page (`sessionStorage`, `oneko:position`), and
   its sleep state and chosen pet across visits (`localStorage`, `oneko:forceSleep`, `oneko:variant`).

@@ -90,4 +90,4 @@ That enables the canonical URL and `og:url` tags, which are skipped while `site`
 
 - Font: [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk), self-hosted via Fontsource
 - Icons: [Lucide](https://lucide.dev); tech logos from [Simple Icons](https://simpleicons.org) (CC0)
-- Cat: [oneko.js](https://github.com/adryd325/oneko.js) by adryd325 (MIT), in `public/oneko/`, with the drag and double-click-to-sleep behavior of the oneko on [ramx.in](https://www.ramx.in), adapted to follow taps and remember its position between pages. Dog and tabby-cat sprites from [spicetify-oneko](https://github.com/kyrie25/spicetify-oneko) by kyrie25 (MIT)
+- Cat: [oneko.js](https://github.com/adryd325/oneko.js) by adryd325 (MIT), in `public/oneko/`, with the drag and double-click-to-sleep behavior of the oneko on [ramx.in](https://www.ramx.in), adapted to follow taps and remember its position between pages. Dog and Tora sprites from [spicetify-oneko](https://github.com/kyrie25/spicetify-oneko) by kyrie25 (MIT)
