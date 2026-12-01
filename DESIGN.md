@@ -296,22 +296,27 @@ oneko on the reference site (ramx.in), with tap support added.
 - **Drag:** press and drag it with a mouse or finger. It shows the alert pose while held and
   scratches against the drag direction, then stays where it's dropped.
 - **Double-click or double-tap it:** it falls asleep where it is. Do it again to wake it.
+- **A pet a day:** the pets in `variants` in `src/data/pet.ts` (Cat `classic`, Tora `tora`, Dog
+  `dog`) take turns in that order, a different one each day, changing at the visitor's local
+  midnight. Everyone sees the same pet on the same date. They all share the same sprite layout, so
+  they move and behave the same.
 - **Choose a pet:** right-click it, or long-press it (half a second, held still) on a touch screen,
-  to open the pet picker. The pets are listed in `variants` in `src/data/pet.ts`: Cat (`classic`,
-  the default), Tora (`tora`) and Dog (`dog`). They all share the same sprite layout, so they
-  move and behave the same.
-- **Memory:** its position carries over from page to page (`sessionStorage`, `oneko:position`), and
-  its sleep state and chosen pet across visits (`localStorage`, `oneko:forceSleep`, `oneko:variant`).
+  to open the pet picker. The pet picked is kept for the rest of that day; the next day the daily
+  pet takes over again.
+- **Memory:** its position carries over from page to page (`sessionStorage`, `oneko:position`), its
+  sleep state across visits (`localStorage`, `oneko:forceSleep`), and a picked pet for that day
+  (`localStorage`, `oneko:variant` as `{ variant, day }`).
 - **Look:** the original sprites at full strength in both themes.
-
-**Pet picker** (`src/components/PetPicker.astro`, a modal `<dialog>`, focused itself on open): a `card`, `rounded-card`,
-`shadow-nav`, at most 384px wide (20px from the screen edges on phones), over a 35% black backdrop.
-A `text-h3` "Choose your pet", a `text-sm muted` hint, and a 40px close icon button. Below, three
-`rounded-tile` `surface` buttons in a row, each with the pet's idle frame at 2× (64px, `pixelated`)
-over its name in `text-sm` 500. Hover: `surface-hover`. The current pet is `card` with a 2px `ink`
-inset ring and `aria-pressed="true"`. Choosing a pet switches it at once and closes the picker;
-Escape, the close button or a click on the backdrop close it too.
 - **Reduced motion:** it isn't shown under `prefers-reduced-motion`.
+
+**Pet picker** (`src/components/PetPicker.astro`, a modal `<dialog>`, focused itself on open): a compact
+`card`, `rounded-card`, `shadow-nav`, at most 288px wide (20px from the screen edges on phones), 16px
+padding, over a 35% black backdrop. A `text-base` 600 "Choose your pet", a `text-xs muted` hint, and a
+40px close icon button. Below, three `rounded-tile` `surface` buttons in a row, 6px apart, each with the
+pet's idle frame at 1.5× (48px, `pixelated`) over its name in `text-xs` 500. Hover: `surface-hover`.
+The current pet is `card` with a 2px `ink` inset ring and `aria-pressed="true"`. Choosing a pet
+switches it at once and closes the picker; Escape, the close button or a click on the backdrop close
+it too.
 
 ## Avoid
 

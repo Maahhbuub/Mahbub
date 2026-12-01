@@ -6,7 +6,8 @@
 // - it keeps its position from page to page (sessionStorage) and its sleep state across visits (localStorage);
 // - right-click it (or long-press it on a touch screen) to pick another pet. The page's picker
 //   (src/components/PetPicker.astro) listens for `oneko:open-picker` and answers with `oneko:set-variant`.
-//   The chosen pet is kept across visits (localStorage). Variant sprites (dog, tora) come from
+//   By default the pet changes every day (the list in order); a pet the visitor picks is kept
+//   for the rest of that day (localStorage). Variant sprites (dog, tora) come from
 //   https://github.com/kyrie25/spicetify-oneko (MIT).
 
 (function oneko() {
@@ -44,8 +45,12 @@
     const list = JSON.parse((curScript && curScript.dataset.variants) || '[]');
     if (Array.isArray(list) && list.length) variants = list;
   } catch {}
-  const defaultVariant = (curScript && curScript.dataset.defaultVariant) || variants[0];
-  let variant = defaultVariant;
+  // Today's pet: the list in order, one per day, changing at the visitor's local midnight
+  const now = new Date();
+  const today = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const dailyVariant = variants[dayNumber % variants.length];
+  let variant = dailyVariant;
 
   let forceSleep = false;
   let grabbing = false;
@@ -288,7 +293,8 @@
     if (!variants.includes(name)) return;
     variant = name;
     nekoEl.style.backgroundImage = `url(${spriteBase}oneko-${variant}.gif)`;
-    if (save) writeStorage(localStorage, VARIANT_KEY, variant);
+    // A visitor's pick lasts for the rest of the day; tomorrow the daily pet takes over again
+    if (save) writeStorage(localStorage, VARIANT_KEY, { variant, day: today });
   }
 
   function openPicker() {
@@ -310,8 +316,10 @@
     nekoEl.style.webkitUserSelect = 'none';
     nekoEl.style.webkitTouchCallout = 'none';
 
-    const savedVariant = readStorage(localStorage, VARIANT_KEY);
-    setVariant(variants.includes(savedVariant) ? savedVariant : defaultVariant, false);
+    const picked = readStorage(localStorage, VARIANT_KEY);
+    const pickedToday =
+      picked && picked.day === today && variants.includes(picked.variant) ? picked.variant : null;
+    setVariant(pickedToday || dailyVariant, false);
 
     window.addEventListener('oneko:set-variant', (e) => {
       if (typeof e.detail === 'string') setVariant(e.detail, true);

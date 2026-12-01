@@ -30,7 +30,7 @@ All text comes from TypeScript data files in `src/data/`, so most updates don't 
 | `social-links.ts` | GitHub, LinkedIn, Twitter, LeetCode and Codeforces links |
 | `experience.ts`, `education.ts`, `achievements.ts` | The Experience timeline and awards |
 | `competitive-programming.ts` | Codeforces numbers in About |
-| `pet.ts` | `enabled` switches the oneko pet on or off on every page; `variants` lists the pets visitors can pick (right-click or long-press the pet) |
+| `pet.ts` | `enabled` switches the oneko pet on or off on every page; `variants` lists the pets, which take turns one per day, and visitors can pick another for the day (right-click or long-press the pet) |
 
 Projects live in `src/data/projects.ts`: stack, features, architecture, links, screenshot path, and
 each case study's one-line result, problem, role and outcome (`caseStudy`). A project only gets a
