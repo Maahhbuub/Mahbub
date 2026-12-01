@@ -309,14 +309,13 @@ oneko on the reference site (ramx.in), with tap support added.
 - **Look:** the original sprites at full strength in both themes.
 - **Reduced motion:** it isn't shown under `prefers-reduced-motion`.
 
-**Pet picker** (`src/components/PetPicker.astro`, a modal `<dialog>`, focused itself on open): a compact
-`card`, `rounded-card`, `shadow-nav`, at most 288px wide (20px from the screen edges on phones), 16px
-padding, over a 35% black backdrop. A `text-base` 600 "Choose your pet", a `text-xs muted` hint, and a
-40px close icon button. Below, three `rounded-tile` `surface` buttons in a row, 6px apart, each with the
-pet's idle frame at 1.5× (48px, `pixelated`) over its name in `text-xs` 500. Hover: `surface-hover`.
-The current pet is `card` with a 2px `ink` inset ring and `aria-pressed="true"`. Choosing a pet
-switches it at once and closes the picker; Escape, the close button or a click on the backdrop close
-it too.
+**Pet picker** (`src/components/PetPicker.astro`, a modal `<dialog>`, focused itself on open): a `card`, `rounded-card`,
+`shadow-nav`, at most 384px wide (20px from the screen edges on phones), over a 35% black backdrop.
+A `text-h3` "Choose your pet", a `text-sm muted` hint, and a 40px close icon button. Below, three
+`rounded-tile` `surface` buttons in a row, each with the pet's idle frame at 2× (64px, `pixelated`)
+over its name in `text-sm` 500. Hover: `surface-hover`. The current pet is `card` with a 2px `ink`
+inset ring and `aria-pressed="true"`. Choosing a pet switches it at once and closes the picker;
+Escape, the close button or a click on the backdrop close it too.
 
 ## Avoid
 
