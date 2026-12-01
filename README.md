@@ -5,8 +5,8 @@ one-page home (hero, selected work, about, experience, skills, contact) and a ca
 each project.
 
 Built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com). It's a
-fully static site: no framework runtime, and a few small scripts for the navbar, skill filter,
-scroll reveal and background animation.
+fully static site: no framework runtime, and a few small scripts for the navbar, theme toggle,
+hero typewriter, skill filter, scroll reveal and background animation.
 
 ## Running it
 
@@ -44,7 +44,7 @@ the Skills grid and the technology count in About.
 
 Put these in `public/`. Each one appears automatically once its file exists:
 
-- `Mahbub.pdf`: the résumé behind the navbar's Résumé button. The button hides if the file is missing.
+- `Mahbub.pdf`: the résumé behind the Resume buttons in the navbar and the hero. They hide if the file is missing.
 - `avatar.webp`: the portrait in About (288px WebP; the path is `assets.avatar` in `src/data/profile.ts`).
   Until it exists, an "MR" monogram is shown.
 - Project images at the `image` path in `src/data/projects.ts` (for example
@@ -67,8 +67,8 @@ DESIGN.md             The design system
 
 ## Design system
 
-`DESIGN.md` describes the look: a white page, near-black type, gray panels holding white cards,
-pill buttons, and no accent color. The tokens live in `src/styles/global.css`. Tailwind's default
+`DESIGN.md` describes the look: a white page, near-black type, translucent white cards over a faint
+animated background, pill buttons, light and dark themes, and no accent color. The tokens live in `src/styles/global.css`. Tailwind's default
 colors, type scale and shadows are switched off, so only the named tokens (`ink`, `muted`,
 `surface`, `text-h2`, `shadow-card` and so on) can be used. Add a new value to the tokens and to
 `DESIGN.md` rather than using a one-off.

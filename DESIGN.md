@@ -1,9 +1,9 @@
 # DESIGN.md — Mahbubur Rahman, Software Engineer
 
 **Direction:** a personal software engineer portfolio. Pure white page, near-black type,
-soft gray panels holding white cards, big bold headings and pill buttons. The UI has **no
-accent color**: project screenshots and tech logos bring the color. It should read as one
-person's work (first person, real projects), not a product site.
+translucent white cards over a faint animated background, big bold headings and pill buttons.
+The UI has **no accent color**: project images and tech logos (on hover) bring the color. It
+should read as one person's work (first person, real projects), not a product site.
 
 All values live as tokens in `src/styles/global.css` (Tailwind v4 `@theme`). Tailwind's
 default palette, type scale and shadows are switched off, so pages can only use these names.
@@ -16,26 +16,33 @@ default palette, type scale and shadows are switched off, so pages can only use 
 |---|---|---|
 | `canvas` | `#FFFFFF` | Page background |
 | `card` | `#FFFFFF` | Card fill (`.card`) |
-| `surface` | `#F5F5F5` | Section panels, secondary buttons, image wells, tags |
-| `line-strong` | `#D4D4D4` | Timeline dot rings |
-| `surface-hover` | `#EBEBEB` | Hover on secondary buttons and tags |
+| `surface` | `#F5F5F5` | Panels, secondary buttons, image wells, tags, icon circles |
+| `surface-hover` | `#EBEBEB` | Hover on secondary buttons, tags and panels |
 | `line` | `#EBEBEB` | Borders and dividers |
+| `line-strong` | `#D4D4D4` | Placeholder dot grid, small separators |
 | `ink` | `#141414` | All headings and body text; primary button fill |
 | `ink-hover` | `#2E2E2E` | Primary button hover |
-| `muted` | `#707070` | Lead paragraphs, metadata, captions, logo row (4.95:1 on white, 4.54:1 on `surface`) |
-| `on-ink` | `#FFFFFF` | Text on primary buttons |
+| `muted` | `#707070` | Leads, eyebrows, metadata, captions (4.95:1 on white, 4.54:1 on `surface`) |
+| `on-ink` | `#FFFFFF` | Text on primary buttons and the inverted Result card |
 | `live` | `#16A34A` | The "Available for work" status dot only. Never text or fills |
 
+**Glass fills** (`global.css` components):
+- `.card-glass`: `card` at 72% (`color-mix`), so the background animation shows faintly through cards.
+- `.panel-glass`: `surface` at 72%. In dark mode the Contact panel uses `#161616` at 72%.
+
 Rules:
-- No accent color, no gradients. State changes use the gray steps above.
-- Tech logos are always monochrome (`muted`, or `ink` on hover). Never in brand colors.
+- No accent color and no decorative gradients. State changes use the gray steps above. (The only
+  gradient is a functional fade mask on the skill tabs when they scroll sideways on phones.)
+- Tech logos rest as flat monochrome silhouettes and show their **brand color only on hover**
+  (and always on case-study banners). Brand colors come from the logos themselves, never from the UI.
 - `muted` is the lightest gray allowed for text.
 
 ### Dark mode
 
 Set by `<html data-theme="dark">`, chosen before first paint in `Base.astro`: the visitor's saved
-choice (`localStorage.theme`), otherwise the system setting. The sun/moon pill in the navbar
-(`ThemeToggle.astro`) switches it. Same token names, new values, so components need no `dark:` classes:
+choice (`localStorage.theme`), otherwise the system setting (and it follows system changes until the
+visitor picks one). The theme toggle in the navbar switches it and updates `<meta name="theme-color">`.
+Same token names, new values, so components rarely need `dark:` classes:
 
 | Token | Dark value |
 |---|---|
@@ -46,147 +53,246 @@ choice (`localStorage.theme`), otherwise the system setting. The sun/moon pill i
 | `ink` / `ink-hover` | `#EDEDED` / `#D4D4D4` |
 | `muted` | `#A1A1A1` |
 | `on-ink` | `#0A0A0A` |
+| `live` | `#22C55E` |
 
-- Shadows add a faint white hairline, since black shadows don't show on a black page.
-- Near-black brand logos (Express, Prisma, GitHub…) render in `ink`. Resting logos are flat light gray, not grayscale.
+- Shadows add a faint white hairline (`0 0 0 1px rgb(255 255 255 / .04–.10)`), since black shadows don't show on a black page.
+- Near-black brand logos (Express, Prisma, GitHub…) are flagged `data-dark-brand` by `Glyph.astro`
+  and render in `ink`. Resting logos are inverted to flat light gray.
 - The background canvas draws in the dark `ink`.
 
 ## 2. Typography
 
 **Hanken Grotesk** (variable, self-hosted via `@fontsource-variable/hanken-grotesk`) for everything.
+`h1` and `h2` use `font-heading` (650) and `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
 
 | Token | Size / line-height | Weight | Tracking | Use |
 |---|---|---|---|---|
-| `text-h1` | 60 / 1.05 (40 on mobile) | 650 | −0.6px | Hero headline, once |
-| `text-h2` | 44 / 1.1 (32 on mobile) | 650 | −0.4px | Section headings |
+| `text-display` | `min(10.5vw, 72px)` / 1 (`clamp(56px, 5.4vw, 68px)` at `lg`) | 650 | −1.5px | Hero headline only |
+| `text-h1` | 40→60 fluid / 1.05 | 650 | −0.6px | Case-study title, 404 headline |
+| `text-h2` | 32→44 fluid / 1.1 | 650 | −0.4px | Section headings, stat numbers, next-project title |
 | `text-title` | 28 / 1.25 | 650 | −0.3px | Featured project card title, `lg`+ only (`text-h3` below) |
-| `text-h3` | 20 / 1.3 | 600 | −0.2px | Card titles |
-| `text-lead` | 20 / 1.5 | 400 | 0 | Subtitles under headings, `muted` |
-| `text-base` | 16 / 1.6 | 400 | 0 | Body |
-| `text-sm` | 14 / 1.45 | 400–500 | 0 | Card descriptions, nav, buttons, tags |
-| `text-xs` | 12 / 1.35 | 500 | 0 | Dates, labels |
+| `text-h3` | 20 / 1.3 | 600 | −0.2px | Card titles, case-study block headings |
+| `text-lead` | 20 / 1.5 | 400 | 0 | 404 subtitle, `muted` |
+| `text-base` | 16 / 1.6 | 400 | 0 | Body and section intros |
+| `text-sm` | 14 / 1.45 | 400–500 | 0 | Card descriptions, buttons, tags, eyebrows |
+| `text-xs` | 12 / 1.35 | 500 | 0 | Dates, labels, stack tags |
 
-- Section intros (eyebrow, heading, lead) are left-aligned; the Contact panel, the stack row label and the
-  404 page are centered. Body inside cards is left-aligned.
-- Body measure is at most 640px.
+- One-off sizes in use: hero role line 18px (24px from `sm`), case-study result line 18px,
+  navbar 15px links and 17px name, skill tile names 11px (12px from `sm`).
+- **Eyebrow** (`.eyebrow`): `text-sm` 500 `muted`, above every section heading.
+- Section intros (eyebrow, heading, one `muted` line) are left-aligned; the Contact panel, the stack row
+  label and the 404 page are centered. Body inside cards is left-aligned.
+- Body measure (`max-w-measure`) is at most 640px.
 
 ## 3. Spacing & layout
 
 - 4px base (Tailwind default spacing).
-- **Max width:** `max-w-content` = 1200px, with gutters of 20px (mobile) / 32px (`md`+).
-- **Section rhythm:** `section` = 120px between sections (80px on mobile).
-- Heading block to panel: 48px. Panel padding: 12px (mobile) → 24px. Card gap: 12–16px.
+- **Max width:** `max-w-content` = 1200px, with gutters of 20px (mobile) / 32px (`md`+) (`.container-page`).
+- **Section rhythm:** `.section` = 120px top padding (80px on mobile).
+- Heading block to content: 48px (40px on Skills). Panel padding: 12px (mobile) → 24px. Card gap: 12px → 16px (`md`).
+
+**Home page order:** Hero → stack row → Work → Experience → Skills → About → Contact → Footer.
 
 ## 4. Shape & depth
 
 | Token | Value | Use |
 |---|---|---|
-| `rounded-full` | 9999px | All buttons, tags, icon buttons, avatar |
-| `rounded-panel` | 32px | Large gray section panels |
-| `rounded-card` | 20px | White cards inside panels |
-| `rounded-well` | 14px | Screenshot / image well inside a card (card radius − 6px inset) |
-| `rounded-tile` | 12px | Small icon tiles |
+| `rounded-full` | 9999px | All buttons, tags, icon buttons, avatar, navbar |
+| `rounded-panel` | 32px | Large panels (Contact, 404, next-project link) |
+| `rounded-card` | 20px | Cards, mobile menu |
+| `rounded-well` | 14px | Image well and architecture tiles inside a card |
+| `rounded-tile` | 12px | Skill tiles and placeholder logo tiles |
 | `shadow-card` | `0 1px 2px rgb(0 0 0 / .04), 0 4px 16px -4px rgb(0 0 0 / .06)` | Cards at rest |
-| `shadow-nav` | `0 8px 30px rgb(0 0 0 / .06)` | Floating navbar (scrolled) and its mobile dropdown |
+| `shadow-nav` | `0 8px 30px rgb(0 0 0 / .06)` | Navbar (scrolled) and its mobile dropdown |
 | `shadow-card-hover` | `0 2px 4px rgb(0 0 0 / .04), 0 12px 32px -8px rgb(0 0 0 / .10)` | Cards on hover |
 
-No borders on cards inside panels (the shadow separates them). The navbar and footer use `line`.
+No borders on cards (the shadow separates them). The navbar, mobile menu and footer use `line`.
 
 ## 5. Components
 
-**Buttons** are pills, 44px tall (40px in the nav), `px-5`, `text-sm` 500.
-- *Primary:* `bg-ink text-on-ink`, hover `bg-ink-hover`.
-- *Secondary:* `bg-surface text-ink` with a trailing `→` that nudges 2px on hover; hover `bg-surface-hover`.
-- *Icon button:* 40px circle, `text-ink`, hover `bg-surface`.
+**Buttons** (`.btn`) are pills, 44px tall, `px-5`, `text-sm` 500.
+- *Primary* (`.btn-primary`): `bg-ink text-on-ink`, hover `bg-ink-hover`.
+- *Secondary* (`.btn-secondary`): `bg-surface text-ink`, hover `bg-surface-hover`. "Get in touch" has a trailing
+  arrow that nudges 2px on hover.
+- *Icon button* (`.btn-icon`): 40px circle, `text-ink`, hover `bg-surface`.
 - *Focus:* 2px `ink` outline, 2px offset. *Disabled:* 40% opacity.
 
 **Navbar:** a floating pill, `fixed` 16px from the top, centered, max 1176px wide (the content width
-minus 24px) with 12px side margins on phones and 20px from `md`, 56px tall, `rounded-full`, padding 24px left and 8px right. Three-part grid: name (17px
-semibold `ink`) on the left; Work / About / Experience / Contact centered (15px 500 `ink`, 32px apart,
-`muted` on hover; the section in view gets a `surface` pill behind it); a black "Résumé" pill on the
-right (15px 500, 10px 18px padding, `ink-hover` on hover). Fully transparent at the top of the page.
-After 20px of scroll it fades in (200ms) to glass: `canvas` at 70% with a 12px backdrop blur, a 1px
-`line` border at 60%, and `shadow-nav`. Under 768px the center links and button move into a rounded
-white dropdown opened by a menu icon. A 96px spacer keeps content clear of the bar.
+minus 24px) with 12px side margins on phones and 20px from `md`, 56px tall, `rounded-full`, padding
+16px left (24px from `sm`) and 8px right. Below `md` it's two columns, and from `md` three:
+- **Left:** the nickname "Mahbub" (17px semibold `ink`).
+- **Center:** Work / Experience / Skills / About / Contact (15px 500 `ink`, `px-3 py-1.5` pills, `muted` on
+  hover). The section in view gets a `surface` pill behind it (`aria-current="location"`, scroll-spy).
+- **Right:** the theme toggle, then a black Resume download pill: a 40px icon circle at `md`, icon plus
+  "Resume" from `lg` (15px 500, 10px 18px padding, `ink-hover` on hover). Hidden if the PDF is missing.
 
-**Panel:** `bg-surface rounded-panel p-3 md:p-6`. It holds every section's content.
+Fully transparent at the top of the page. After 20px of scroll it fades in (200ms) to frosted glass:
+`canvas` at 70% with a 12px backdrop blur, a 1px `line` border at 60%, and `shadow-nav`. It also
+narrows to at most 960px (300ms). Under 768px the links and the Resume button move into a
+`rounded-card` dropdown (`canvas`, `line` border, `shadow-nav`, 48px rows) opened by a menu icon. It
+closes on link click, Escape or an outside click. A 96px spacer keeps content clear of the bar.
 
-**Card:** `bg-canvas rounded-card shadow-card p-2`. On hover it gets `shadow-card-hover` and lifts 2px.
-Inside: an image well (`rounded-well bg-surface`, 16:10), then `px-3 pt-4 pb-3` text: a `text-h3`
-title, a one-line `text-sm muted` description, and a 32px circular `surface` icon button on the
-right (↗).
+**Theme toggle:** a `surface` pill with two 32px buttons (sun, moon; `muted`, `ink` when active or
+hovered) and a sliding `canvas` thumb with `shadow-card` (`line-strong` in dark) that moves in 250ms.
+Hidden without JavaScript.
 
-**Tag:** `rounded-full bg-surface px-3 py-1 text-sm text-ink`.
+**Hero:** two columns from `lg`. Left column, top to bottom:
+1. Status badge.
+2. "Hey, I'm / Mahbubur Rahman." in `text-display`, kept on one line each.
+3. The role line: "A/An" plus a `muted` role that types out and backspaces through `profile.roles`,
+   with a blinking 2px caret.
+4. The short bio, `text-base muted`, max 512px.
+5. "View my work" (primary) and "Get in touch" (secondary).
+6. A row of 32px `surface` icon pills (GitHub, LinkedIn, LeetCode, Codeforces, Resume download). Each
+   slides its label open on hover or focus.
 
-**Logo row:** centered, monochrome `muted` SVG logos 28px tall, 40–56px apart, with names in
-`sr-only`. They darken to `ink` on hover.
+The right half is empty: it anchors the background's 3D shape (`data-shape-anchor`).
 
-**Footer:** `line` top border, `text-sm muted`.
+**Status badge:** pill, `bg-surface`, `text-sm` 500, a 8px `live` dot with a soft ping.
 
-**Status badge:** pill, `bg-surface`, `text-sm` 500, a 8px `live` dot with a soft pulse.
+**Stack row** ("My everyday stack"): a centered eyebrow, then 12 brand logos at 28px, 32px apart (48px
+from `md`), 28px between rows, names in `sr-only` and `title`. Logos rest as flat silhouettes
+(`brightness(0)`, 56% opacity; inverted at 55% in dark) and show full brand color on hover.
 
-**Stat card:** white card, number in `text-h2` 650, label `text-sm muted`.
+**Panel** (`.panel`): `bg-surface rounded-panel p-3 md:p-6`. Used for Contact (with `.panel-glass`),
+the 404 page and the case-study "Next project" link. Other sections place glass cards directly on
+the page.
 
-**Timeline:** a 1px `line` rail with a 10px dot per entry (`ink` filled when current,
-`canvas` with a `line-strong` ring otherwise) and a white card beside each dot.
+**Card** (`.card`): `bg-card rounded-card shadow-card`, almost always with `.card-glass`.
 
-**Project card:** white card that lifts 4px with `shadow-card-hover` on hover. Top: a `surface`
-well holding either the project image (16:9, 1600x900 WebP at `public/projects/<slug>.webp`, exported from the
-`<slug>.svg` original; decoded in the background after page load so it appears with its card; fills the well,
-`object-cover`, zooms 2% on hover) or, until one exists (16:10), the stack logos as
-slightly rotated white tiles over a subtle `line-strong` dot grid. Logos are grayscale at 75% and turn
-full color and straighten on hover (full color on case-study banners). Awards sit as a black pill in the
-well's bottom-left, only on the logo placeholder (a project image carries its own award). Body: `01 | type · year`, a 36px arrow circle (fills `ink` on hover), the title,
-the one-line **result** with a small trend icon (real numbers only), outlined stack tags, then a
-divider and Code (or Frontend / Backend) / Live site / Case study. The whole card links to `/work/<slug>`.
+**Tag** (`.tag`): `rounded-full bg-surface px-3 py-1 text-sm text-ink`, optionally with a 13px `muted`
+logo (case-study tech stack). Project cards use outlined tags instead (below).
 
-**Case-study page:** back link, title plus result, screenshot well, then four blocks in order
-(Problem, My role, Approach, Result) as white cards in a gray panel, and a sidebar with the stack and,
-when the project has one, an Award card.
+**Project card** (Work): a glass card, `p-2`, that lifts 4px with `shadow-card-hover` on hover (300ms).
+The grid is one column, two from `md`. The first project is **featured**: it spans both columns, and
+from `lg` it splits 7/5 into image and text, with a `text-title` heading.
+- *Image well* (`ProjectVisual.astro`): `rounded-well bg-surface`.
+  - **With an image:** the project image fills a 16:9 well. It is a 1600x900 WebP at
+    `public/projects/<slug>.webp`, exported from the `<slug>.svg` original. It is decoded in the
+    background after page load so it appears with its card, fills the well (`object-cover object-top`)
+    and zooms 2% on hover.
+  - **Without an image:** a 16:10 well shows up to 5 stack logos as slightly rotated `canvas` tiles over
+    an 18px `line-strong` dot grid. Logos are grayscale at 75% (inverted at 60% in dark) and turn full
+    color and straighten on hover. An award shows as a black pill in the well's bottom-left, only on
+    this placeholder, since a project image carries its own award.
+- *Body:*
+  - A meta line: `01` in `ink`, a 1px separator, then `subtitle · year` in `text-xs muted`.
+  - The title.
+  - The one-line **result** (real numbers only) beside a 20px `surface` circle holding a trend icon.
+  - Outlined stack tags (`border-line`, `text-xs muted`).
+  - A `line` divider, then links: Code (or Frontend / Backend) with a GitHub glyph, Live site ↗, and a
+    `muted` "Case study" label on the right that turns `ink` on card hover. The label is hidden on phones
+    when there are more than two links.
+- The whole card links to `/work/<slug>` through the title's stretched `::after`.
 
-**Skill tiles:** pill tabs (All / Frontend / Backend / Tools / Languages; on phones one row that scrolls sideways, edge to edge, no visible scrollbar): the active one is `bg-ink
-text-on-ink`, the others `bg-surface`. Below them, a `panel` holding a grid of small square white `card` tiles
-with `rounded-tile` corners (4 per row on phones, 6 from `sm`, 8 from `md`, 10 from `lg`; rows are centered, so a partial last row sits in the middle). Each tile has a centered 24px (20px on mobile) Simple Icons logo in
-brand color, shown as a flat silhouette at 56% opacity at rest (the same as the stack row), with the name below at 12px (11px on mobile). On hover the logo goes to
-full color and the tile lifts 3px with `shadow-card-hover`. Switching tabs fades tiles out and in
-(200ms opacity and scale). Brand colors are allowed here because they come from the logos themselves.
+**Case-study page** (`/work/[slug]`):
+- *Header:*
+  - An "All work" back pill (36px secondary).
+  - Eyebrow `Case study · subtitle · year`, the `text-h1` title, and the result as an 18px `muted` line.
+  - "Visit live site" (primary) and GitHub (secondary) buttons.
+  - A glass card holding the banner well. The banner shows logos in full color; without an image the
+    well is 16:10, 21:8 from `md`.
+- *Main column* (8 of 12 from `lg`), four glass cards numbered with an eyebrow:
+  - 01 The problem.
+  - 02 My role.
+  - 03 The approach: a 2-column grid of architecture layers in `surface` wells, then the feature list
+    with small check circles.
+  - 04 The result: an inverted `bg-ink` card with `on-ink` text and no shadow.
+- *Sidebar* (4 of 12, sticky from `lg`): a Tech stack card with logo tags and, when the project has one,
+  an Award card.
+- *Footer link:* a full-width "Next project" glass panel with the next title in `text-h2`, its result, and a
+  48px `ink` arrow circle that nudges right on hover. The last project wraps to the first.
+
+**Experience:**
+- *Timeline card:* one glass card with `line` dividers, one row per role, then the degree. Each row has:
+  - A 40px icon circle: `ink` filled with a briefcase when current, `surface` otherwise (a graduation
+    cap for education).
+  - The period and a "Current / Past / Education" label.
+  - The title, organization and a one-paragraph body.
+  - On phones the rows stack; from `md` the date column is 220px.
+- *Achievements card:* a header with the year range, then the first three achievements. Each has a 20px
+  Lucide icon (trophy for projects, award for qualifiers, medal otherwise), the award, the event and
+  category in `muted`, and a `surface` date pill.
+
+**Skill tiles:**
+- *Tabs:* pill tabs (All / Frontend / Backend / Tools / Languages, 40px tall). On phones they form one row
+  that scrolls sideways, edge to edge, with no visible scrollbar and a fade at the right edge. The active
+  tab is `bg-ink text-on-ink`, the others `bg-surface`. Arrow keys, Home and End move between tabs.
+- *Grid:* a centered wrap of small square `card` tiles with `rounded-tile` corners: 4 per row on phones,
+  6 from `sm`, 8 from `md`, 10 from `lg`, with 6px gaps (8px from `sm`). A partial last row sits in the
+  middle.
+- *Tile:* a centered 24px logo (20px on mobile) shown as a flat silhouette at 56% opacity at rest (the
+  same as the stack row), with the name below. On hover the logo goes to full brand color and the tile
+  lifts 3px with `shadow-card-hover`.
+- *Switching tabs* fades tiles out and in (200ms opacity and scale to 0.96).
+
+**About:**
+- *Portrait card* (4 of 12 from `lg`): the round avatar, the full name in `text-h3`, "headline · location"
+  in `muted`, and the tagline in italic `muted`.
+- *Story card* (8 of 12): eyebrow, heading and three paragraphs in `ink` at 85%.
+- *Stat cards:* three across at every width, each a glass card with the number in `text-h2` and a label
+  in `text-xs` (`text-sm` from `sm`) `muted`. They show years building software, projects built, and the
+  technology count from `skills` in `tech.ts`.
+
+**Contact:** a centered glass panel with an eyebrow, a heading and one `muted` line, then a 48px primary
+email button with a mail icon, and "location · phone" in `muted` beneath it. Below that is a row of
+40px `canvas` profile pills with `shadow-card`: GitHub, LinkedIn, Twitter (X glyph), LeetCode and
+Codeforces, each with a ↗ that nudges on hover.
+
+**Footer:** `line` top border, `text-sm muted`: "© year Md. Mahbubur Rahman. Designed and built by me."
+and "Back to top ↑".
 
 ## 6. Imagery & icons
 
-- **UI icons:** Lucide, 1.75px stroke, 16–18px.
-- **Tech logos:** Simple Icons (CC0) paths, monochrome. The LinkedIn glyph is inlined.
-- **Portrait:** a round photo (`/avatar.webp`, 288px, sharp at 2x for its 144px display). Until it exists, a monogram circle in `surface`.
-- **Screenshots:** fill the card's image well (`object-cover object-top`). If a project has
-  no screenshot yet, the well shows its stack logos centered in `muted` as a placeholder.
+- **UI icons:** Lucide, 1.75px stroke (2–2.25px for tiny ones), 12–20px.
+- **Tech logos:** Simple Icons (CC0) paths through `Glyph.astro`, either in `currentColor` or in brand
+  color (`brand`), muted at rest as described above. The LinkedIn glyph is inlined in `tech.ts`.
+- **Portrait:** a round photo (`/avatar.webp`, 288px). It displays at 112px (144px from `md`). Until
+  it exists, an "MR" monogram circle in `surface` is shown.
+- **Project images:** see the project card above. Until a project has one, its well shows the stack-logo
+  placeholder.
 
 ## 7. Motion
 
-Fade-up on scroll: 16px translate and opacity over 600ms with `cubic-bezier(.2,.7,.2,1)`,
-staggered 60ms in grids. Card hover: 200ms shadow and lift. Everything is disabled under
-`prefers-reduced-motion`, and content is visible without JavaScript.
+Fade-up on scroll (`[data-reveal]`): 16px translate and opacity over 600ms with `cubic-bezier(.2,.7,.2,1)`,
+with a `--reveal-delay` stagger:
+- Hero items go in 60ms steps.
+- The stack row waits 360ms so it follows the hero.
+- Work cards alternate 0 and 60ms.
+- Blocks already on screen at load reveal immediately.
+
+Card hover: 200–300ms shadow and lift. Everything is disabled under `prefers-reduced-motion`, and
+content is visible without JavaScript (the hidden state needs the `.js` class).
 
 **Background animation** (`src/components/ScrollBackground.astro`, mounted in the layout on every page):
 a fixed full-screen canvas behind all content (`z-index: -1`, no pointer events), drawn only in `ink`
-at 4–22% opacity. It has a dot grid that drifts with scroll, streaks with scroll speed and parts around
-the pointer; a wireframe icosahedron with a counter-rotating octahedron and a dashed orbital ring,
-rotating slowly and gliding across the page as you scroll (at the top of the home page, 1024px and up, it
-sits centered in the hero's right half, level with the hero text, and eases onto its glide path as the hero
-scrolls away); and ruler ticks on the right edge (768px and up). Under `prefers-reduced-motion` it draws static
-frames, redrawn on scroll, with no idle spin, streaks or pointer effect.
+at about 4–22% opacity. It has three parts:
+- **Dot grid:** drifts with scroll, streaks with scroll speed and parts around the pointer.
+- **Shape:** a wireframe icosahedron with a counter-rotating octahedron and a dashed orbital ring. It
+  rotates slowly and glides across the page as you scroll. At the top of the home page, from 1024px, it
+  sits centered in the hero's empty right half, level with the hero text, and eases onto its glide path
+  as the hero scrolls away. Below 1024px it draws at 45% strength.
+- **Ruler ticks:** on the right edge, from 768px.
+
+Under `prefers-reduced-motion` it draws static frames, redrawn on scroll, with no idle spin, streaks
+or pointer effect.
 
 ## Avoid
 
-Accent colors, gradients, glassmorphism, emoji icons, skill progress bars, colored
-per-technology badges, icons inside headlines, and borders plus shadows on the same card.
+Accent colors, decorative gradients, emoji icons, skill progress bars, colored per-technology badges,
+icons inside headlines, and borders plus shadows on the same card. Frosted glass (backdrop blur)
+belongs to the navbar only. Cards and panels use the plain 72% `card-glass` / `panel-glass` fills
+without blur.
 
 ## Touch targets
 
-Every link or button is at least 44px tall. Text links inside rows (project card links, the
-phone number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the
-row's visual spacing doesn't change. The hero's icon-only profile links stay 32px visually but get a
-44px-tall hit area from a `::before` overlay, like the theme toggle's buttons.
+Every link or button is at least 44px tall. Text links inside rows (project card links, the phone
+number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the row's visual
+spacing doesn't change. Some controls stay 32px visually and get a 44px-tall hit area from a `::before`
+overlay: the hero's profile pills and the theme toggle's buttons.
 
 ## 404 page
 
 `src/pages/404.astro`: the navbar, then one centered `panel` with a `404` eyebrow, a `text-h1`
-headline, a `lead` line, and primary "Go to the home page" + secondary "See my work" buttons.
+headline, a `lead` line, a primary "Go to the home page" button and a "See my work" `canvas` pill with
+`shadow-card`.
