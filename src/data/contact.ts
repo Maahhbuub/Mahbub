@@ -8,8 +8,4 @@ export default {
 		city: 'Dhaka',
 		country: 'Bangladesh',
 	},
-	contactForm: {
-		provider: 'EmailJS',
-		fields: ['user_name', 'user_email', 'message'],
-	},
 };

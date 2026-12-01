@@ -38,8 +38,6 @@ card if it has a `caseStudy`. Keep the numbers real.
 The skill list (by category) lives in `src/data/tech.ts` as `skills`, next to the logos. It drives
 the Skills grid and the technology count in About.
 
-`gallery.ts` isn't used by any page yet.
-
 ## Images and files
 
 Put these in `public/`. Each one appears automatically once its file exists:

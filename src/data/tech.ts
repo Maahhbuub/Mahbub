@@ -63,6 +63,4 @@ export const skills = {
 	ormOdm: ['Prisma', 'Mongoose'],
 	backendAsAService: ['Firebase', 'Supabase'],
 	tools: ['Git', 'GitHub', 'Docker', 'Postman'],
-	concepts: ['Data Structures & Algorithms', 'REST APIs', 'OOP'],
-	algorithmicStrengths: ['Dynamic Programming', 'Graph Algorithms', 'Number Theory'],
 };

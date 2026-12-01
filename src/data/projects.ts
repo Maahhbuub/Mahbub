@@ -22,12 +22,8 @@ export interface CaseStudy {
 interface Project {
 	title: string;
 	subtitle?: string;
-	type?: string;
 	year?: string;
-	status?: string;
 	achievement?: string;
-	description?: string;
-	longDescription?: string;
 	features?: string[];
 	architecture?: { layer: string; detail: string }[];
 	techStack: string[];
@@ -42,13 +38,7 @@ const data: Project[] = [
 	{
 		title: 'Zippify',
 		subtitle: 'A URL Shortener',
-		type: 'Web',
 		year: '2025',
-		status: 'Completed',
-		description:
-			'A scalable URL shortener built with React, Node.js, Express.js, PostgreSQL, Prisma, and Redis.',
-		longDescription:
-			'Zippify is a scalable, production-grade URL shortener that uses Base62 encoding with collision-safe ID generation, custom aliases, per-user deduplication, expiration support, and a full CRUD dashboard. A Redis cache-aside strategy reduces redirect latency by 39% (286ms to 176ms), sustains about 290 requests per second at 187ms with zero errors under 20 concurrent connections in production load tests, and supports JWT authentication with independently revocable multi-device sessions.',
 		features: [
 			'Base62-encoded URL shortening with collision-safe ID generation, custom aliases, deduplication, expiration, and CRUD management',
 			'Redis cache-aside strategy that reduced redirect latency by 39% (286ms to 176ms) and sustained about 290 req/s at p99 187ms under load tests (autocannon)',
@@ -91,12 +81,7 @@ const data: Project[] = [
 	{
 		title: 'Wanderlust',
 		subtitle: 'Full-Stack Property Rental Platform',
-		type: 'Web',
 		year: '2025',
-		status: 'Completed',
-		description: 'Developed a full-stack rental platform for discovering and managing accommodation listings.',
-		longDescription:
-			'Wanderlust provides travelers with top-tier, curated accommodation listings. Designed from the ground up for seamless discovery, users can browse various properties, manage their trips, and leave reviews for their stays in an interactive environment.',
 		features: [
 			'Interactive map integration (Mapbox geocoding, listings stored as GeoJSON)',
 			'Secure user authentication (Passport session auth, connect-mongo session store)',
@@ -131,14 +116,8 @@ const data: Project[] = [
 	{
 		title: 'DirectEdge',
 		subtitle: 'Agricultural Supply Chain Management System',
-		type: 'Web',
 		year: '2025',
-		status: 'Completed',
 		achievement: '1st Runner-Up, UIU CSE Project Show (Summer 2025)',
-		description:
-			'Built a 3-sided platform connecting farmers, distributors, and retailers to reduce supply chain inefficiencies.',
-		longDescription:
-			'DirectEdge breaks the traditional barriers of agriculture supply chains by introducing a decentralized 3-sided marketplace. It empowers local farmers to sell directly to distributors and retailers, maximizing profit while cutting down logistics overheads.',
 		features: [
 			'Multi-role dashboard (agent / shop-owner / warehouse workflows)',
 			'Inventory and batch tracking',
@@ -170,19 +149,6 @@ const data: Project[] = [
 				'A Python demand-forecasting prototype feeding the shop-owner dashboard.',
 			],
 		},
-	},
-	{
-		title: 'Mahbub Doodle Portfolio',
-		subtitle: 'Personal developer portfolio (this repository)',
-		type: 'Web',
-		description: 'A creative, hand-drawn and doodle-themed personal developer portfolio.',
-		features: [
-			'Animated typewriter hero with floating doodles',
-			'Notebook-style bio and sticky-note facts',
-			'Sticker-style skill badges, polaroid project showcase, sketchbook timeline',
-			'Paper-style contact form powered by EmailJS',
-		],
-		techStack: ['React', 'Vite', 'CSS Modules', 'GSAP', 'React Router', 'Lucide React', 'EmailJS'],
 	},
 ];
 
