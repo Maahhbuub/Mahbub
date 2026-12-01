@@ -1,0 +1,112 @@
+---
+import { X } from "@lucide/astro";
+import pet from "../data/pet";
+---
+
+<dialog
+	id="pet-picker"
+	class="pet-picker m-auto w-[calc(100%-2.5rem)] max-w-sm rounded-card bg-card p-0 text-ink shadow-nav outline-none"
+	aria-labelledby="pet-picker-title"
+	tabindex="-1"
+>
+	<div class="p-5 md:p-6">
+		<div class="flex items-start justify-between gap-4">
+			<div>
+				<h2 id="pet-picker-title" class="text-h3">Choose your pet</h2>
+				<p class="mt-1 text-sm text-muted">
+					Right-click it, or long-press it on a phone, to switch again.
+				</p>
+			</div>
+			<button
+				type="button"
+				class="btn-icon -mt-1.5 -mr-2 shrink-0"
+				data-pet-close
+			>
+				<X size={18} stroke-width={1.75} aria-hidden="true" />
+				<span class="sr-only">Close</span>
+			</button>
+		</div>
+
+		<ul class="mt-5 grid grid-cols-3 gap-2">
+			{pet.variants.map((v) => (
+				<li>
+					<button
+						type="button"
+						class="pet-option flex w-full flex-col items-center gap-2 rounded-tile bg-surface px-2 pt-4 pb-3 text-sm font-medium text-ink transition-colors duration-150"
+						data-pet-variant={v.id}
+						aria-pressed="false"
+					>
+						<span
+							class="pet-sprite"
+							style={`background-image: url(/oneko/oneko-${v.id}.gif)`}
+							aria-hidden="true"
+						></span>
+						{v.name}
+					</button>
+				</li>
+			))}
+		</ul>
+	</div>
+</dialog>
+
+<style>
+	.pet-picker::backdrop {
+		background: rgb(0 0 0 / 0.35);
+	}
+	.pet-sprite {
+		width: 64px;
+		height: 64px;
+		background-size: 512px 256px;
+		background-position: -192px -192px;
+		image-rendering: pixelated;
+	}
+	.pet-option:hover {
+		background: var(--color-surface-hover);
+	}
+	.pet-option[aria-pressed="true"] {
+		background: var(--color-card);
+		box-shadow: inset 0 0 0 2px var(--color-ink);
+	}
+</style>
+
+<script>
+	const dialog = document.getElementById("pet-picker") as HTMLDialogElement;
+	const options = [
+		...dialog.querySelectorAll<HTMLButtonElement>("[data-pet-variant]"),
+	];
+
+	window.addEventListener("oneko:open-picker", (e) => {
+		const current = (e as CustomEvent<{ variant?: string }>).detail?.variant;
+		options.forEach((b) =>
+			b.setAttribute("aria-pressed", String(b.dataset.petVariant === current)),
+		);
+		if (dialog.open) return;
+		dialog.showModal();
+		// Focus the dialog itself, so the current pet shows its selection ring without a focus outline too
+		dialog.focus();
+	});
+
+	options.forEach((b) =>
+		b.addEventListener("click", () => {
+			window.dispatchEvent(
+				new CustomEvent("oneko:set-variant", { detail: b.dataset.petVariant }),
+			);
+			dialog.close();
+		}),
+	);
+
+	dialog
+		.querySelector("[data-pet-close]")!
+		.addEventListener("click", () => dialog.close());
+
+	// Close on a click on the backdrop, but only if the press also started there:
+	// lifting the finger after a long-press on the pet must not close the picker it just opened.
+	let pressedBackdrop = false;
+	dialog.addEventListener("pointerdown", (e) => {
+		pressedBackdrop = e.target === dialog;
+	});
+	dialog.addEventListener("click", (e) => {
+		if (e.target === dialog && pressedBackdrop) dialog.close();
+		pressedBackdrop = false;
+	});
+</script>

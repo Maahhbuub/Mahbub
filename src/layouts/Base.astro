@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import ScrollBackground from "../components/ScrollBackground.astro";
+import PetPicker from "../components/PetPicker.astro";
 import profile from "../data/profile";
 import social from "../data/social-links";
 import contact from "../data/contact";
@@ -124,11 +125,15 @@ const personLd = {
 		<ScrollBackground />
 		<slot />
 		{pet.enabled && (
-			<script
-				is:inline
-				src="/oneko/oneko.js"
-				data-cat="/oneko/oneko.gif"
-			></script>
+			<>
+				<PetPicker />
+				<script
+					is:inline
+					src="/oneko/oneko.js"
+					data-sprites="/oneko/"
+					data-variants={JSON.stringify(pet.variants.map((v) => v.id))}
+				></script>
+			</>
 		)}
 		<script>
 			const items =

@@ -277,8 +277,8 @@ at about 4–22% opacity. It has three parts:
 Under `prefers-reduced-motion` it draws static frames, redrawn on scroll, with no idle spin, streaks
 or pointer effect.
 
-**Pet cat** (`public/oneko/oneko.js`, loaded from `Base.astro` on every page when `enabled` in
-`src/data/pet.ts`): the oneko pixel cat, 32px from a 256×128 sprite sheet (`oneko.gif`), drawn
+**Pet** (`public/oneko/oneko.js`, loaded from `Base.astro` on every page when `enabled` in
+`src/data/pet.ts`): an oneko pixel pet, 32px from a 256×128 sprite sheet (`oneko-<id>.gif`), drawn
 `pixelated`, `fixed` above everything (`z-index: 99999`) and `aria-hidden`. Its behavior follows the
 oneko on the reference site (ramx.in), with tap support added.
 - **Movement:** on a first visit it starts in the top-left corner (32, 32), as in the reference. It chases the mouse pointer on
@@ -296,9 +296,21 @@ oneko on the reference site (ramx.in), with tap support added.
 - **Drag:** press and drag it with a mouse or finger. It shows the alert pose while held and
   scratches against the drag direction, then stays where it's dropped.
 - **Double-click or double-tap it:** it falls asleep where it is. Do it again to wake it.
+- **Choose a pet:** right-click it, or long-press it (half a second, held still) on a touch screen,
+  to open the pet picker. The pets are listed in `variants` in `src/data/pet.ts`: Cat (`classic`,
+  the default), Tabby cat (`tora`) and Dog (`dog`). They all share the same sprite layout, so they
+  move and behave the same.
 - **Memory:** its position carries over from page to page (`sessionStorage`, `oneko:position`), and
-  its sleep state across visits (`localStorage`, `oneko:forceSleep`).
-- **Look:** the original sprite at full strength in both themes.
+  its sleep state and chosen pet across visits (`localStorage`, `oneko:forceSleep`, `oneko:variant`).
+- **Look:** the original sprites at full strength in both themes.
+
+**Pet picker** (`src/components/PetPicker.astro`, a modal `<dialog>`, focused itself on open): a `card`, `rounded-card`,
+`shadow-nav`, at most 384px wide (20px from the screen edges on phones), over a 35% black backdrop.
+A `text-h3` "Choose your pet", a `text-sm muted` hint, and a 40px close icon button. Below, three
+`rounded-tile` `surface` buttons in a row, each with the pet's idle frame at 2× (64px, `pixelated`)
+over its name in `text-sm` 500. Hover: `surface-hover`. The current pet is `card` with a 2px `ink`
+inset ring and `aria-pressed="true"`. Choosing a pet switches it at once and closes the picker;
+Escape, the close button or a click on the backdrop close it too.
 - **Reduced motion:** it isn't shown under `prefers-reduced-motion`.
 
 ## Avoid

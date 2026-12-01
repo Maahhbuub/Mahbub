@@ -3,7 +3,11 @@
 // drag the cat, hover or click it to make it scratch once, double-click it to sleep or wake, and it walks around [data-oneko-dodge] elements.
 // Adapted for this site:
 // - it walks to where you tap on touch screens, and can be dragged with a finger;
-// - it keeps its position from page to page (sessionStorage) and its sleep state across visits (localStorage).
+// - it keeps its position from page to page (sessionStorage) and its sleep state across visits (localStorage);
+// - right-click it (or long-press it on a touch screen) to pick another pet. The page's picker
+//   (src/components/PetPicker.astro) listens for `oneko:open-picker` and answers with `oneko:set-variant`.
+//   The chosen pet is kept across visits (localStorage). Variant sprites (dog, tora) come from
+//   https://github.com/kyrie25/spicetify-oneko (MIT).
 
 (function oneko() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -11,6 +15,8 @@
 
   const POSITION_KEY = 'oneko:position';
   const SLEEP_KEY = 'oneko:forceSleep';
+  const VARIANT_KEY = 'oneko:variant';
+  const LONG_PRESS_MS = 500;
   // Half the cat's width: enough that it never overlaps an obstacle, small enough to leave
   // a way past the hero name on narrow phones
   const DODGE_PADDING = 16;
@@ -29,6 +35,17 @@
   let idleTime = 0;
   let idleAnimation = null;
   let idleAnimationFrame = 0;
+
+  // Which pets exist and where their sprites live come from the <script> tag (set in Base.astro)
+  const curScript = document.currentScript;
+  const spriteBase = (curScript && curScript.dataset.sprites) || '/oneko/';
+  let variants = ['classic'];
+  try {
+    const list = JSON.parse((curScript && curScript.dataset.variants) || '[]');
+    if (Array.isArray(list) && list.length) variants = list;
+  } catch {}
+  const defaultVariant = (curScript && curScript.dataset.defaultVariant) || variants[0];
+  let variant = defaultVariant;
 
   let forceSleep = false;
   let grabbing = false;
@@ -265,6 +282,19 @@
     scratchOnce();
   }
 
+  // ---- pets ----
+
+  function setVariant(name, save) {
+    if (!variants.includes(name)) return;
+    variant = name;
+    nekoEl.style.backgroundImage = `url(${spriteBase}oneko-${variant}.gif)`;
+    if (save) writeStorage(localStorage, VARIANT_KEY, variant);
+  }
+
+  function openPicker() {
+    window.dispatchEvent(new CustomEvent('oneko:open-picker', { detail: { variant } }));
+  }
+
   // ---- setup ----
 
   function create() {
@@ -280,12 +310,18 @@
     nekoEl.style.webkitUserSelect = 'none';
     nekoEl.style.webkitTouchCallout = 'none';
 
-    let nekoFile = '/oneko/oneko.gif';
-    const curScript = document.currentScript;
-    if (curScript && curScript.dataset.cat) {
-      nekoFile = curScript.dataset.cat;
-    }
-    nekoEl.style.backgroundImage = `url(${nekoFile})`;
+    const savedVariant = readStorage(localStorage, VARIANT_KEY);
+    setVariant(variants.includes(savedVariant) ? savedVariant : defaultVariant, false);
+
+    window.addEventListener('oneko:set-variant', (e) => {
+      if (typeof e.detail === 'string') setVariant(e.detail, true);
+    });
+
+    // Right-click the pet: choose another one
+    nekoEl.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      openPicker();
+    });
 
     restoreState();
     setSprite(forceSleep ? 'sleeping' : 'idle', 0);
@@ -336,12 +372,26 @@
       const downY = e.clientY;
       let grabTimeout;
 
+      // Touch or pen held still: choose another pet (a mouse uses right-click instead)
+      let longPressed = false;
+      const longPressTimer =
+        e.pointerType === 'mouse'
+          ? undefined
+          : setTimeout(() => {
+              longPressed = true;
+              grabbing = false;
+              grabStop = true;
+              openPicker();
+            }, LONG_PRESS_MS);
+
       const onMove = (e) => {
+        if (longPressed) return;
         if (
           Math.abs(e.clientX - downX) > DRAG_THRESHOLD ||
           Math.abs(e.clientY - downY) > DRAG_THRESHOLD
         ) {
           moved = true;
+          clearTimeout(longPressTimer);
         }
         if (!moved) return;
 
@@ -384,6 +434,7 @@
         if (ended) return;
         ended = true;
         clearTimeout(grabTimeout);
+        clearTimeout(longPressTimer);
         grabbing = false;
         grabStop = true;
         nekoEl.removeEventListener('pointermove', onMove);
@@ -391,6 +442,8 @@
         nekoEl.removeEventListener('pointercancel', onUp);
         nekoEl.removeEventListener('lostpointercapture', onUp);
         window.removeEventListener('blur', onUp);
+
+        if (longPressed) return;
 
         if (!moved && e.type === 'pointerup') {
           onNekoClick();
