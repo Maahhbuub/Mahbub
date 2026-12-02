@@ -14,8 +14,11 @@ import Footer from "../components/Footer.astro";
 <Base>
 	<Nav />
 	<main id="main">
-		<Hero />
-		<TechRow />
+		<!-- Hero and stack row fill the first screen (below the 96px navbar spacer) -->
+		<div class="flex min-h-[calc(100svh-6rem)] flex-col">
+			<Hero />
+			<TechRow />
+		</div>
 		<Work />
 		<Experience />
 		<Skills />

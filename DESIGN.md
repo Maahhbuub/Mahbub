@@ -139,7 +139,13 @@ closes on link click, Escape or an outside click. A 96px spacer keeps content cl
 hovered) and a sliding `canvas` thumb with `shadow-card` (`line-strong` in dark) that moves in 250ms.
 Hidden without JavaScript.
 
-**Hero:** two columns from `lg`. Left column, top to bottom:
+**First screen** (`index.astro`): the hero and the stack row share one block that is exactly the screen's
+height below the navbar (`min-h-[calc(100svh-6rem)]`; `svh` so it doesn't jump when a phone's address bar
+hides). The hero takes the free space with its content centered vertically; the stack row sits at the
+bottom (`pt-16 pb-10`, `md:pt-20 md:pb-12`), and "Selected work" starts just below the fold. On screens too
+short for the content (a small phone, a phone held sideways) the block grows instead of squeezing.
+
+**Hero:** two columns from `lg`, `pt-6`. Left column, top to bottom:
 1. Status badge.
 2. "Hey, I'm / Mahbubur Rahman" in `text-display`, kept on one line each.
 3. The role line: "A/An" plus a `muted` role that types out and backspaces through `profile.roles`,
