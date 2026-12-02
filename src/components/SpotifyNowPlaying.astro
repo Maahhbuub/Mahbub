@@ -1,0 +1,82 @@
+---
+import Glyph from "./Glyph.astro";
+import { spotify } from "../data/tech";
+---
+
+<div class="spotify-row mt-3 flex h-5 max-w-lg min-w-0 items-center" data-spotify>
+	<a
+		href="https://open.spotify.com/"
+		target="_blank"
+		rel="noopener noreferrer"
+		class="spotify-link group -my-3 inline-flex min-h-11 max-w-full min-w-0 items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink"
+		data-spotify-link
+		hidden
+	>
+		<Glyph icon={spotify} size={16} brand class="shrink-0" />
+		<span class="shrink-0 font-medium text-ink/80" data-spotify-label>Last played</span>
+		<span class="shrink-0" aria-hidden="true">—</span>
+		<span class="truncate" data-spotify-track></span>
+		<span class="sr-only">(opens in Spotify, in a new tab)</span>
+	</a>
+</div>
+
+<style>
+	.spotify-link {
+		opacity: 1;
+		transition:
+			opacity 300ms ease,
+			color 150ms ease;
+	}
+	@starting-style {
+		.spotify-link {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.spotify-link {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import type { NowPlaying } from "../pages/api/now-playing";
+
+	const link = document.querySelector<HTMLAnchorElement>("[data-spotify-link]");
+	const label = link?.querySelector("[data-spotify-label]");
+	const track = link?.querySelector("[data-spotify-track]");
+	const REFRESH_MS = 60_000;
+	let shown = "";
+
+	async function update() {
+		if (!link || !label || !track) return;
+		try {
+			const res = await fetch("/api/now-playing", { headers: { accept: "application/json" } });
+			if (res.status !== 200) {
+				link.hidden = true;
+				shown = "";
+				return;
+			}
+			const t = (await res.json()) as NowPlaying;
+			if (!t.url?.startsWith("https://open.spotify.com/")) return;
+			const key = `${t.isPlaying}|${t.title}|${t.artists}|${t.url}`;
+			if (key === shown) return;
+			shown = key;
+			label.textContent = t.isPlaying ? "Now playing" : "Last played";
+			track.textContent = `${t.title} · ${t.artists}`;
+			link.href = t.url;
+			link.title = `${t.title} · ${t.artists}`;
+			link.hidden = false;
+		} catch {
+			// Network hiccup: keep whatever is showing and try again next time.
+		}
+	}
+
+	update();
+	setInterval(() => {
+		if (document.visibilityState === "visible") update();
+	}, REFRESH_MS);
+	document.addEventListener("visibilitychange", () => {
+		if (document.visibilityState === "visible") update();
+	});
+</script>

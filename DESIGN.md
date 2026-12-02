@@ -35,6 +35,8 @@ Rules:
   gradient is a functional fade mask on the skill tabs when they scroll sideways on phones.)
 - Tech logos rest as flat monochrome silhouettes and show their **brand color only on hover**
   (and always on case-study banners). Brand colors come from the logos themselves, never from the UI.
+  The one exception is the Spotify logo in the hero's "Now playing" row, which is always green, so
+  it reads as Spotify at a glance.
 - `muted` is the lightest gray allowed for text.
 
 ### Dark mode
@@ -145,6 +147,12 @@ Hidden without JavaScript.
 5. "View my work" (primary) and "Get in touch" (secondary).
 6. A row of 32px `surface` icon pills (GitHub, LinkedIn, LeetCode, Codeforces, Resume download). Each
    slides its label open on hover or focus.
+7. Spotify row (`SpotifyNowPlaying.astro`), 12px below: one `text-sm muted` line linking to the song
+   (new tab): the 16px Spotify logo in its brand green, "Now playing" or "Last played" in `ink` at 80% opacity,
+   weight 500, an em dash, then "Title · Artists", cut off with an ellipsis (max 512px). `ink` on hover.
+   Its 20px line is reserved from the start, so the hero doesn't move when it fills in; it fades in
+   (300ms) once `/api/now-playing` answers and stays hidden if there's nothing to show. It refreshes
+   every 60 seconds while the tab is visible.
 
 The right half is empty: it anchors the background's 3D shape (`data-shape-anchor`).
 
