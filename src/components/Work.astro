@@ -101,7 +101,12 @@ import { projects } from "../data/projects";
 								))}
 							</ul>
 
-							<div class="relative z-10 mt-auto flex flex-wrap items-center gap-x-4 border-t border-line pt-1 text-sm font-medium">
+							<div
+								class:list={[
+									"relative z-10 mt-auto flex flex-wrap items-center gap-x-4 border-t border-line pt-1 text-sm font-medium",
+									featured && "lg:mt-0",
+								]}
+							>
 								{p.github.map((g) => (
 									<a
 										href={g.href}

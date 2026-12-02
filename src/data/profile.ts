@@ -9,7 +9,6 @@ export default {
 	tagline: 'Building the web, making mistakes, solving problems and enjoying the coffee!!',
 	quickFacts: {
 		experience: '2+ Years',
-		projectsBuilt: '10+ Projects',
 	},
 	assets: {
 		avatar: '/avatar.webp',

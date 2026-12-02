@@ -159,10 +159,10 @@ export const projects: CaseStudy[] = data
 	.map((p) => {
 		const c = p.caseStudy!;
 		const github: { label: string; short: string; href: string }[] = [];
-		if (p.repo) github.push({ label: 'GitHub', short: 'Code', href: p.repo });
+		if (p.repo) github.push({ label: 'Code on GitHub', short: 'Code', href: p.repo });
 		if (p.repos)
 			for (const [k, v] of Object.entries(p.repos))
-				github.push({ label: `GitHub (${k})`, short: k[0].toUpperCase() + k.slice(1), href: v });
+				github.push({ label: `${k[0].toUpperCase() + k.slice(1)} code`, short: k[0].toUpperCase() + k.slice(1), href: v });
 		const image = p.image && existsSync(join(process.cwd(), 'public', p.image)) ? p.image : undefined;
 		return {
 			slug: slugify(p.title),

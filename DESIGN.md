@@ -27,8 +27,9 @@ default palette, type scale and shadows are switched off, so pages can only use 
 | `live` | `#16A34A` | The "Available for work" status dot only. Never text or fills |
 
 **Glass fills** (`global.css` components):
-- `.card-glass`: `card` at 72% (`color-mix`), so the background animation shows faintly through cards.
-- `.panel-glass`: `surface` at 72%. In dark mode the Contact panel uses `#161616` at 72%.
+- `.card-glass`: `card` at 88% (`color-mix`), so the background animation shows only faintly through cards and
+  doesn't cross the text.
+- `.panel-glass`: `surface` at 88%. In dark mode the Contact panel uses `#161616` at 88%.
 
 Rules:
 - No accent color and no decorative gradients. State changes use the gray steps above. (The only
@@ -131,7 +132,7 @@ minus 24px) with 12px side margins on phones and 20px from `md`, 56px tall, `rou
 Fully transparent at the top of the page. After 20px of scroll it fades in (200ms) to frosted glass:
 `canvas` at 70% with a 12px backdrop blur, a 1px `line` border at 60%, and `shadow-nav`. It also
 narrows to at most 960px (300ms). Under 768px the links and the Resume button move into a
-`rounded-card` dropdown (`canvas`, `line` border, `shadow-nav`, 48px rows) opened by a menu icon. It
+`rounded-card` dropdown (`canvas`, `line` border, `shadow-nav`, 48px rows) opened by a 44px menu icon button. It
 closes on link click, Escape or an outside click. A 96px spacer keeps content clear of the bar.
 
 **Theme toggle:** a `surface` pill with two 32px buttons (sun, moon; `muted`, `ink` when active or
@@ -173,7 +174,8 @@ logo (case-study tech stack). Project cards use outlined tags instead (below).
 
 **Project card** (Work): a glass card, `p-2`, that lifts 4px with `shadow-card-hover` on hover (300ms).
 The grid is one column, two from `md`. The first project is **featured**: it spans both columns, and
-from `lg` it splits 7/5 into image and text, with a `text-title` heading.
+from `lg` it splits 7/5 into image and text, with a `text-title` heading. Its text column is centered
+vertically as one block, links row included (on the other cards the links row sits at the bottom).
 - *Image well* (`ProjectVisual.astro`): `rounded-well bg-surface`.
   - **With an image:** the project image fills a 16:9 well. It is a 1600x900 WebP at
     `public/projects/<slug>.webp`, exported from the `<slug>.svg` original. It is decoded in the
@@ -195,9 +197,11 @@ from `lg` it splits 7/5 into image and text, with a `text-title` heading.
 
 **Case-study page** (`/work/[slug]`):
 - *Header:*
-  - An "All work" back pill (36px secondary).
+  - An "All work" back pill (36px secondary, with a 44px tap area).
   - Eyebrow `Case study · subtitle · year`, the `text-h1` title, and the result as an 18px `muted` line.
-  - "Visit live site" (primary) and GitHub (secondary) buttons.
+  - "Visit live site" (primary) and code buttons (secondary, GitHub glyph): "Frontend code" / "Backend code", or
+    "Code on GitHub" for a single repo. On phones they sit two per row in a grid (an odd count gives the first one
+    a full row); from `sm` they wrap in one row.
   - A glass card holding the banner well. The banner shows logos in full color; without an image the
     well is 16:10, 21:8 from `md`.
 - *Main column* (8 of 12 from `lg`), four glass cards numbered with an eyebrow:
@@ -223,7 +227,7 @@ from `lg` it splits 7/5 into image and text, with a `text-title` heading.
   category in `muted`, and a `surface` date pill.
 
 **Skill tiles:**
-- *Tabs:* pill tabs (All / Frontend / Backend / Tools / Languages, 40px tall). On phones they form one row
+- *Tabs:* pill tabs (All / Frontend / Backend / Tools / Languages, 44px tall). On phones they form one row
   that scrolls sideways, edge to edge, with no visible scrollbar and a fade at the right edge. The active
   tab is `bg-ink text-on-ink`, the others `bg-surface`. Arrow keys, Home and End move between tabs.
 - *Grid:* a centered wrap of small square `card` tiles with `rounded-tile` corners: 4 per row on phones,
@@ -239,12 +243,12 @@ from `lg` it splits 7/5 into image and text, with a `text-title` heading.
   in `muted`, and the tagline in italic `muted`.
 - *Story card* (8 of 12): eyebrow, heading and three paragraphs in `ink` at 85%.
 - *Stat cards:* three across at every width, each a glass card with the number in `text-h2` and a label
-  in `text-xs` (`text-sm` from `sm`) `muted`. They show years building software, projects built, and the
+  in `text-xs` (`text-sm` from `sm`) `muted`. They show years building software, Codeforces problems solved, and the
   technology count from `skills` in `tech.ts`.
 
 **Contact:** a centered glass panel with an eyebrow, a heading and one `muted` line, then a 48px primary
 email button with a mail icon, and "location · phone" in `muted` beneath it. Below that is a row of
-40px `canvas` profile pills with `shadow-card`: GitHub, LinkedIn, Twitter (X glyph), LeetCode and
+44px `canvas` profile pills with `shadow-card`: GitHub, LinkedIn, Twitter (X glyph), LeetCode and
 Codeforces, each with a ↗ that nudges on hover.
 
 **Footer:** `line` top border, `text-sm muted`: "© year Md. Mahbubur Rahman. Designed and built by me."
@@ -329,7 +333,7 @@ Escape, the close button or a click on the backdrop close it too.
 
 Accent colors, decorative gradients, emoji icons, skill progress bars, colored per-technology badges,
 icons inside headlines, and borders plus shadows on the same card. Frosted glass (backdrop blur)
-belongs to the navbar only. Cards and panels use the plain 72% `card-glass` / `panel-glass` fills
+belongs to the navbar only. Cards and panels use the plain 88% `card-glass` / `panel-glass` fills
 without blur.
 
 ## Touch targets
@@ -337,7 +341,8 @@ without blur.
 Every link or button is at least 44px tall. Text links inside rows (project card links, the phone
 number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the row's visual
 spacing doesn't change. Some controls stay 32px visually and get a 44px-tall hit area from a `::before`
-overlay: the hero's profile pills and the theme toggle's buttons.
+overlay: the hero's profile pills, the theme toggle's buttons and the case-study "All work" pill. The navbar's
+name link is 44px tall inside the 56px bar.
 
 ## 404 page
 

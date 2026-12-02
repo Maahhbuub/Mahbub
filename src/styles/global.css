@@ -166,10 +166,10 @@
     @apply rounded-card bg-card shadow-card;
   }
   .card-glass {
-    background-color: color-mix(in srgb, var(--color-card) 72%, transparent);
+    background-color: color-mix(in srgb, var(--color-card) 88%, transparent);
   }
   .panel-glass {
-    background-color: color-mix(in srgb, var(--color-surface) 72%, transparent);
+    background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
   }
   .card-interactive {
     @apply transition-[box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:shadow-card-hover;
