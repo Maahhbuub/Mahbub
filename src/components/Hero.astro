@@ -1,7 +1,7 @@
 ---
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowRight, Download } from "@lucide/astro";
+import { Download } from "@lucide/astro";
 import profile from "../data/profile";
 import social from "../data/social-links";
 import Glyph from "./Glyph.astro";
@@ -84,30 +84,11 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 			<SpotifyNowPlaying />
 		</div>
 
-		<div
-			class="mt-9 flex flex-wrap gap-3"
-			data-reveal
-			style="--reveal-delay: 240ms"
-		>
-			<a href="#work" class="btn btn-primary">
-				View my work
-			</a>
-			<a href="#contact" class="btn btn-secondary group">
-				Get in touch
-				<ArrowRight
-					size={16}
-					stroke-width={1.75}
-					aria-hidden="true"
-					class="transition-transform duration-150 group-hover:translate-x-0.5"
-				/>
-			</a>
-		</div>
-
 		<ul
-			class="mt-4 flex flex-wrap gap-2"
+			class="mt-6 flex flex-wrap gap-2"
 			aria-label="Profiles and resume"
 			data-reveal
-			style="--reveal-delay: 270ms"
+			style="--reveal-delay: 240ms"
 		>
 			{profiles.map((p) => (
 				<li>

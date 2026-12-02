@@ -114,8 +114,8 @@ No borders on cards (the shadow separates them). The navbar, mobile menu and foo
 
 **Buttons** (`.btn`) are pills, 44px tall, `px-5`, `text-sm` 500.
 - *Primary* (`.btn-primary`): `bg-ink text-on-ink`, hover `bg-ink-hover`.
-- *Secondary* (`.btn-secondary`): `bg-surface text-ink`, hover `bg-surface-hover`. "Get in touch" has a trailing
-  arrow that nudges 2px on hover.
+- *Secondary* (`.btn-secondary`): `bg-surface text-ink`, hover `bg-surface-hover`. A trailing arrow,
+  where there is one, nudges 2px on hover.
 - *Icon button* (`.btn-icon`): 40px circle, `text-ink`, hover `bg-surface`.
 - *Focus:* 2px `ink` outline, 2px offset. *Disabled:* 40% opacity.
 
@@ -150,9 +150,9 @@ Hidden without JavaScript.
    Its 20px line is reserved from the start, so the hero doesn't move when it fills in; it fades in
    (300ms) once `/api/now-playing` answers and stays hidden if there's nothing to show. It refreshes
    every 60 seconds while the tab is visible.
-6. "View my work" (primary) and "Get in touch" (secondary).
-7. A row of 32px `surface` icon pills (GitHub, LinkedIn, LeetCode, Codeforces, Resume download). Each
-   slides its label open on hover or focus.
+6. A row of 32px `surface` icon pills (GitHub, LinkedIn, LeetCode, Codeforces, Resume download), 24px
+   below the Spotify row. Each slides its label open on hover or focus. The hero has no buttons; the
+   navbar links lead to Work and Contact.
 
 The right half is empty: it anchors the background's 3D shape (`data-shape-anchor`).
 
