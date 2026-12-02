@@ -143,7 +143,9 @@ Hidden without JavaScript.
 height below the navbar (`min-h-[calc(100svh-6rem)]`; `svh` so it doesn't jump when a phone's address bar
 hides). The hero takes the free space with its content centered vertically; the stack row sits at the
 bottom (`pt-16 pb-10`, `md:pt-20 md:pb-12`), and "Selected work" starts just below the fold. On screens too
-short for the content (a small phone, a phone held sideways) the block grows instead of squeezing.
+short for the content the block grows instead of squeezing. On screens 700px tall or less (an iPhone SE, a
+phone held sideways) the spacing tightens: the hero drops its `pt-6` and the stack row uses `pt-8 pb-6`, so
+the first screen still fits a 375×667 phone.
 
 **Hero:** two columns from `lg`, `pt-6`. Left column, top to bottom:
 1. Status badge.
@@ -347,8 +349,8 @@ without blur.
 Every link or button is at least 44px tall. Text links inside rows (project card links, the phone
 number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the row's visual
 spacing doesn't change. Some controls stay 32px visually and get a 44px-tall hit area from a `::before`
-overlay: the hero's profile pills, the theme toggle's buttons and the case-study "All work" pill. The navbar's
-name link is 44px tall inside the 56px bar.
+overlay: the hero's profile pills, the theme toggle's buttons, the desktop navbar links (32px) and Résumé button
+(40px), and the case-study "All work" pill. The navbar's name link is 44px tall inside the 56px bar.
 
 ## 404 page
 

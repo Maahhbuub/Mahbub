@@ -36,7 +36,7 @@ const links = [
 					<li>
 						<a
 							href={l.href}
-							class="nav-link rounded-full px-3 py-1.5 text-[15px] font-medium text-ink transition-colors duration-150 hover:text-muted"
+							class="nav-link relative rounded-full px-3 py-1.5 text-[15px] font-medium text-ink transition-colors duration-150 hover:text-muted before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']"
 							data-nav-link
 						>
 							{l.label}
@@ -50,7 +50,7 @@ const links = [
 				{hasResume && (
 					<a
 						href={profile.assets.resume}
-						class="hidden size-10 items-center justify-center gap-2 rounded-full bg-ink text-[15px] leading-5 font-medium text-on-ink transition-colors duration-150 hover:bg-ink-hover md:inline-flex lg:size-auto lg:px-[18px] lg:py-2.5"
+						class="relative hidden size-10 items-center justify-center gap-2 rounded-full bg-ink before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-[''] text-[15px] leading-5 font-medium text-on-ink transition-colors duration-150 hover:bg-ink-hover md:inline-flex lg:size-auto lg:px-[18px] lg:py-2.5"
 						download
 						aria-label="Download resume"
 					>
