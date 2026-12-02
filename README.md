@@ -26,7 +26,7 @@ deployment.
 
 ## Spotify "Now playing"
 
-Under the profile links, the hero shows the song you're playing on Spotify, or the last one you
+Under the short bio, the hero shows the song you're playing on Spotify, or the last one you
 played, linking to it. It updates every minute. The browser asks `/api/now-playing`
 (`src/pages/api/now-playing.ts`), which runs on the server, so your Spotify keys never reach the
 page. Until the three variables below are set, the row stays hidden and the rest of the site works

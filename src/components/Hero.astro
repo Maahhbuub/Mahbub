@@ -80,6 +80,10 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 			{profile.shortBio}
 		</p>
 
+		<div data-reveal style="--reveal-delay: 210ms">
+			<SpotifyNowPlaying />
+		</div>
+
 		<div
 			class="mt-9 flex flex-wrap gap-3"
 			data-reveal
@@ -137,10 +141,6 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 				</li>
 			)}
 		</ul>
-
-		<div data-reveal style="--reveal-delay: 300ms">
-			<SpotifyNowPlaying />
-		</div>
 	</div>
 
 	<div
