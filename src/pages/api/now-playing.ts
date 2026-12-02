@@ -67,14 +67,12 @@ async function nowPlaying(): Promise<NowPlaying | null> {
 	const auth = await accessToken();
 
 	// What's playing right now (204 = nothing). Podcasts and ads have no track, so they fall through.
-	let paused: SpotifyTrack | null = null;
+	// A paused track counts as the last one played: Spotify only adds a track to its
+	// recently-played list after it finishes, so that list would show the one before it.
 	const current = await spotify('/me/player/currently-playing', auth);
 	if (current.status === 200) {
 		const data = (await current.json()) as { is_playing: boolean; item: SpotifyTrack | null };
-		if (data.item && data.item.type === 'track') {
-			if (data.is_playing) return toNowPlaying(data.item, true);
-			paused = data.item;
-		}
+		if (data.item && data.item.type === 'track') return toNowPlaying(data.item, data.is_playing);
 	} else if (current.status !== 204) {
 		throw new Error(`Spotify currently-playing failed: ${current.status}`);
 	}
@@ -83,7 +81,7 @@ async function nowPlaying(): Promise<NowPlaying | null> {
 	const recent = await spotify('/me/player/recently-played?limit=1', auth);
 	if (!recent.ok) throw new Error(`Spotify recently-played failed: ${recent.status}`);
 	const data = (await recent.json()) as { items: { track: SpotifyTrack }[] };
-	const last = data.items[0]?.track ?? paused;
+	const last = data.items[0]?.track;
 	return last ? toNowPlaying(last, false) : null;
 }
 
@@ -98,8 +96,9 @@ export const GET: APIRoute = async () => {
 			headers: { 'Content-Type': 'application/json', ...cache(track.isPlaying ? 30 : 60) },
 		});
 	} catch (error) {
+		// A failure, not "nothing to show": the browser keeps the track it has, and the CDN doesn't cache it
 		console.error(error);
-		return new Response(null, { status: 204, headers: cache(30) });
+		return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
 	}
 };
 

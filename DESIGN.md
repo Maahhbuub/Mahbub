@@ -158,7 +158,8 @@ the first screen still fits a 375×667 phone.
    weight 500, an em dash, then "Title · Artists", cut off with an ellipsis (max 512px). `ink` on hover.
    Its 20px line is reserved from the start, so the hero doesn't move when it fills in; it fades in
    (300ms) once `/api/now-playing` answers and stays hidden if there's nothing to show. It refreshes
-   every 60 seconds while the tab is visible.
+   every 60 seconds while the tab is visible. A failed check (Spotify down, network error) leaves the
+   current song in place. A paused song counts as "Last played".
 6. A row of 32px `surface` icon pills (GitHub, LinkedIn, LeetCode, Codeforces, Resume download), 24px
    below the Spotify row. Each slides its label open on hover or focus. The hero has no buttons; the
    navbar links lead to Work and Contact.

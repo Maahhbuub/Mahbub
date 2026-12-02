@@ -52,11 +52,13 @@ import { spotify } from "../data/tech";
 		if (!link || !label || !track) return;
 		try {
 			const res = await fetch("/api/now-playing", { headers: { accept: "application/json" } });
-			if (res.status !== 200) {
+			// 204 = nothing to show; any other failure keeps whatever is showing until the next check
+			if (res.status === 204) {
 				link.hidden = true;
 				shown = "";
 				return;
 			}
+			if (!res.ok) return;
 			const t = (await res.json()) as NowPlaying;
 			if (!t.url?.startsWith("https://open.spotify.com/")) return;
 			const key = `${t.isPlaying}|${t.title}|${t.artists}|${t.url}`;
@@ -68,7 +70,7 @@ import { spotify } from "../data/tech";
 			link.title = `${t.title} · ${t.artists}`;
 			link.hidden = false;
 		} catch {
-			// Network hiccup: keep whatever is showing and try again next time.
+			// Network hiccup or bad response: keep whatever is showing and try again next time.
 		}
 	}
 
