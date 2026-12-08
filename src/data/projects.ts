@@ -36,6 +36,46 @@ interface Project {
 
 const data: Project[] = [
 	{
+		title: 'Shareway',
+		subtitle: 'Rickshaw Sharing App for University Students',
+		year: '2026',
+		features: [
+			'Mobile app in Expo and React Native with file-based routing, TanStack Query for server state and Axios with automatic access-token refresh',
+			'Instant two-person ride joining with no approval step, made race-safe by an atomic conditional update: 10 parallel joins give exactly one success',
+			'One active ride per student enforced with row locks, and women-only or men-only rides enforced inside the join itself, not only in the feed',
+			'Live ride feed per pickup spot and direction over Socket.IO, sent only to students allowed to join each ride, plus chat between the two riders',
+			'Signup limited to verified university emails, with 6-digit codes hashed in Redis, rotating refresh tokens with reuse detection and Redis rate limits on auth routes',
+			'Stored notifications with unread counts and Expo push notifications, sent only after the database transaction commits',
+		],
+		architecture: [
+			{
+				layer: 'Mobile',
+				detail: 'Expo and React Native app in TypeScript, styled with NativeWind, built as Android APKs with EAS Build',
+			},
+			{
+				layer: 'Backend',
+				detail: 'Express 5 REST API in TypeScript with Zod validation, JWT auth and Socket.IO on the same port, hosted on Render',
+			},
+			{ layer: 'Database', detail: 'PostgreSQL on Neon via Prisma, with row locks and atomic updates for ride joins' },
+			{ layer: 'Cache', detail: 'Redis on Upstash for one-time codes, rate limits and cached pickup spots' },
+		],
+		techStack: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Socket.IO', 'Express.js', 'Prisma'],
+		liveUrl: null,
+		image: '/projects/shareway.webp',
+		caseStudy: {
+			result: 'Students pair up to share a rickshaw to campus and split the fare',
+			problem:
+				'Students at UIU take rickshaws between campus and nearby pickup spots, often alone and at full fare. Shareway lets one student post a ride and another join it, so two people split the fare and travel together.',
+			role: 'Built it end to end: the Expo mobile app, the Express and Socket.IO backend, the PostgreSQL schema and the beta deployment.',
+			outcome: [
+				'Race-safe joins: 10 concurrent join requests give exactly one success.',
+				'Live feed, ride updates and chat over Socket.IO, with the REST API as the source of truth.',
+				'Push and in-app notifications that open the screen they are about.',
+				'Beta running on Render, Neon and Upstash, with Android builds from EAS.',
+			],
+		},
+	},
+	{
 		title: 'Zippify',
 		subtitle: 'A URL Shortener',
 		year: '2025',

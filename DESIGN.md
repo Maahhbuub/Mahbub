@@ -73,7 +73,6 @@ Same token names, new values, so components rarely need `dark:` classes:
 | `text-display` | `min(10.5vw, 72px)` / 1 (`clamp(56px, 5.4vw, 68px)` at `lg`) | 650 | −1.5px | Hero headline only |
 | `text-h1` | 40→60 fluid / 1.05 | 650 | −0.6px | Case-study title, 404 headline |
 | `text-h2` | 32→44 fluid / 1.1 | 650 | −0.4px | Section headings, stat numbers, next-project title |
-| `text-title` | 28 / 1.25 | 650 | −0.3px | Featured project card title, `lg`+ only (`text-h3` below) |
 | `text-h3` | 20 / 1.3 | 600 | −0.2px | Card titles, case-study block headings |
 | `text-lead` | 20 / 1.5 | 400 | 0 | 404 subtitle, `muted` |
 | `text-base` | 16 / 1.6 | 400 | 0 | Body and section intros |
@@ -182,9 +181,8 @@ the page.
 logo (case-study tech stack). Project cards use outlined tags instead (below).
 
 **Project card** (Work): a glass card, `p-2`, that lifts 4px with `shadow-card-hover` on hover (300ms).
-The grid is one column, two from `md`. The first project is **featured**: it spans both columns, and
-from `lg` it splits 7/5 into image and text, with a `text-title` heading. Its text column is centered
-vertically as one block, links row included (on the other cards the links row sits at the bottom).
+The grid is one column, two from `md`. Every card has the same layout: image on top, text below, a
+`text-h3` heading and the links row at the bottom.
 - *Image well* (`ProjectVisual.astro`): `rounded-well bg-surface`.
   - **With an image:** the project image fills a 16:9 well. It is a 1600x900 WebP at
     `public/projects/<slug>.webp`, exported from the `<slug>.svg` original. It is decoded in the

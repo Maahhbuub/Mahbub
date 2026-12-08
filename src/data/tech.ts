@@ -3,6 +3,7 @@ import {
 	siPrisma, siExpress, siTailwindcss, siDocker, siPython, siCplusplus, siMysql, siGit,
 	siFirebase, siSupabase, siPhp, siEjs, siCloudinary, siBootstrap, siPostman, siC,
 	siOpenjdk, siHtml5, siCss, siMongoose, siGithub, siLeetcode, siCodeforces, siX, siSpotify,
+	siExpo, siSocketdotio,
 } from 'simple-icons';
 
 export interface Glyph {
@@ -52,6 +53,8 @@ const byName: Record<string, Glyph> = {
 	HTML: siHtml5,
 	CSS: siCss,
 	Mongoose: siMongoose,
+	Expo: siExpo,
+	'Socket.IO': siSocketdotio,
 };
 
 export const glyph = (name: string): Glyph | undefined => byName[name];
