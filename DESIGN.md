@@ -330,22 +330,26 @@ oneko on the reference site (ramx.in), with tap support added.
 
 **Snowfall** (`src/components/Snowfall.astro`, mounted in `Base.astro` on every page when `enabled` in
 `src/data/snow.ts`): a fixed full-screen canvas over the content and under the navbar (`z-index: 40`,
-no pointer events, `aria-hidden`). Flakes are small, lumpy, irregular blobs with soft edges, in many
-sizes, like real falling snow (no crystal shapes, no perfect circles). There are 12 shapes, drawn
-once per theme from a seeded random: 8 fairly crisp and 4 out of focus (used for far flakes and some
-of the nearest). Each flake has its own angle, a slight stretch and a slow tumble.
-- **Depth:** most flakes are far away: small, slow and fainter. Near flakes are bigger (up to about
-  10px across), brighter and look faster (parallax).
-- **Motion:** each flake swings side to side, falling fastest in the middle of its swing, with a
-  slower wobble on top so no two swings repeat. A shifting breeze and gusts that come and go roll
-  across the screen as a wave, and flakes catch up with the wind with some inertia.
+no pointer events, `aria-hidden`). It aims to look like snow filmed by a camera:
+- **Flakes:** small, lumpy, irregular blobs, lacy and partly see-through with a denser middle (no
+  crystal shapes, no perfect circles). 12 shapes, drawn once per theme from a seeded random: 8 fairly
+  crisp and 4 out of focus (far flakes and some of the nearest), each with a slight squash.
+- **Depth:** far flakes are tiny, slow and dim; near ones are bigger, brighter and faster
+  (parallax). About 4% are big, soft, see-through discs passing right in front of the "lens". Flakes
+  are drawn far to near, so near ones pass in front.
+- **Motion blur:** each flake is stretched along its direction of travel by about the distance it
+  moves in a frame, as a camera sees falling snow.
+- **Air:** a shifting breeze (drifting slightly right) and gusts that come and go, rolling across the
+  screen as a wave; slow eddies that carry nearby flakes together, swirl them and now and then lift
+  them; and each flake's own small flutter. Flakes follow the air with some inertia. Near flakes
+  twinkle slightly as they tumble.
 - **Settings** in `src/data/snow.ts`: `enabled` (off removes the canvas and its script), `density`
   (1 is about 75 flakes on a phone, 165 at 1440×900, 215 at 1920×1080 and 300 at 2560×1440; it grows
   more slowly than the window area so big screens aren't crowded; 40 to 400), and `interactive`.
-- **Interaction:** flakes swirl away from the pointer (or a finger while touching); near flakes shift
-  more than far ones as the page scrolls.
-- **Look:** white in dark mode; light icy blue (`rgb(140 172 214)`) at 80% in light mode, where white
-  would vanish. It switches with the theme.
+- **Interaction:** flakes swirl away from the pointer (or a finger while touching), except the
+  foreground discs; near flakes shift more than far ones as the page scrolls.
+- **Look:** white in dark mode; icy blue (`rgb(120 155 205)`) in light mode, where white would
+  vanish, with the foreground discs at 55%. It switches with the theme.
 - **Speed:** steps in 60fps units, so it falls at the same speed on 120Hz screens.
 - **Reduced motion / no JavaScript:** it isn't shown.
 
