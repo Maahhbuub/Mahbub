@@ -2,10 +2,12 @@
 import "../styles/global.css";
 import ScrollBackground from "../components/ScrollBackground.astro";
 import PetPicker from "../components/PetPicker.astro";
+import Snowfall from "../components/Snowfall.astro";
 import profile from "../data/profile";
 import social from "../data/social-links";
 import contact from "../data/contact";
 import pet from "../data/pet";
+import snow from "../data/snow";
 
 interface Props {
 	title?: string;
@@ -124,6 +126,7 @@ const personLd = {
 		</a>
 		<ScrollBackground />
 		<slot />
+		{snow.enabled && <Snowfall />}
 		{pet.enabled && (
 			<>
 				<PetPicker />

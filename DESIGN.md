@@ -328,6 +328,20 @@ oneko on the reference site (ramx.in), with tap support added.
 - **Look:** the original sprites at full strength in both themes.
 - **Reduced motion:** it isn't shown under `prefers-reduced-motion`.
 
+**Snowfall** (`src/components/Snowfall.astro`, mounted in `Base.astro` on every page when `enabled` in
+`src/data/snow.ts`): a fixed full-screen canvas over the content and under the navbar (`z-index: 40`,
+no pointer events, `aria-hidden`). Flakes have depth: near ones are six-armed dendrite crystals or soft
+clumps that spin, tumble (foreshortened) and glint; far ones are small, slow, faint specks. A gentle
+wind sways them all.
+- **Settings** in `src/data/snow.ts`: `enabled` (off removes the canvas and its script), `density`
+  (1 is about 230 flakes on a 1920×1080 window, scaled by window area, 40 to 320), and `interactive`.
+- **Interaction:** flakes swirl away from the pointer (or a finger while touching) and spin faster in
+  its turbulence; near flakes shift more than far ones as the page scrolls.
+- **Look:** white ice with a pale blue glow in dark mode; steel blue (`rgb(96 128 172)`) in light mode,
+  where white would vanish. It switches with the theme.
+- **Speed:** steps in 60fps units, so it falls at the same speed on 120Hz screens.
+- **Reduced motion / no JavaScript:** it isn't shown.
+
 **Pet picker** (`src/components/PetPicker.astro`, a modal `<dialog>`, focused itself on open): a `card`, `rounded-card`,
 `shadow-nav`, at most 384px wide (20px from the screen edges on phones), over a 35% black backdrop.
 A `text-h3` "Choose your pet", a `text-sm muted` hint, and a 40px close icon button. Below, three
