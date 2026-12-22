@@ -30,31 +30,43 @@ import snow from "../data/snow";
 </style>
 
 <script>
-	type Kind = "crystalA" | "crystalB" | "clump" | "speck";
-	type Palette = { ink: string; glow: string; alpha: number };
+	type Palette = { ink: string; alpha: number };
 	type Flake = {
 		x: number;
 		y: number;
-		z: number;
-		kind: Kind;
+		z: number; // depth: 0.15 far … 1 near
 		radius: number;
-		speedY: number;
-		swayAmp: number;
-		swayFreq: number;
-		phase: number;
+		variant: number;
+		aspect: number; // slight stretch, so it isn't a perfect circle
 		spin: number;
 		spinSpeed: number;
-		tilt: number;
-		tiltSpeed: number;
-		vx: number;
-		vy: number;
 		opacity: number;
+		fall: number; // fall speed, px per 60fps frame
+		response: number; // how quickly it catches up with the wind (inertia)
+		flutterAmp: number;
+		flutterFreq: number;
+		phase: number;
+		phase2: number;
+		vx: number; // velocity from wind and flutter
+		ix: number; // push from the pointer, decays
+		iy: number;
 	};
 
-	// Dark: white ice. Light: cool steel blue, since white flakes vanish on the white page.
+	// Dark: white. Light: icy blue, since white flakes vanish on the white page.
 	const PALETTES: Record<"dark" | "light", Palette> = {
-		dark: { ink: "255, 255, 255", glow: "220, 240, 255", alpha: 0.9 },
-		light: { ink: "96, 128, 172", glow: "140, 170, 210", alpha: 0.95 },
+		dark: { ink: "255, 255, 255", alpha: 0.95 },
+		light: { ink: "140, 172, 214", alpha: 0.8 },
+	};
+
+	const CRISP = 8; // sprites 0–7 have fairly sharp edges; the rest are out of focus
+	const SOFT = 4;
+
+	// Seeded random, so both themes draw the same set of flake shapes.
+	const seeded = (seed: number) => () => {
+		seed = (seed + 0x6d2b79f5) | 0;
+		let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 	};
 
 	const canvas = document.querySelector<HTMLCanvasElement>("[data-snowfall]");
@@ -68,102 +80,65 @@ import snow from "../data/snow";
 			"(prefers-reduced-motion: reduce)",
 		);
 
-		// ---- Sprites -------------------------------------------------------
-		const makeCanvas = (size: number) => {
-			const off = document.createElement("canvas");
-			off.width = off.height = size * 2;
-			return [off, off.getContext("2d")!] as const;
-		};
+		// ---- Sprites: lumpy, irregular flakes with soft edges ---------------------
+		// Each is a wobbly outline with a few bumps, blurred by drawing only its shadow
+		// (the shape itself is drawn off-canvas), which works in every browser.
+		const SPRITE = 16; // half-size of a sprite canvas
+		const SHAPE = 9.5; // rough radius of the shape inside it
+		const flakeSprite = (rand: () => number, blur: number) => {
+			const c = document.createElement("canvas");
+			c.width = c.height = SPRITE * 2;
+			const o = c.getContext("2d")!;
+			const shift = 200;
+			o.shadowColor = `rgba(${palette.ink}, 1)`;
+			o.shadowBlur = blur;
+			o.shadowOffsetX = shift;
+			o.fillStyle = "#000";
+			const cx = SPRITE - shift;
+			const cy = SPRITE;
 
-		// A six-armed dendrite crystal; variant 1 adds a small plate detail.
-		const crystal = (size: number, variant: 0 | 1, p: Palette) => {
-			const [off, o] = makeCanvas(size);
-			o.translate(size, size);
-			const glow = o.createRadialGradient(0, 0, 0, 0, 0, size * 0.95);
-			glow.addColorStop(0, `rgba(${p.glow}, 0.45)`);
-			glow.addColorStop(0.5, `rgba(${p.glow}, 0.12)`);
-			glow.addColorStop(1, `rgba(${p.glow}, 0)`);
-			o.fillStyle = glow;
-			o.beginPath();
-			o.arc(0, 0, size * 0.95, 0, Math.PI * 2);
-			o.fill();
-
-			o.strokeStyle = `rgba(${p.ink}, 0.95)`;
-			o.lineCap = "round";
-			o.lineWidth = Math.max(1, size * 0.065);
-			const arm = size * 0.78;
-			const [b1, b2, l1, l2] =
-				variant === 0 ? [0.42, 0.7, 0.32, 0.22] : [0.35, 0.65, 0.38, 0.24];
-			const branch = (at: number, len: number) => {
-				o.moveTo(0, -arm * at);
-				o.lineTo(-arm * len * 0.6, -arm * (at + len * 0.7));
-				o.moveTo(0, -arm * at);
-				o.lineTo(arm * len * 0.6, -arm * (at + len * 0.7));
-			};
-			for (let i = 0; i < 6; i++) {
-				o.save();
-				o.rotate((Math.PI / 3) * i);
-				o.beginPath();
-				o.moveTo(0, 0);
-				o.lineTo(0, -arm);
-				branch(b1, l1);
-				branch(b2, l2);
-				if (variant === 1) {
-					o.moveTo(0, -arm * 0.25);
-					o.lineTo(arm * 0.14, -arm * 0.18);
-				}
-				o.stroke();
-				o.restore();
+			const n = 7 + Math.floor(rand() * 5);
+			const pts: [number, number][] = [];
+			for (let i = 0; i < n; i++) {
+				const a = (i / n) * Math.PI * 2 + (rand() - 0.5) * 0.5;
+				const r = SHAPE * (0.7 + rand() * 0.4);
+				pts.push([Math.cos(a) * r, Math.sin(a) * r]);
 			}
-			return off;
-		};
-
-		// An irregular snow clump made of overlapping soft lobes.
-		const clump = (size: number, p: Palette) => {
-			const [off, o] = makeCanvas(size);
-			o.translate(size, size);
-			for (let i = 0; i < 5; i++) {
-				const angle = (Math.PI * 2 * i) / 5 + i * 0.4;
-				const r = size * (0.35 + (i % 2) * 0.12);
-				const cx = Math.cos(angle) * size * 0.22;
-				const cy = Math.sin(angle) * size * 0.22;
-				const g = o.createRadialGradient(cx, cy, 0, cx, cy, r);
-				g.addColorStop(0, `rgba(${p.ink}, 0.95)`);
-				g.addColorStop(0.6, `rgba(${p.glow}, 0.65)`);
-				g.addColorStop(1, `rgba(${p.glow}, 0)`);
-				o.fillStyle = g;
-				o.beginPath();
-				o.arc(cx, cy, r, 0, Math.PI * 2);
-				o.fill();
-			}
-			return off;
-		};
-
-		// A soft round speck for distant flakes.
-		const speck = (size: number, p: Palette) => {
-			const [off, o] = makeCanvas(size);
-			const g = o.createRadialGradient(size, size, 0, size, size, size);
-			g.addColorStop(0, `rgba(${p.ink}, 1)`);
-			g.addColorStop(0.55, `rgba(${p.glow}, 0.8)`);
-			g.addColorStop(1, `rgba(${p.glow}, 0)`);
-			o.fillStyle = g;
+			const mid = (p: [number, number], q: [number, number]) => [
+				(p[0] + q[0]) / 2,
+				(p[1] + q[1]) / 2,
+			];
 			o.beginPath();
-			o.arc(size, size, size, 0, Math.PI * 2);
+			const start = mid(pts[n - 1], pts[0]);
+			o.moveTo(cx + start[0], cy + start[1]);
+			for (let i = 0; i < n; i++) {
+				const p = pts[i];
+				const m = mid(p, pts[(i + 1) % n]);
+				o.quadraticCurveTo(cx + p[0], cy + p[1], cx + m[0], cy + m[1]);
+			}
+			const bumps = 1 + Math.floor(rand() * 3);
+			for (let i = 0; i < bumps; i++) {
+				const a = rand() * Math.PI * 2;
+				const d = SHAPE * (0.55 + rand() * 0.25);
+				const r = SHAPE * (0.25 + rand() * 0.2);
+				const bx = cx + Math.cos(a) * d;
+				const by = cy + Math.sin(a) * d;
+				o.moveTo(bx + r, by);
+				o.arc(bx, by, r, 0, Math.PI * 2);
+			}
 			o.fill();
-			return off;
+			return c;
 		};
 
 		let palette: Palette = PALETTES.dark;
-		let sprites: Record<Kind, HTMLCanvasElement>;
+		let sprites: HTMLCanvasElement[] = [];
 		const buildSprites = () => {
 			palette =
 				root.dataset.theme === "dark" ? PALETTES.dark : PALETTES.light;
-			sprites = {
-				crystalA: crystal(24, 0, palette),
-				crystalB: crystal(24, 1, palette),
-				clump: clump(16, palette),
-				speck: speck(10, palette),
-			};
+			const rand = seeded(11);
+			sprites = Array.from({ length: CRISP + SOFT }, (_, i) =>
+				flakeSprite(rand, i < CRISP ? 2.2 + rand() * 1.2 : 4 + rand() * 1.5),
+			);
 		};
 		buildSprites();
 
@@ -177,59 +152,53 @@ import snow from "../data/snow";
 			height = window.innerHeight;
 			canvas.width = Math.floor(width * dpr);
 			canvas.height = Math.floor(height * dpr);
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		};
 		resize();
 
 		// ---- Flakes ------------------------------------------------------------
+		const between = (a: number, b: number) => a + Math.random() * (b - a);
+
 		const makeFlake = (y = Math.random() * height): Flake => {
-			// Most flakes are far away (small, slow, faint); a few are close crystals.
-			const z = Math.pow(Math.random(), 2.1) * 0.85 + 0.15;
-			let kind: Kind, radius: number;
-			if (z > 0.62) {
-				const pick = Math.random();
-				if (pick < 0.45) {
-					kind = "crystalA";
-					radius = z * 6.2 + 2.2;
-				} else if (pick < 0.8) {
-					kind = "crystalB";
-					radius = z * 6 + 2;
-				} else {
-					kind = "clump";
-					radius = z * 4.2 + 1.5;
-				}
-			} else if (z > 0.38) {
-				kind = Math.random() < 0.6 ? "clump" : "speck";
-				radius = z * 3.2 + 0.9;
-			} else {
-				kind = "speck";
-				radius = z * 2.4 + 0.5;
-			}
+			// Most flakes are far away: small, slow and fainter. A few near ones are big.
+			const z = Math.pow(Math.random(), 1.6) * 0.85 + 0.15;
+			// Far flakes and some of the nearest are out of focus.
+			const soft = z < 0.3 || (z > 0.9 && Math.random() < 0.4);
 			return {
 				x: Math.random() * width,
 				y,
 				z,
-				kind,
-				radius,
-				speedY: z * 1.55 + 0.28,
-				swayAmp: (1.1 - z) * 0.65 + 0.2,
-				swayFreq: Math.random() * 0.018 + 0.007,
-				phase: Math.random() * Math.PI * 2,
+				radius: Math.max(0.8, 0.6 + z * 4 + between(-0.3, 0.5)),
+				variant: soft
+					? CRISP + Math.floor(Math.random() * SOFT)
+					: Math.floor(Math.random() * CRISP),
+				aspect: between(0.78, 1),
 				spin: Math.random() * Math.PI * 2,
-				spinSpeed: (Math.random() - 0.5) * 0.035,
-				tilt: Math.random() * Math.PI * 2,
-				tiltSpeed: Math.random() * 0.04 + 0.015,
+				spinSpeed: (Math.random() - 0.5) * 0.02,
+				opacity: Math.min(1, 0.4 + z * 0.55 + between(0, 0.12)),
+				// Near flakes look faster (parallax).
+				fall: (z * 1.4 + 0.3) * between(0.85, 1.15),
+				response: between(0.015, 0.045),
+				flutterAmp: 0.35 * (0.4 + z * 0.8) * between(0.6, 1.3),
+				flutterFreq: between(0.012, 0.035),
+				phase: Math.random() * Math.PI * 2,
+				phase2: Math.random() * Math.PI * 2,
 				vx: 0,
-				vy: 0,
-				opacity: z * 0.78 + 0.18,
+				ix: 0,
+				iy: 0,
 			};
 		};
 
+		// Grows more slowly than the screen area, so big screens don't get a blizzard:
+		// about 75 flakes on a phone, 165 on a 1440×900 laptop, 215 at 1920×1080 and
+		// 300 at 2560×1440.
 		const targetCount = () =>
 			Math.round(
 				Math.min(
-					320,
-					Math.max(40, ((width * height) / 9000) * density),
+					400,
+					Math.max(
+						40,
+						0.0512 * Math.pow(width * height, 0.574) * density,
+					),
 				),
 			);
 		const flakes: Flake[] = [];
@@ -279,8 +248,23 @@ import snow from "../data/snow";
 			);
 		}
 
+		// ---- Wind --------------------------------------------------------------
+		// A slowly shifting breeze plus gusts that come and go. The gust rolls across
+		// the screen as a wave, so flakes at different heights don't move in lockstep.
+		const windAt = (t: number, y: number) => {
+			const breeze =
+				Math.sin(t * 0.0021) * 0.28 +
+				Math.sin(t * 0.0057 + 1.3) * 0.14 +
+				Math.sin(t * 0.013 + 4.1) * 0.06;
+			const gust =
+				Math.pow(Math.max(0, Math.sin(t * 0.0011 + 2)), 4) *
+				1.1 *
+				Math.sign(Math.sin(t * 0.00037 + 0.5) || 1);
+			return breeze + gust * (0.65 + 0.35 * Math.sin(y * 0.006 - t * 0.02));
+		};
+
 		// ---- Animation ---------------------------------------------------------
-		let time = 0;
+		let time = Math.random() * 10000;
 		let last = 0;
 		let rafId = 0;
 
@@ -290,11 +274,10 @@ import snow from "../data/snow";
 			last = now;
 			time += dt;
 
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 			ctx.clearRect(0, 0, width, height);
-			const wind =
-				Math.sin(time * 0.004) * 0.3 + Math.sin(time * 0.011) * 0.12;
 			const pointerDamp = Math.pow(0.9, dt);
-			const flakeDamp = Math.pow(0.94, dt);
+			const pushDamp = Math.pow(0.94, dt);
 			pointer.vx *= pointerDamp;
 			pointer.vy *= pointerDamp;
 			// Near flakes move more with the page than far ones, for depth.
@@ -311,50 +294,50 @@ import snow from "../data/snow";
 						const falloff = (1 - dist / reach) ** 2 * f.z * dt;
 						const nx = dx / dist;
 						const ny = dy / dist;
-						f.vx += (nx * 0.35 + pointer.vx * 0.18 - ny * 0.35) * falloff;
-						f.vy += (ny * 0.25 + pointer.vy * 0.18 + nx * 0.35) * falloff;
+						f.ix += (nx * 0.35 + pointer.vx * 0.18 - ny * 0.35) * falloff;
+						f.iy += (ny * 0.25 + pointer.vy * 0.18 + nx * 0.35) * falloff;
 					}
 				}
-				f.vx *= flakeDamp;
-				f.vy *= flakeDamp;
+				f.ix *= pushDamp;
+				f.iy *= pushDamp;
 
-				const sway = Math.sin(time * f.swayFreq + f.phase) * f.swayAmp;
-				f.x += (sway + wind * f.z + f.vx) * dt;
-				f.y += (f.speedY + f.vy) * dt - scroll * f.z * 0.25;
+				// Flutter: a side-to-side swing with a second, slower wobble on top, so no
+				// two swings are the same. A flake falls fastest in the middle of its swing.
+				f.phase += f.flutterFreq * dt;
+				f.phase2 += f.flutterFreq * 0.43 * dt;
+				const flutter =
+					(Math.sin(f.phase) + Math.sin(f.phase2) * 0.45) * f.flutterAmp;
+				const wind = windAt(time, f.y) * (0.35 + f.z * 0.75);
+				f.vx += (wind + flutter - f.vx) * f.response * 2 * dt;
+				const fall = f.fall * (0.8 + 0.2 * Math.cos(2 * f.phase));
 
-				// Crystals spin faster when caught in the pointer's turbulence.
-				const turbulence = Math.hypot(f.vx, f.vy);
-				f.spin +=
-					(f.spinSpeed + turbulence * 0.025 * Math.sign(f.spinSpeed || 1)) *
-					dt;
-				f.tilt += f.tiltSpeed * dt;
+				f.spin += (f.spinSpeed + f.ix * 0.01) * dt;
+				f.x += (f.vx + f.ix) * dt;
+				f.y += (fall + f.iy) * dt - scroll * f.z * 0.25;
 
 				const edge = f.radius * 2;
 				if (f.y > height + edge) {
 					f.y = -edge;
 					f.x = Math.random() * width;
-					f.vx = f.vy = 0;
+					f.ix = f.iy = 0;
 				} else if (f.y < -edge * 1.5) {
 					f.y = height + edge;
 				}
 				if (f.x > width + edge) f.x = -edge;
 				else if (f.x < -edge) f.x = width + edge;
 
-				// A glint as a near crystal's flat face catches the light.
-				const glint =
-					f.z > 0.62 ? Math.max(0, Math.sin(f.tilt)) ** 8 * 0.25 : 0;
-				const squash = 0.55 + Math.abs(Math.cos(f.tilt)) * 0.45;
-
-				ctx.globalAlpha = Math.min(1, (f.opacity + glint) * palette.alpha);
+				// The sprite is bigger than its shape, so scale it so the shape is ~radius.
+				const half = f.radius * (SPRITE / SHAPE);
 				const cos = Math.cos(f.spin) * dpr;
 				const sin = Math.sin(f.spin) * dpr;
+				ctx.globalAlpha = f.opacity * palette.alpha;
 				ctx.setTransform(cos, sin, -sin, cos, f.x * dpr, f.y * dpr);
 				ctx.drawImage(
-					sprites[f.kind],
-					-f.radius,
-					-f.radius * squash,
-					f.radius * 2,
-					f.radius * 2 * squash,
+					sprites[f.variant],
+					-half,
+					-half * f.aspect,
+					half * 2,
+					half * 2 * f.aspect,
 				);
 			}
 			ctx.globalAlpha = 1;
@@ -371,6 +354,7 @@ import snow from "../data/snow";
 		const stop = () => {
 			cancelAnimationFrame(rafId);
 			rafId = 0;
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 			ctx.clearRect(0, 0, width, height);
 		};
 

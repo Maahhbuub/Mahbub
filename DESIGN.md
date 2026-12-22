@@ -330,15 +330,22 @@ oneko on the reference site (ramx.in), with tap support added.
 
 **Snowfall** (`src/components/Snowfall.astro`, mounted in `Base.astro` on every page when `enabled` in
 `src/data/snow.ts`): a fixed full-screen canvas over the content and under the navbar (`z-index: 40`,
-no pointer events, `aria-hidden`). Flakes have depth: near ones are six-armed dendrite crystals or soft
-clumps that spin, tumble (foreshortened) and glint; far ones are small, slow, faint specks. A gentle
-wind sways them all.
+no pointer events, `aria-hidden`). Flakes are small, lumpy, irregular blobs with soft edges, in many
+sizes, like real falling snow (no crystal shapes, no perfect circles). There are 12 shapes, drawn
+once per theme from a seeded random: 8 fairly crisp and 4 out of focus (used for far flakes and some
+of the nearest). Each flake has its own angle, a slight stretch and a slow tumble.
+- **Depth:** most flakes are far away: small, slow and fainter. Near flakes are bigger (up to about
+  10px across), brighter and look faster (parallax).
+- **Motion:** each flake swings side to side, falling fastest in the middle of its swing, with a
+  slower wobble on top so no two swings repeat. A shifting breeze and gusts that come and go roll
+  across the screen as a wave, and flakes catch up with the wind with some inertia.
 - **Settings** in `src/data/snow.ts`: `enabled` (off removes the canvas and its script), `density`
-  (1 is about 230 flakes on a 1920×1080 window, scaled by window area, 40 to 320), and `interactive`.
-- **Interaction:** flakes swirl away from the pointer (or a finger while touching) and spin faster in
-  its turbulence; near flakes shift more than far ones as the page scrolls.
-- **Look:** white ice with a pale blue glow in dark mode; steel blue (`rgb(96 128 172)`) in light mode,
-  where white would vanish. It switches with the theme.
+  (1 is about 75 flakes on a phone, 165 at 1440×900, 215 at 1920×1080 and 300 at 2560×1440; it grows
+  more slowly than the window area so big screens aren't crowded; 40 to 400), and `interactive`.
+- **Interaction:** flakes swirl away from the pointer (or a finger while touching); near flakes shift
+  more than far ones as the page scrolls.
+- **Look:** white in dark mode; light icy blue (`rgb(140 172 214)`) at 80% in light mode, where white
+  would vanish. It switches with the theme.
 - **Speed:** steps in 60fps units, so it falls at the same speed on 120Hz screens.
 - **Reduced motion / no JavaScript:** it isn't shown.
 
