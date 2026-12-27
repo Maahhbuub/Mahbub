@@ -20,7 +20,7 @@ const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));
 ---
 
 <section
-	class="container-page pt-16 pb-10 md:pt-20 md:pb-12 [@media(max-height:700px)]:pt-8 [@media(max-height:700px)]:pb-6"
+	class="container-page pt-16 pb-10 md:pt-20 md:pb-12 [@media(max-height:700px)]:pt-5 [@media(max-height:700px)]:pb-5"
 	aria-labelledby="stack-title"
 	data-reveal
 	style="--reveal-delay: 360ms"
@@ -28,7 +28,7 @@ const logos = names.map((n) => ({ name: n, icon: glyph(n)! }));
 	<h2 id="stack-title" class="eyebrow text-center">
 		My everyday stack
 	</h2>
-	<ul class="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-7 md:gap-x-12">
+	<ul class="mx-auto mt-8 [@media(max-height:700px)]:mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-7 [@media(max-height:700px)]:gap-y-4 md:gap-x-12">
 		{logos.map((l) => (
 			<li class="stack-item" title={l.name}>
 				<Glyph icon={l.icon} size={28} brand class="stack-logo" />

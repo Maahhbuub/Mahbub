@@ -1,15 +1,15 @@
 ---
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { Download } from "@lucide/astro";
+import { FileText } from "@lucide/astro";
 import profile from "../data/profile";
 import social from "../data/social-links";
 import Glyph from "./Glyph.astro";
 import SpotifyNowPlaying from "./SpotifyNowPlaying.astro";
 import { codeforces, github, leetcode, linkedin } from "../data/tech";
 
+const githubUrl = social.find((s) => s.platform === "GitHub")?.url;
 const profileIcons = {
-	GitHub: github,
 	LinkedIn: linkedin,
 	LeetCode: leetcode,
 	Codeforces: codeforces,
@@ -44,7 +44,7 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 		</p>
 
 		<h1
-			class="mt-6 text-display whitespace-nowrap lg:text-[clamp(3.5rem,5.4vw,4.25rem)]"
+			class="mt-6 [@media(max-height:700px)]:mt-4 text-display whitespace-nowrap lg:text-[clamp(3.5rem,5.4vw,4.25rem)]"
 			data-reveal
 			style="--reveal-delay: 60ms"
 		>
@@ -84,11 +84,48 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 			<SpotifyNowPlaying />
 		</div>
 
+		{(githubUrl || hasResume) && (
+			<div
+				class="mt-6 [@media(max-height:700px)]:mt-4 flex flex-wrap items-center gap-2"
+				data-reveal
+				style="--reveal-delay: 240ms"
+			>
+				{githubUrl && (
+					<a
+						href={githubUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn btn-primary relative h-9 gap-1.5 px-4 before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']"
+					>
+						<Glyph icon={github} size={14} />
+						<span>GitHub</span>
+						<span class="sr-only">(opens in a new tab)</span>
+					</a>
+				)}
+				{hasResume && (
+					<a
+						href={profile.assets.resume}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn btn-secondary relative h-9 gap-1.5 px-4 before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']"
+					>
+						<FileText
+							size={14}
+							stroke-width={1.75}
+							aria-hidden="true"
+						/>
+						<span>Resume</span>
+						<span class="sr-only">(opens in a new tab)</span>
+					</a>
+				)}
+			</div>
+		)}
+
 		<ul
-			class="mt-6 flex flex-wrap gap-2"
-			aria-label="Profiles and resume"
+			class="mt-5 [@media(max-height:700px)]:mt-3.5 flex flex-wrap gap-3"
+			aria-label="Other profiles"
 			data-reveal
-			style="--reveal-delay: 240ms"
+			style="--reveal-delay: 300ms"
 		>
 			{profiles.map((p) => (
 				<li>
@@ -104,24 +141,6 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 					</a>
 				</li>
 			))}
-			{hasResume && (
-				<li>
-					<a
-						href={profile.assets.resume}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="social-link relative inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover"
-					>
-						<Download
-							size={14}
-							stroke-width={2}
-							aria-hidden="true"
-						/>
-						<span class="social-label">Resume</span>
-						<span class="sr-only">(opens in a new tab)</span>
-					</a>
-				</li>
-			)}
 		</ul>
 	</div>
 
@@ -205,7 +224,7 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 	.social-link::before {
 		content: "";
 		position: absolute;
-		inset: -6px -4px;
+		inset: -6px -6px;
 	}
 	.social-link:hover .social-label,
 	.social-link:focus-visible .social-label {

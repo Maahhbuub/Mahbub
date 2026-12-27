@@ -47,6 +47,12 @@ import { Moon, Sun } from "@lucide/astro";
 		position: absolute;
 		inset: -6px 0;
 	}
+	.theme-btn[data-set-theme="light"]::before {
+		left: -12px;
+	}
+	.theme-btn[data-set-theme="dark"]::before {
+		right: -12px;
+	}
 	.theme-btn {
 		color: var(--color-muted);
 		transition: color 150ms ease;

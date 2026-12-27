@@ -1,13 +1,15 @@
 ---
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { Download, Menu, X } from "@lucide/astro";
+import { FileText, Menu, X } from "@lucide/astro";
 import profile from "../data/profile";
 import ThemeToggle from "./ThemeToggle.astro";
 
 const hasResume = existsSync(
 	join(process.cwd(), "public", profile.assets.resume),
 );
+
+const isWorkPage = Astro.url.pathname.startsWith("/work/");
 
 const links = [
 	{ href: "/#work", label: "Work" },
@@ -37,6 +39,7 @@ const links = [
 						<a
 							href={l.href}
 							class="nav-link relative rounded-full px-3 py-1.5 text-[15px] font-medium text-ink transition-colors duration-150 hover:text-muted before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']"
+							aria-current={isWorkPage && l.href === "/#work" ? "location" : undefined}
 							data-nav-link
 						>
 							{l.label}
@@ -45,7 +48,7 @@ const links = [
 				))}
 			</ul>
 
-			<div class="flex items-center gap-1 justify-self-end md:gap-2">
+			<div class="flex items-center gap-2 justify-self-end">
 				<ThemeToggle />
 				{hasResume && (
 					<a
@@ -53,14 +56,14 @@ const links = [
 						target="_blank"
 						rel="noopener noreferrer"
 						class="relative hidden size-10 items-center justify-center gap-2 rounded-full bg-ink before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-[''] text-[15px] leading-5 font-medium text-on-ink transition-colors duration-150 hover:bg-ink-hover md:inline-flex lg:size-auto lg:px-[18px] lg:py-2.5"
-						aria-label="Open resume"
 					>
-						<Download
+						<FileText
 							size={15}
 							stroke-width={1.75}
 							aria-hidden="true"
-						/>{" "}
-						<span class="hidden lg:inline">Resume</span>
+						/>
+						<span class="max-lg:sr-only">Resume</span>
+						<span class="sr-only"> (opens in a new tab)</span>
 					</a>
 				)}
 				<button
@@ -108,12 +111,13 @@ const links = [
 					rel="noopener noreferrer"
 					class="mt-1 flex h-12 items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-on-ink hover:bg-ink-hover"
 				>
-					<Download
+					<FileText
 						size={15}
 						stroke-width={1.75}
 						aria-hidden="true"
-					/>{" "}
-					Resume
+					/>
+					<span>Resume</span>
+					<span class="sr-only"> (opens in a new tab)</span>
 				</a>
 			)}
 		</div>
@@ -232,15 +236,19 @@ const links = [
 		},
 		{ rootMargin: "-45% 0px -50% 0px" },
 	);
+	let observed = 0;
 	navLinks.forEach((a) => {
 		const s =
 			a.pathname === location.pathname
 				? document.querySelector(a.hash)
 				: null;
-		if (s) spy.observe(s);
+		if (s) {
+			spy.observe(s);
+			observed++;
+		}
 	});
 	const hero = document.getElementById("top");
-	if (hero)
+	if (hero && observed > 0)
 		new IntersectionObserver(([e]) => e.isIntersecting && setActive(null), {
 			rootMargin: "-45% 0px -50% 0px",
 		}).observe(hero);

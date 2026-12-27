@@ -37,7 +37,7 @@ const stack = p.techStack
 			loading={eager ? "eager" : "lazy"}
 			decoding="async"
 			data-predecode
-			class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+			class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
 		/>
 	) : (
 		<div

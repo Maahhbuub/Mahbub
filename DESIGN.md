@@ -124,9 +124,11 @@ minus 24px) with 12px side margins on phones and 20px from `md`, 56px tall, `rou
 16px left (24px from `sm`) and 8px right. Below `md` it's two columns, and from `md` three:
 - **Left:** the nickname "Mahbub" (17px semibold `ink`).
 - **Center:** Work / Experience / Skills / About / Contact (15px 500 `ink`, `px-3 py-1.5` pills, `muted` on
-  hover). The section in view gets a `surface` pill behind it (`aria-current="location"`, scroll-spy).
-- **Right:** the theme toggle, then a black Resume download pill: a 40px icon circle at `md`, icon plus
-  "Resume" from `lg` (15px 500, 10px 18px padding, `ink-hover` on hover). Hidden if the PDF is missing.
+  hover). The section in view gets a `surface` pill behind it (`aria-current="location"`, scroll-spy),
+  and "Work" stays active on `/work/*` case-study pages.
+- **Right:** the theme toggle, then a black Resume pill (opens the PDF in a new tab with a `FileText`
+  icon): a 40px icon circle at `md`, icon plus "Resume" from `lg` (15px 500, 10px 18px padding,
+  `ink-hover` on hover). Hidden if the PDF is missing.
 
 Fully transparent at the top of the page. After 20px of scroll it fades in (200ms) to frosted glass:
 `canvas` at 70% with a 12px backdrop blur, a 1px `line` border at 60%, and `shadow-nav`. It also
@@ -143,8 +145,8 @@ height below the navbar (`min-h-[calc(100svh-6rem)]`; `svh` so it doesn't jump w
 hides). The hero takes the free space with its content centered vertically; the stack row sits at the
 bottom (`pt-16 pb-10`, `md:pt-20 md:pb-12`), and "Selected work" starts just below the fold. On screens too
 short for the content the block grows instead of squeezing. On screens 700px tall or less (an iPhone SE, a
-phone held sideways) the spacing tightens: the hero drops its `pt-6` and the stack row uses `pt-8 pb-6`, so
-the first screen still fits a 375×667 phone.
+phone held sideways) the spacing tightens: the hero drops its `pt-6` and tightens internal margins, and the
+stack row uses `pt-5 pb-5` with tighter logo gaps, so the first screen still fits a 375×667 phone.
 
 **Hero:** two columns from `lg`, `pt-6`. Left column, top to bottom:
 1. Status badge.
@@ -159,9 +161,11 @@ the first screen still fits a 375×667 phone.
    (300ms) once `/api/now-playing` answers and stays hidden if there's nothing to show. It refreshes
    every 60 seconds while the tab is visible. A failed check (Spotify down, network error) leaves the
    current song in place. A paused song counts as "Last played".
-6. A row of 32px `surface` icon pills (GitHub, LinkedIn, LeetCode, Codeforces, Resume download), 24px
-   below the Spotify row. Each slides its label open on hover or focus. The hero has no buttons; the
-   navbar links lead to Work and Contact.
+6. Two 36px CTA pills (`h-9 px-4`, `gap-1.5`), 24px below the Spotify row (16px on screens ≤700px
+   tall): a primary filled **GitHub** pill (`bg-ink text-on-ink`) and a secondary **Resume** pill
+   (`bg-surface text-ink`, hover `bg-surface-hover`, opening the PDF in a new tab).
+7. A row of 32px `surface` icon pills (LinkedIn, LeetCode, Codeforces), 20px below the CTA buttons
+   (14px on screens ≤700px tall) with `gap-3`. Each slides its label open on hover or focus.
 
 The right half is empty: it anchors the background's 3D shape (`data-shape-anchor`).
 
@@ -330,7 +334,7 @@ oneko on the reference site (ramx.in), with tap support added.
 
 **Pet picker** (`src/components/PetPicker.astro`, a modal `<dialog>`, focused itself on open): a `card`, `rounded-card`,
 `shadow-nav`, at most 384px wide (20px from the screen edges on phones), over a 35% black backdrop.
-A `text-h3` "Choose your pet", a `text-sm muted` hint, and a 40px close icon button. Below, three
+A `text-h3` "Choose your pet", a `text-sm muted` hint, and a 44px close icon button. Below, three
 `rounded-tile` `surface` buttons in a row, each with the pet's idle frame at 2× (64px, `pixelated`)
 over its name in `text-sm` 500. Hover: `surface-hover`. The current pet is `card` with a 2px `ink`
 inset ring and `aria-pressed="true"`. Choosing a pet switches it at once and closes the picker;
@@ -345,11 +349,13 @@ without blur.
 
 ## Touch targets
 
-Every link or button is at least 44px tall. Text links inside rows (project card links, the phone
-number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the row's visual
-spacing doesn't change. Some controls stay 32px visually and get a 44px-tall hit area from a `::before`
-overlay: the hero's profile pills, the theme toggle's buttons, the desktop navbar links (32px) and Résumé button
-(40px), and the case-study "All work" pill. The navbar's name link is 44px tall inside the 56px bar.
+Every link or button has at least a 44×44px touch target. Text links inside rows (project card links,
+the phone number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the row's
+visual spacing doesn't change. Compact controls keep their visual size and expand to 44px via a `::before`
+overlay: the hero's 36px GitHub/Resume pills, the hero's 32px profile pills (`inset: -6px -6px`), the
+theme toggle's 32px buttons (expanded outward to 44×44px), the desktop navbar links (32px) and Resume
+button (40px), and the case-study "All work" pill (36px). The navbar's name link is 44px tall inside the
+56px bar.
 
 ## 404 page
 
