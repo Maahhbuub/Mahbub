@@ -108,7 +108,8 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 				<li>
 					<a
 						href={profile.assets.resume}
-						download
+						target="_blank"
+						rel="noopener noreferrer"
 						class="social-link relative inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-surface px-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-hover"
 					>
 						<Download
@@ -117,7 +118,7 @@ const article = (word: string) => (/^[aeiou]/i.test(word) ? "An" : "A");
 							aria-hidden="true"
 						/>
 						<span class="social-label">Resume</span>
-						<span class="sr-only">(PDF download)</span>
+						<span class="sr-only">(opens in a new tab)</span>
 					</a>
 				</li>
 			)}

@@ -50,9 +50,10 @@ const links = [
 				{hasResume && (
 					<a
 						href={profile.assets.resume}
+						target="_blank"
+						rel="noopener noreferrer"
 						class="relative hidden size-10 items-center justify-center gap-2 rounded-full bg-ink before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-[''] text-[15px] leading-5 font-medium text-on-ink transition-colors duration-150 hover:bg-ink-hover md:inline-flex lg:size-auto lg:px-[18px] lg:py-2.5"
-						download
-						aria-label="Download resume"
+						aria-label="Open resume"
 					>
 						<Download
 							size={15}
@@ -103,8 +104,9 @@ const links = [
 			{hasResume && (
 				<a
 					href={profile.assets.resume}
+					target="_blank"
+					rel="noopener noreferrer"
 					class="mt-1 flex h-12 items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-on-ink hover:bg-ink-hover"
-					download
 				>
 					<Download
 						size={15}
