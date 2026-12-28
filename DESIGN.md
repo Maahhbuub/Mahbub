@@ -161,11 +161,12 @@ stack row uses `pt-5 pb-5` with tighter logo gaps, so the first screen still fit
    (300ms) once `/api/now-playing` answers and stays hidden if there's nothing to show. It refreshes
    every 60 seconds while the tab is visible. A failed check (Spotify down, network error) leaves the
    current song in place. A paused song counts as "Last played".
-6. Two 36px CTA pills (`h-9 px-4`, `gap-1.5`), 24px below the Spotify row (16px on screens ≤700px
-   tall): a primary filled **GitHub** pill (`bg-ink text-on-ink`) and a secondary **Resume** pill
-   (`bg-surface text-ink`, hover `bg-surface-hover`, opening the PDF in a new tab).
-7. A row of 32px `surface` icon pills (LinkedIn, LeetCode, Codeforces), 20px below the CTA buttons
-   (14px on screens ≤700px tall) with `gap-3`. Each slides its label open on hover or focus.
+6. Two 40px CTA pills (`h-10 px-4`, `gap-1.5`, matching the navbar Resume button height), 24px below the
+   Spotify row (16px on screens ≤700px tall): a primary filled **GitHub** pill (`bg-ink text-on-ink`)
+   and a secondary **Resume** pill (`bg-surface text-ink`, hover `bg-surface-hover`, opening the PDF
+   in a new tab).
+7. A row of 32px `surface` icon pills (LinkedIn, LeetCode, Codeforces), 16px below the CTA buttons
+   (12px on screens ≤700px tall) with `gap-3`. Each slides its label open on hover or focus.
 
 The right half is empty: it anchors the background's 3D shape (`data-shape-anchor`).
 
@@ -352,7 +353,7 @@ without blur.
 Every link or button has at least a 44×44px touch target. Text links inside rows (project card links,
 the phone number, "Back to top") use `min-h-11` with negative vertical margin where needed, so the row's
 visual spacing doesn't change. Compact controls keep their visual size and expand to 44px via a `::before`
-overlay: the hero's 36px GitHub/Resume pills, the hero's 32px profile pills (`inset: -6px -6px`), the
+overlay: the hero's 40px GitHub/Resume pills, the hero's 32px profile pills (`inset: -6px -6px`), the
 theme toggle's 32px buttons (expanded outward to 44×44px), the desktop navbar links (32px) and Resume
 button (40px), and the case-study "All work" pill (36px). The navbar's name link is 44px tall inside the
 56px bar.
